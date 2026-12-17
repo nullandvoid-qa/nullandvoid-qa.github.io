@@ -135,42 +135,45 @@
 
 ---
 
-## 9. Priority Issues to Fix Before Go-Live 🔴
-
-These are the items blocking "best in class" status:
+## 9. Priority Issues to Fix Before Go-Live
 
 ### 9.1 — Dead link audit
 - Run `npm run validate:links` and fix any broken external links in lesson resources
 - Some URLs may be outdated (Testcraft, YouTube videos, etc.)
+- ⚠️ `validate:links` now runs in CI (non-blocking) — review output after each deploy
 
-### 9.2 — `og:image` verification
-- Confirm `images/og-image.svg` exists and is a valid social card image
-- LinkedIn and Twitter will reject SVG for card previews — needs a PNG fallback
+### 9.2 — `og:image` ✅ FIXED
+- ~~Confirm `images/og-image.svg` exists and is a valid social card image~~
+- ~~LinkedIn and Twitter will reject SVG for card previews — needs a PNG fallback~~
+- **Done:** `images/og-image.png` created, all meta tags updated to PNG with proper `og:image:type/width/height`
 
-### 9.3 — Google Client ID exposed in source
-- Move `GOOGLE_CLIENT_ID` out of `js/auth.js` into an HTML `<meta>` tag injected at deploy time, or accept it as public (OAuth client IDs are public by design — just ensure the authorized origins are locked to the production domain)
+### 9.3 — Google Client ID ✅ DOCUMENTED
+- Comment clarified: OAuth client IDs are public by design
+- **Action required:** Lock the authorized JavaScript origins to `https://nullandvoid-qa.github.io` in Google Cloud Console → APIs & Services → Credentials
 
-### 9.4 — LinkedIn "Add to Profile" button
-- After downloading the PNG certificate, add a direct "Add to LinkedIn" CTA button
-- LinkedIn URL format: `https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=<title>&organizationId=<id>&issueYear=&issueMonth=&certUrl=<verify-url>&certId=<code>`
-- This is the #1 feature for virality
+### 9.4 — LinkedIn "Add to Profile" button ✅ IMPLEMENTED
+- ~~After downloading the PNG certificate, add a direct "Add to LinkedIn" CTA button~~
+- **Done:** Button added to both certificate modal and dashboard preview section
+- Builds correct LinkedIn URL with course name, org name, issue year/month, verify URL, and cert ID
 
 ### 9.5 — Certificate template disconnect
 - `certificate/template.html` is a gorgeous HTML template but is NOT used for actual generation
 - Actual certs use `renderProfessionalCertificate()` (canvas-drawn, text-only)
-- Wire up the HTML template as the renderer via `certificate/render.js` → much better looking certs
+- Wiring up the HTML template via `certificate/render.js` would produce much better-looking certs
+- **Medium effort — recommended for post-launch v2**
 
 ### 9.6 — Lesson link audit (external resources)
 - Many lesson resources link to 3rd-party URLs (YouTube, ISTQB, Atlassian, etc.)
-- Some may be dead; `verify-links.js` is not part of CI pipeline — add it
+- `validate:links` now runs in CI (non-blocking) — review dead links after deploy
 
 ### 9.7 — Keyboard / ARIA completeness audit
-- Quiz view, certificate modal, and labs section need ARIA review
+- Quiz view, certificate modal (`role="dialog"` now set), and labs section need ARIA review
 - Focus trapping inside modals not confirmed
 
-### 9.8 — EN copy quality review
-- Hero tagline and "Why Null and Void?" section in EN need a native speaker pass
-- Some strings are direct translations from PT and read awkwardly in English
+### 9.8 — EN copy quality review ✅ IMPROVED
+- Hero headline updated: "Learn QA from zero to senior — free, practical, and clear."
+- EN meta description improved for SEO with track/lesson counts and feature highlights
+- **Full native speaker review still recommended before major launch push**
 
 ---
 
@@ -179,7 +182,8 @@ These are the items blocking "best in class" status:
 | Item | Notes |
 |------|-------|
 | Lighthouse CI in GitHub Actions | Add after go-live; automate score tracking |
-| "Add to LinkedIn" post-certificate flow | High virality, medium effort |
+| **LinkedIn CTA** ✅ Done | Implemented in certificate modal + dashboard |
+| Render HTML certificate template | `certificate/template.html` → wire to `certificate/render.js` for better visual quality |
 | Email certificate delivery | Requires backend or EmailJS — out of scope for static site |
 | Video lesson embeds (5–10 min) | Roadmap Q1 — YouTube embeds + transcript |
 | Interactive in-browser exercises | Roadmap Q2 |
@@ -192,11 +196,12 @@ These are the items blocking "best in class" status:
 
 ## Quick wins (< 1 hour each)
 
-1. **Add `images/og-image.png`** — convert the SVG to PNG so LinkedIn renders the social card
-2. **Add "Add to LinkedIn" button** to certificate download modal
-3. **Add `validate:links` to CI** — one-line change in `deploy-pages.yml`
+1. ~~**Add `images/og-image.png`**~~ ✅ Done
+2. ~~**Add "Add to LinkedIn" button**~~ ✅ Done
+3. ~~**Add `validate:links` to CI**~~ ✅ Done
 4. **Fix `og:locale` on EN toggle** — add a `<meta>` swap when language changes
 5. **Add `role="main"` missing on a few views** — ARIA landmark completeness
+6. **Wire `certificate/template.html`** — replace canvas renderer with HTML→PNG/PDF for better visual quality
 
 ---
 
