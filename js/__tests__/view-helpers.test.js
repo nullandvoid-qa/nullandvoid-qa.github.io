@@ -673,3 +673,49 @@ describe('view helpers', () => {
     expect(html).toContain('Intro');
   });
 });
+
+describe('LinkedIn certificate sharing', () => {
+  it('buildDashboardCertificatesSectionHtml includes LinkedIn button for authenticated users with a completed track', () => {
+    const { buildDashboardCertificatesSectionHtml } = require('../view-helpers.js');
+
+    global.window.NVAuth = { isAuthenticated: true, getUserName: () => 'Alice' };
+    global.window.TG_QAWAY_TRACKS = [{ id: 'starter', title: 'Basic Testing' }];
+    global.window.TG_CERTIFICATES = { generateVerificationCode: () => 'ABCD1234' };
+
+    const completedTrack = { id: 'starter', title: 'Basic Testing', icon: '🚀' };
+    const html = buildDashboardCertificatesSectionHtml(
+      [completedTrack],
+      [],
+      (track) => track,
+      { get: () => '' },
+      'en',
+      (value) => String(value),
+      undefined,
+      (key, fallback) => fallback || key,
+    );
+
+    expect(html).toContain('btn-linkedin');
+    expect(html).toContain('Add to LinkedIn');
+    // The LinkedIn URL is opened on click via JS, not embedded in the static HTML
+    expect(html).toContain('data-action="linkedin"');
+  });
+
+  it('buildDashboardCertificatesSectionHtml omits LinkedIn button when user is not authenticated', () => {
+    const { buildDashboardCertificatesSectionHtml } = require('../view-helpers.js');
+
+    global.window.NVAuth = { isAuthenticated: false, getUserName: () => null };
+
+    const html = buildDashboardCertificatesSectionHtml(
+      [],
+      [],
+      (track) => track,
+      { get: () => '' },
+      'en',
+      (value) => String(value),
+      undefined,
+      (key, fallback) => fallback || key,
+    );
+
+    expect(html).not.toContain('btn-linkedin');
+  });
+});

@@ -999,10 +999,14 @@
     const issueDate = new Date().toLocaleDateString('en-US');
 
     const previewActions = firstTrack && isAuthenticated
-      ? `<div style="margin-top:0.5rem">
+      ? `<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
           <button class="btn btn-secondary btn-sm" id="btn-cert-preview" data-track="${escapeHtml(firstTrack.id)}" data-action="preview">${translate('dashboard.preview', lang === 'en' ? 'Preview' : 'Visualizar')}</button>
-          <button class="btn btn-primary btn-sm" id="btn-cert-download" data-track="${escapeHtml(firstTrack.id)}" data-action="download">${translate('dashboard.download', lang === 'en' ? 'Download' : 'Baixar')}</button>
-          <button class="btn btn-secondary btn-sm" id="btn-cert-download-image" data-track="${escapeHtml(firstTrack.id)}" data-action="download-image">${translate('dashboard.downloadImage', lang === 'en' ? 'Download image' : 'Download imagem')}</button>
+          <button class="btn btn-primary btn-sm" id="btn-cert-download" data-track="${escapeHtml(firstTrack.id)}" data-action="download">${translate('dashboard.download', lang === 'en' ? 'Download PDF' : 'Baixar PDF')}</button>
+          <button class="btn btn-secondary btn-sm" id="btn-cert-download-image" data-track="${escapeHtml(firstTrack.id)}" data-action="download-image">${translate('dashboard.downloadImage', lang === 'en' ? '🖼 Download PNG' : '🖼 Download PNG')}</button>
+          <button class="btn btn-linkedin btn-sm" id="btn-cert-linkedin" data-track="${escapeHtml(firstTrack.id)}" data-action="linkedin" style="font-size:0.8rem;padding:0.4rem 0.75rem">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:middle;margin-right:0.3em"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            ${lang === 'en' ? 'Add to LinkedIn' : 'Adicionar ao LinkedIn'}
+          </button>
         </div>`
       : `<div style="margin-top:0.5rem; color: #cbd5e1; font-size: 0.95rem;">${translate('dashboard.signInToAccessCertificates', lang === 'en' ? 'Sign in to access your certificates.' : 'Faça login para acessar seus certificados.')}</div>`;
 
@@ -1133,9 +1137,48 @@
           return;
         }
 
+        if (action === 'linkedin') {
+          const liUrl = typeof buildLinkedInCertUrl === 'function' ? buildLinkedInCertUrl(trackId) : '#';
+          window.open(liUrl, '_blank', 'noopener,noreferrer');
+          return;
+        }
+
         await onDownload(trackId);
       });
     });
+  }
+
+  // Build a LinkedIn "Add to Profile" URL for a completed track
+  function buildLinkedInCertUrl(trackId) {
+    const trackData = Array.isArray(window.TG_QAWAY_TRACKS)
+      ? window.TG_QAWAY_TRACKS.find((t) => t.id === trackId)
+      : null;
+    const trackTitle = trackData ? trackData.title : 'QA Professional Training';
+    const now = new Date();
+    const issueYear = now.getFullYear();
+    const issueMonth = now.getMonth() + 1;
+    // Generate verify code if possible
+    const userName = (window.NVAuth && typeof window.NVAuth.getUserName === 'function')
+      ? (window.NVAuth.getUserName() || '')
+      : (window.NVAuth && window.NVAuth.user && window.NVAuth.user.name) || '';
+    let certCode = '';
+    if (window.TG_CERTIFICATES && typeof window.TG_CERTIFICATES.generateVerificationCode === 'function') {
+      certCode = window.TG_CERTIFICATES.generateVerificationCode(userName, trackId, now.toISOString().slice(0, 10));
+    }
+    const verifyUrl = certCode
+      ? `https://nullandvoid-qa.github.io/verify.html?code=${certCode}`
+      : 'https://nullandvoid-qa.github.io/verify.html';
+
+    const params = new URLSearchParams({
+      startTask: 'CERTIFICATION_NAME',
+      name: `Null and Void QA — ${trackTitle}`,
+      organizationName: 'Null and Void QA Course',
+      issueYear: issueYear.toString(),
+      issueMonth: issueMonth.toString(),
+      certUrl: verifyUrl,
+    });
+    if (certCode) params.set('certId', `NVA-${certCode}`);
+    return `https://www.linkedin.com/profile/add?${params.toString()}`;
   }
 
   // Show an inline modal with embedded PDF blob and download action
@@ -1146,21 +1189,30 @@
     if (existing) existing.remove();
 
     const url = URL.createObjectURL(blob);
+    const linkedInUrl = buildLinkedInCertUrl(trackId);
     const root = document.createElement('div');
     root.id = 'cert-modal-root';
     root.className = 'cert-modal';
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-label', 'Certificate preview');
     root.innerHTML = `
       <div class="cert-modal__overlay" id="cert-modal-overlay"></div>
-      <div class="cert-modal__content" role="dialog" aria-modal="true">
-        <button class="cert-modal__close" id="cert-modal-close">×</button>
+      <div class="cert-modal__content">
+        <button class="cert-modal__close" id="cert-modal-close" aria-label="Close certificate preview">×</button>
         <div class="cert-modal__frame-wrap">
           <iframe class="cert-modal__iframe" src="${url}" title="Certificate preview"></iframe>
         </div>
         <div class="cert-modal__actions">
-          <button class="btn btn-secondary" id="cert-modal-download">Baixar</button>
-          <button class="btn btn-secondary" id="cert-modal-download-shareable">Download image</button>
-          <button class="btn" id="cert-modal-close-2">Fechar</button>
+          <button class="btn btn-secondary" id="cert-modal-download">⬇ Download PDF</button>
+          <button class="btn btn-secondary" id="cert-modal-download-shareable">🖼 Download PNG</button>
+          <a class="btn btn-linkedin" id="cert-modal-linkedin" href="${linkedInUrl}" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:middle;margin-right:0.3em"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            Add to LinkedIn
+          </a>
+          <button class="btn btn-muted" id="cert-modal-close-2">Close</button>
         </div>
+        <p class="cert-modal__hint">Share your achievement on LinkedIn to let employers find you.</p>
       </div>
     `;
 

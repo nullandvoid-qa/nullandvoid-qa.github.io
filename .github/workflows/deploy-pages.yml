@@ -29,6 +29,12 @@ jobs:
       - name: Run validation and tests
         run: npm run validate:all
 
+      - name: Check external links
+        run: node scripts/verify-links.js || echo "⚠️ Some external links may be unreachable (non-blocking)"
+
+      - name: Generate og-image.png
+        run: node scripts/generate-og-image.js
+
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
         with:

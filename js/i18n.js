@@ -107,7 +107,8 @@ window.TG_I18N = {
       certificatePreviewTitle: "CERTIFICADO DE CONCLUSÃO",
       issuedOn: "Emitido em",
       preview: "Visualizar",
-      download: "Baixar",
+      download: "Baixar PDF",
+      downloadImage: "🖼 Download PNG",
       close: "Fechar",
       signInToAccessCertificates: "Faça login para acessar seus certificados.",
       certificatesEmpty: "Conclua uma trilha para ganhar um certificado."
@@ -207,7 +208,7 @@ window.TG_I18N = {
     roadmap: { start: "Começar →", why: "Por quê" }
   },
   en: {
-    meta: { title: "Null and Void QA Course — Free Learning Paths", description: "QA training from zero to senior." },
+    meta: { title: "Null and Void QA Course — Free QA Training EN + PT-BR", description: "Free QA training from zero to senior. 9 tracks, 130+ lessons, hands-on labs, and LinkedIn-ready certificates — no paywall, no signup." },
     nav: {
       home: "Home",
       tracks: "Paths",
@@ -221,9 +222,9 @@ window.TG_I18N = {
     },
     hero: {
       badge: "100% Free",
-      title: "QA training made clear and practical.",
+      title: "Learn QA from zero to senior — free, practical, and clear.",
       subtitle: "Paths, labs, and progress for every QA career.",
-      description: "Clear paths, practical lessons, labs, and community support. The best free journey for anyone who wants to become a confident QA.",
+      description: "Structured paths, hands-on labs, real-world exercises, and community support. The most complete free QA course online — no paywall, no signup required.",
       ctaExplore: "Explore paths",
       statBooks: "Books",
       statCategories: "Categories",
@@ -406,7 +407,8 @@ window.TG_I18N = {
       certificatePreviewTitle: "CERTIFICATE OF COMPLETION",
       issuedOn: "Issued on",
       preview: "Preview",
-      download: "Download",
+      download: "Download PDF",
+      downloadImage: "🖼 Download PNG",
       close: "Close",
       signInToAccessCertificates: "Sign in to access your certificates.",
       certificatesEmpty: "Complete a track to earn a certificate."

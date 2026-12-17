@@ -678,6 +678,50 @@ a:hover { text-decoration: underline; }
   cursor: pointer;
 }
 
+.cert-modal__hint {
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0 1rem 0.75rem;
+  margin: 0;
+}
+
+.cert-modal__actions {
+  flex-wrap: wrap;
+}
+
+.btn-linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  background: #0077b5;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-linkedin:hover {
+  background: #005885;
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+.btn-linkedin:active {
+  transform: translateY(0);
+}
+
+.btn-muted {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
 /* ═══════════════════════════════════════════════════
    INSTALL BANNER (PWA)
 ═══════════════════════════════════════════════════ */

@@ -11,7 +11,10 @@
   'use strict';
 
   // Configuration
-  const GOOGLE_CLIENT_ID = '891864212965-ka68deqed5he142866v3eul9f7plq19k.apps.googleusercontent.com'; // User must set this
+  // OAuth client IDs are public by design — this value is safe to commit.
+  // Restrict authorized JavaScript origins to https://nullandvoid-qa.github.io
+  // in Google Cloud Console → APIs & Services → Credentials to prevent misuse.
+  const GOOGLE_CLIENT_ID = '891864212965-ka68deqed5he142866v3eul9f7plq19k.apps.googleusercontent.com';
   const GOOGLE_SIGNIN_URL = 'https://accounts.google.com/gsi/client';
   const STORAGE_KEY_USER = 'nv_auth_user';
   const STORAGE_KEY_TOKEN = 'nv_auth_token';
