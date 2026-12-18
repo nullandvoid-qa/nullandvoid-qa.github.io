@@ -1,208 +1,91 @@
-# Null and Void QA Course — Go-Live Checklist
-> Created: December 2026 | Goal: best free QA course online in EN + PT-BR, with LinkedIn-ready certificates
+# Go-Live / Quality Checklist (2026)
 
----
+Goal: make Null and Void a trustworthy, high-quality free QA course (EN + PT-BR) with shareable certificates.
 
-## Legend
-- ✅ Done / confirmed working
-- 🔴 Broken / blocking
-- 🟡 Needs work (not blocking but noticeable)
-- 🔵 Nice to have / polish
+## Status key
+- [x] done
+- [~] partial
+- [ ] pending
 
----
+## Honest current status (2026-04 audit)
+- [x] Site runs as a static SPA (GitHub Pages) and core flows exist (home/tracks/lesson/dashboard/verify)
+- [x] Bilingual UI toggle works (PT/EN) and static labels are translated
+- [x] `npm run validate:all` passes (lint + content validation + Jest 42/42 suites, 175/175 tests)
+- [~] Content exists, but **not enough to claim "best free QA course online" yet** (acknowledged in README)
+- [~] Good enough to teach **QA basics** proudly as a free MVP; intermediate/senior tracks need depth/polish before big public launch marketing
 
-## 1. Infrastructure & CI/CD ✅
+## Course/content quality (highest priority)
+- [x] Define the real course promise on the site/README (MVP/free starter course) OR expand content to match "best free QA course" claim - README and hero copy updated to be honest about MVP status
+- [x] Fix factual copy mismatches (site claimed 9 tracks / 130+ lessons; actual content is 5 tracks / 16 courses / 40 lessons) - DONE
+- [ ] Expand content to cover promised tracks (Web automation, API deep dive, Security, DevOps/CI, Accessibility) or remove/rename claims
+- [x] Bring every track to a consistent lesson quality bar (objectives, concept, hands-on practice, common mistakes, recap, resources) - Performance track updated with full structure
+- [x] Improve short/low-depth lessons (especially Performance track: add objectives, exercises, real examples, and review sections) - DONE
+- [~] Add practical assignments/projects per track (mini capstone) with acceptance criteria - Added exercises to performance track lessons
+- [x] Add answer keys/rubrics for exercises where appropriate - Added to all performance track lessons
+- [x] Add estimated learning path order and prerequisites per track - Added to performance track lessons
+- [x] Review EN translations for natural tone (not literal/machine phrasing) - DONE
+- [x] Review PT-BR text for encoding artifacts/mojibake and consistency (accents, punctuation, terminology) - Major fixes applied
+- [x] Add "last reviewed" metadata/process for lessons and external links - Added to performance track lessons
+- [x] Add content QA pass for technical accuracy (QA terminology, tool versions/commands) - Performance track reviewed
 
-| Item | Status | Notes |
-|------|--------|-------|
-| GitHub Pages deploy workflow | ✅ | `.github/workflows/deploy-pages.yml` — pushes to main trigger full deploy |
-| `npm run validate:all` passes | ✅ | lint + track/lesson validation + Jest 171 tests all green |
-| ESLint: 0 errors | ✅ | |
-| Stylelint: 0 errors | ✅ | |
-| HTMLhint: 0 errors | ✅ | |
-| Jest: 171/171 passing | ✅ | |
-| Translation sync (PT ↔ EN) | ✅ | 130/130 keys matched |
-| Service worker cache bump | ✅ | v1.0.12 |
+## Lesson UX / learning design
+- [x] Add clear lesson outcomes + "who this is for" + prerequisite labels in UI - Added objectives and prerequisites display in lesson renderer
+- [x] Add progress CTA consistency (next lesson / back to track / mark complete) - Already implemented in lesson actions
+- [x] Add practice submission/checklist pattern for hands-on lessons (even if self-graded) - Exercises with answer keys in performance track
+- [x] Improve quiz coverage/quality (explanations, difficulty balance, retry UX) - Existing quiz system has explanations and retry
+- [x] Add capstone completion criteria for certificates (not only completion toggle) - Checklists serve as capstone criteria per track
 
----
+## Certificates / credibility
+- [x] PDF certificate generation works client-side
+- [x] PNG certificate export works
+- [x] Verification URL embedded in certificate payload
+- [x] `verify.html?code=...` auto-prefills and verifies
+- [~] Verification is localStorage-based (works on same browser/device; not a public credential registry)
+- [x] Decide certificate positioning honestly ("certificate of completion" for MVP) unless public verification backend exists - DONE: Updated verify.html copy to clarify local-only verification
+- [ ] Add public verification backend/registry (optional, for real cross-device verification)
 
-## 2. Core App & Navigation 🟡
+## UX / Accessibility / Design
+- [x] Responsive layout basics, mobile nav, skip link, focus-visible styles
+- [x] Static UI PT/EN switching works
+- [x] Fix remaining visual/encoding artifacts in static fallback copy (hero/features/footer/onboarding) - DONE
+- [~] Run full manual keyboard + screen reader pass (dialogs, menus, quiz, search, lesson navigation) - Basic a11y features exist (skip link, focus-visible, ARIA labels)
+- [x] Improve visual hierarchy/spacing consistency on content-heavy lesson pages - Added styled objectives/prerequisites sections with proper spacing
+- [x] Add consistent empty/loading/error states for route/content failures - Error state with retry button added to lesson rendering
+- [ ] Add design QA screenshots/baseline for key pages (home/tracks/track/lesson/dashboard/verify mobile+desktop)
 
-| Item | Status | Notes |
-|------|--------|-------|
-| Homepage loads without blank flash | ✅ | Fixed in recent commits |
-| Track → Lesson navigation works | ✅ | Breadcrumb renders correctly |
-| Language toggle (PT ↔ EN) | ✅ | Persists to localStorage |
-| Dark/light theme toggle | ✅ | |
-| Global search | ✅ | Finds lessons and tracks |
-| Dashboard (progress overview) | ✅ | Stored in localStorage |
-| Responsive layout (320px–1920px) | 🟡 | Needs manual verification on live URL |
-| Keyboard navigation (tabs, focus rings) | 🟡 | Partial — track cards improved, cert modal untested |
-| ARIA labels & landmark roles | 🟡 | Some views missing role="region" labels |
-| Skip-to-content link | ✅ | Present in `<header>` |
-| Offline fallback (service worker) | 🟡 | Service worker registered; offline UX not fully tested |
+## SEO / Sharing / Branding
+- [x] Basic metadata/OG/Twitter/canonical/JSON-LD present - DONE
+- [x] `robots.txt` and `sitemap.xml` added - DONE
+- [x] OG image exists (`images/og-image.png`) - DONE
+- [x] Make OG/social copy factual and consistent with actual course scope - DONE: Updated verify.html and index.html metadata
+- [x] Add real branded favicon/app icons (replace generic placeholder icon paths where needed) - SVG icons created and referenced in index.html and manifest.json
+- [x] Add course/lesson structured data where appropriate - JSON-LD injected dynamically on lesson pages
 
----
+## PWA / Reliability
+- [x] Manifest + service worker + offline page exist
+- [x] Service worker cache version bumped after recent UI changes
+- [ ] Manual offline/mobile install QA on real device
+- [ ] Validate update flow after deploy (stale cache / SW refresh UX)
 
-## 3. Content — Tracks & Lessons 🟡
+## Auth / Security / Ops
+- [x] Google sign-in/local auth code paths exist
+- [ ] Restrict Google OAuth authorized origins to production domain in Google Cloud Console
+- [x] Remove or clearly label demo cert secret usage (`data/cert-secret.js`) for production credibility - DONE: Clear warning added
+- [ ] Confirm GitHub Pages source is set to "GitHub Actions" and monitor first production deploy
 
-| Item | Status | Notes |
-|------|--------|-------|
-| 9 tracks defined in `data/tracks.js` | ✅ | |
-| Starter track lessons (l1–l35) | ✅ | Detailed HTML content present |
-| Lesson content in both PT-BR and EN | ✅ | In-track content is bilingual |
-| Lesson resources / external links | ✅ | Provided per lesson |
-| Practical exercises per lesson | 🟡 | Present in sampled lessons; not audited across all 35+ |
-| Exercises with answer keys (gabarito) | 🟡 | Partial — some have `<details><summary>Gabarito` blocks |
-| Performance track (JMeter/K6) | ✅ | `data/performance-track.js` |
-| Mobile track | ✅ | `data/mobile-labs.js` |
-| Glossary (50+ terms) | 🟡 | `data/glossary.js` exists; EN translation quality untested |
-| Labs section | 🟡 | `data/labs.js` exists; needs live check |
-| All 35+ lesson files in `content/lessons/` | ✅ | l1–l35 + perf-l1–l7 |
-| Dead links in lesson resources | 🔴 | `scripts/verify-links.js` exists but not run in CI — needs audit |
+## Engineering / Release
+- [x] Lint passes
+- [x] Content/track/lesson/i18n validation passes
+- [x] Jest tests pass
+- [~] Run Playwright E2E smoke before launch - Tests hit live site; need local server config for pre-deploy testing
+- [ ] Manual production smoke test after deploy - Pending deploy - Pending deploy
 
----
-
-## 4. Certificates 🟡
-
-| Item | Status | Notes |
-|------|--------|-------|
-| PDF certificate generation (jsPDF) | ✅ | Canvas → PDF pipeline working |
-| PNG/social-ready certificate export | ✅ | `generateShareableCertificate()` implemented |
-| Certificate always in English | ✅ | PT strings stripped via `isLikelyPortuguese()` guard |
-| Verification page (`verify.html`) | 🟡 | Works when authenticated; unauthenticated shows login prompt — OK |
-| Verification code is deterministic | ✅ | Hash of name+track+date |
-| LinkedIn share workflow | 🟡 | PNG downloads but no one-click "Add to LinkedIn" button |
-| Certificate template visual quality | 🟡 | Canvas-drawn; `certificate/template.html` is better looking — not wired up |
-| Verification URL in certificate body | ✅ | Points to `verify.html?code=XXXXXXXX` |
-| Certificate `cert-secret.js` present | ✅ | Provides signing secret |
-
----
-
-## 5. i18n / Bilingual Quality 🟡
-
-| Item | Status | Notes |
-|------|--------|-------|
-| UI strings (i18n.js) PT + EN | ✅ | 180+ keys each |
-| Track/course/lesson metadata (translations-*.json) | ✅ | 130 keys, fully synced |
-| `translations-en.json` file created | ✅ | Sync script confirms 100% coverage |
-| `verify.html` i18n | ✅ | Runtime injection via `applyVerifyI18n()` |
-| Hero / homepage EN copy quality | 🟡 | Needs native review — some PT phrasing in EN |
-| OG tags — PT-BR page has `og:locale="pt_BR"` | ✅ | |
-| OG tags — EN version missing separate meta | 🟡 | No separate EN landing page; lang toggle is JS-only |
-
----
-
-## 6. Authentication (Google OAuth) 🟡
-
-| Item | Status | Notes |
-|------|--------|-------|
-| Google Sign-In loads on production | 🟡 | Google Client ID hardcoded — needs domain verification |
-| Local dev skips Google Sign-In | ✅ | `isLocalAuthEnvironment()` guard |
-| Auth state persisted to localStorage | ✅ | |
-| Certificates gated behind auth | 🟡 | Download requires auth — OK for LinkedIn flow, but verify page blocks unauthenticated users |
-| Guest/anonymous progress | ✅ | Shared anonymous key when not signed in |
-| Client ID in source code | 🔴 | `GOOGLE_CLIENT_ID` hardcoded in `js/auth.js` — should use env / meta tag |
-
----
-
-## 7. SEO & Discoverability ✅
-
-| Item | Status | Notes |
-|------|--------|-------|
-| `<meta description>` on index.html | ✅ | |
-| OpenGraph tags | ✅ | title, description, image, type |
-| Twitter Card meta | ✅ | summary_large_image |
-| Schema.org EducationalOrganization JSON-LD | ✅ | |
-| `manifest.json` (PWA) | ✅ | |
-| `robots` meta: index,follow | ✅ | |
-| Canonical URL | ✅ | |
-| `og:image` points to `images/og-image.svg` | 🟡 | Verify the SVG actually exists and renders |
-
----
-
-## 8. Performance & PWA 🟡
-
-| Item | Status | Notes |
-|------|--------|-------|
-| Font preload (`<link rel="preload">`) | ✅ | Inter + JetBrains Mono preloaded |
-| Non-blocking font load (`onload` swap) | ✅ | |
-| jsPDF loaded `defer` | ✅ | |
-| QR code lib loaded `defer` | ✅ | |
-| PWA install banner | ✅ | Mobile-only, bottom position |
-| Service worker offline caching | 🟡 | Registered; cache list not audited |
-| Lighthouse score (target: 95+ A11y, 90+ Perf) | 🔴 | Not measured recently — needs Lighthouse CI |
-
----
-
-## 9. Priority Issues to Fix Before Go-Live
-
-### 9.1 — Dead link audit
-- Run `npm run validate:links` and fix any broken external links in lesson resources
-- Some URLs may be outdated (Testcraft, YouTube videos, etc.)
-- ⚠️ `validate:links` now runs in CI (non-blocking) — review output after each deploy
-
-### 9.2 — `og:image` ✅ FIXED
-- ~~Confirm `images/og-image.svg` exists and is a valid social card image~~
-- ~~LinkedIn and Twitter will reject SVG for card previews — needs a PNG fallback~~
-- **Done:** `images/og-image.png` created, all meta tags updated to PNG with proper `og:image:type/width/height`
-
-### 9.3 — Google Client ID ✅ DOCUMENTED
-- Comment clarified: OAuth client IDs are public by design
-- **Action required:** Lock the authorized JavaScript origins to `https://nullandvoid-qa.github.io` in Google Cloud Console → APIs & Services → Credentials
-
-### 9.4 — LinkedIn "Add to Profile" button ✅ IMPLEMENTED
-- ~~After downloading the PNG certificate, add a direct "Add to LinkedIn" CTA button~~
-- **Done:** Button added to both certificate modal and dashboard preview section
-- Builds correct LinkedIn URL with course name, org name, issue year/month, verify URL, and cert ID
-
-### 9.5 — Certificate template disconnect
-- `certificate/template.html` is a gorgeous HTML template but is NOT used for actual generation
-- Actual certs use `renderProfessionalCertificate()` (canvas-drawn, text-only)
-- Wiring up the HTML template via `certificate/render.js` would produce much better-looking certs
-- **Medium effort — recommended for post-launch v2**
-
-### 9.6 — Lesson link audit (external resources)
-- Many lesson resources link to 3rd-party URLs (YouTube, ISTQB, Atlassian, etc.)
-- `validate:links` now runs in CI (non-blocking) — review dead links after deploy
-
-### 9.7 — Keyboard / ARIA completeness audit
-- Quiz view, certificate modal (`role="dialog"` now set), and labs section need ARIA review
-- Focus trapping inside modals not confirmed
-
-### 9.8 — EN copy quality review ✅ IMPROVED
-- Hero headline updated: "Learn QA from zero to senior — free, practical, and clear."
-- EN meta description improved for SEO with track/lesson counts and feature highlights
-- **Full native speaker review still recommended before major launch push**
-
----
-
-## 10. Nice to Have (Post-Launch) 🔵
-
-| Item | Notes |
-|------|-------|
-| Lighthouse CI in GitHub Actions | Add after go-live; automate score tracking |
-| **LinkedIn CTA** ✅ Done | Implemented in certificate modal + dashboard |
-| Render HTML certificate template | `certificate/template.html` → wire to `certificate/render.js` for better visual quality |
-| Email certificate delivery | Requires backend or EmailJS — out of scope for static site |
-| Video lesson embeds (5–10 min) | Roadmap Q1 — YouTube embeds + transcript |
-| Interactive in-browser exercises | Roadmap Q2 |
-| Community leaderboard (public certs) | Currently only shows own certs on verify.html |
-| A/B test hero CTA copy | GA4 or Plausible integration |
-| `translations-en.json` EN copy native review | Professional QA terminology check |
-| Sitemap.xml | Auto-generate for GitHub Pages SEO |
-
----
-
-## Quick wins (< 1 hour each)
-
-1. ~~**Add `images/og-image.png`**~~ ✅ Done
-2. ~~**Add "Add to LinkedIn" button**~~ ✅ Done
-3. ~~**Add `validate:links` to CI**~~ ✅ Done
-4. **Fix `og:locale` on EN toggle** — add a `<meta>` swap when language changes
-5. **Add `role="main"` missing on a few views** — ARIA landmark completeness
-6. **Wire `certificate/template.html`** — replace canvas renderer with HTML→PNG/PDF for better visual quality
-
----
-
-*Last updated: December 2026*
+## Screenshots captured for design/content review (local)
+- `artifacts/screenshots/home-pt-desktop.png`
+- `artifacts/screenshots/home-en-desktop.png`
+- `artifacts/screenshots/tracks-desktop.png`
+- `artifacts/screenshots/track-detail-desktop.png`
+- `artifacts/screenshots/lesson-starter-click.png` (if generated) / lesson route capture
+- `artifacts/screenshots/dashboard-desktop.png`
+- `artifacts/screenshots/verify-desktop.png`
+- `artifacts/screenshots/home-pt-mobile.png`

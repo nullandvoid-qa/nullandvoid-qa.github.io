@@ -521,7 +521,7 @@ describe('view helpers', () => {
 
     expect(html).toContain('cert-preview');
     expect(html).toContain('Exemplo');
-    expect(html).toContain('CERTIFICADO DE CONCLUSÃO');
+    expect(html).toContain('CERTIFICADO DE CONCLUSAO');
   });
 
   test('buildDashboardCertificatesSectionHtml renders empty state when no completed tracks exist', () => {

@@ -1,11 +1,11 @@
 window.TG_I18N = {
   pt: {
-    meta: { title: "Null and Void QA Course — Trilhas Gratuitas", description: "Formação QA do zero ao sênior." },
+    meta: { title: "Null and Void QA Course - Curso gratuito de QA", description: "Curso gratuito de QA em PT-BR e EN com trilhas práticas, quizzes, labs e certificados." },
     nav: {
       home: "Início",
       tracks: "Trilhas",
       roadmap: "Rotas",
-      glossary: "Glossário",
+      glossary: "Glossario",
       labs: "Labs",
       dashboard: "Progresso",
       allUnlocked: "Tudo Liberado",
@@ -16,7 +16,7 @@ window.TG_I18N = {
       badge: "100% Gratuito",
       title: "Bem-vindo à Null and Void",
       subtitle: "Formação QA para todos.",
-      description: "Trilhas objetivas, aulas práticas, labs e apoio da comunidade. A melhor jornada gratuita para quem quer virar QA com confiança.",
+      description: "Trilhas objetivas, aulas práticas, labs e apoio da comunidade. Uma jornada gratuita para aprender QA com prática e confiança.",
       ctaExplore: "Explorar trilhas",
       statBooks: "Livros",
       statCategories: "Categorias",
@@ -33,16 +33,16 @@ window.TG_I18N = {
     sections: {
       availableTracks: "Trilhas da Guilda",
       availableTracksSub: "Explore roteiros claros e gratuitos para aprender QA passo a passo.",
-      whyTitle: "Por que escolher essa jornada?",
+      whyTitle: "Por quê escolher essa jornada?",
       whySub: "Foco em prática, comunidade e progresso real sem paywall.",
       allTracks: "Todas as trilhas",
-      allTracksSub: "Veja todas as trilhas disponíveis na Guilda.",
+      allTracksSub: "Veja todas as trilhas disponíveis na plataforma.",
       roadmapTitle: "Rotas de aprendizado",
       roadmapSub: "Escolha a jornada certa para sua carreira em QA.",
       glossaryTitle: "Glossário QA",
       glossarySub: "Termos e conceitos essenciais explicados com clareza.",
       labsTitle: "Labs práticos",
-      labsSub: "Hands-on em ambientes reais de teste.",
+      labsSub: "Prática em cenarios reais de teste.",
       myProgress: "Meu progresso",
       myProgressSub: "Acompanhe seu avanço por trilha e aula.",
       achievementsTitle: "Conquistas",
@@ -51,11 +51,13 @@ window.TG_I18N = {
     features: {
       dual: { title: "Iniciante + Sênior", desc: "Notas de Guild Master em cada trilha para quem quer crescer rápido." },
       unlocked: { title: "Tudo liberado", desc: "Acesso completo sem barreiras ou assinaturas." },
-      tracks: { title: "9 trilhas", desc: "Do zero à maestria." },
+      tracks: { title: "5 trilhas", desc: "Do básico à prática avançada." },
       progress: { title: "Progresso local", desc: "Seu avanço salvo no navegador, sem cadastro." }
     },
     track: { unlocked: "LIBERADO", modules: "módulos", hours: "h", hoursLong: "horas", free: "Grátis", lessonsDone: "aulas concluídas", lessonsProgress: "aulas", completed: "concluído", inProgress: "Em andamento" },
     lesson: {
+      objectives: "O que você vai aprender",
+      prerequisites: "Pré-requisitos",
       freeAccess: "Acesso gratuito",
       completed: "Concluída",
       inProgress: "Em andamento",
@@ -68,10 +70,10 @@ window.TG_I18N = {
       seniorTitle: "Guild Master",
       tierBeginner: "Iniciante",
       tierIntermediate: "Intermediário",
-      tierSenior: "Sênior",
+      tierSênior: "Sênior",
       prev: "Anterior",
       next: "Próxima",
-      quizIntro: "pergunta(s) rápida(s) — teste seu entendimento",
+      quizIntro: "pergunta(s) rápidas - teste seu entendimento",
       quizCheck: "Verificar",
       quizReset: "Resetar",
       feedbackTitle: "Feedback",
@@ -88,8 +90,8 @@ window.TG_I18N = {
     dashboard: {
       tracksTitle: "Minhas trilhas",
       continueTitle: "Continuar de onde parou",
-      continueBtn: "Retomar aula →",
-      searchPlaceholder: "Buscar trilhas ou aulas…",
+      continueBtn: "Retomar aula",
+      searchPlaceholder: "Buscar trilhas ou aulas...",
       exportProgress: "Exportar progresso",
       importProgress: "Importar progresso",
       resetProgress: "Resetar progresso",
@@ -106,17 +108,15 @@ window.TG_I18N = {
       exampleBadge: "Exemplo",
       certificatePreviewTitle: "CERTIFICADO DE CONCLUSÃO",
       issuedOn: "Emitido em",
-      preview: "Visualizar",
+      preview: "Visualização do Certificado",
       download: "Baixar PDF",
       downloadImage: "🖼 Download PNG",
       close: "Fechar",
       signInToAccessCertificates: "Faça login para acessar seus certificados.",
-      certificatesEmpty: "Conclua uma trilha para ganhar um certificado."
-    },
-    toast: { lessonDone: "Aula concluída!", lessonUndone: "Aula marcada como não concluída", progressReset: "Progresso resetado", exportProgressSuccess: "Progresso exportado com sucesso!", exportProgressFail: "Falha ao exportar progresso", importProgressSuccess: "Progresso importado com sucesso!", importProgressFail: "Falha ao importar progresso", invalidProgressFile: "Arquivo de progresso inválido", langChanged: "Idioma alterado", personaSaved: "Perfil atualizado", bookmarkAdded: "Aula favoritada", bookmarkRemoved: "Aula removida dos favoritos", quizPassed: "Quiz aprovado!", achievementUnlocked: "Conquista desbloqueada!", copySuccess: "Código copiado! Cole em seu projeto!", progressSavedLocal: "Progresso salvo localmente", certificateDownloaded: "Certificado baixado!", certificateDownloadError: "Erro" },
+      certificatesEmpty: "Conclua uma trilha para ganhar um certificado de conclusão.", lessonUndone: "Aula marcada como não concluída", progressReset: "Progresso resetado", exportProgressSuccess: "Progresso exportado com sucesso!", exportProgressFail: "Falha ao exportar progresso", importProgressSuccess: "Progresso importado com sucesso!", importProgressFail: "Falha ao importar progresso", invalidProgressFile: "Arquivo de progresso inválido", langChanged: "Idioma alterado", personaSaved: "Perfil atualizado", bookmarkAdded: "Aula favoritada", bookmarkRemoved: "Aula removida dos favoritos", quizPassed: "Quiz aprovado!", achievementUnlocked: "Conquista desbloqueada!", copySuccess: "Código copiado! Cole em seu projeto!", progressSavedLocal: "Progresso salvo localmente", certificateDownloaded: "Certificado baixado!", certificateDownloadError: "Erro" },
     // local guest sign-in removed
     footer: {
-      line1: "Null and Void QA Course · Do iniciante ao sênior",
+      line1: "Null and Void QA Course - do iniciante ao sênior",
       line2: "Aprenda QA de forma gratuita e prática.",
       title: "Biblioteca 15min",
       disclaimer: "Resumos interpretativos para estudantes e profissionais.",
@@ -131,8 +131,8 @@ window.TG_I18N = {
       howToStart: "Como começar:",
       steps: {
         step1: { title: "Escolha seu perfil:", desc: "Iniciante ou Intermediário" },
-        step2: { title: "Siga uma rota recomendada", desc: "ou explore trilhas" },
-        step3: { title: "Complete as aulas", desc: "do seu ritmo (0 pré-requisitos)" },
+        step2: { title: "Prática", desc: "Complete labs e aulas curtas para transformar teoria em hábitos reais de teste." },
+        step3: { title: "Portfólio", desc: "Aplique o que aprendeu em projetos e compartilhe seu progresso." },
         step4: { title: "Ganhe certificados", desc: "ao completar trilhas" }
       },
       closeBtn: "Já entendi",
@@ -144,17 +144,19 @@ window.TG_I18N = {
     price: "R$ 0",
     breadcrumb: { tracks: "Trilhas", roadmap: "Rotas", glossary: "Glossário", labs: "Labs", quiz: "Quiz" },
     lang: { toggle: "ENG", current: "PT" },
+    skip: { toContent: "Pular para o conteudo" },
+    search: { label: "Buscar conteudo", closePanel: "Fechar painel" },
     glossary: {
       title: "Glossário QA",
       subtitle: "Termos e conceitos essenciais explicados com clareza."
     },
     labs: {
       title: "Labs práticos",
-      subtitle: "Exercícios hands-on em ambientes reais de teste."
+      subtitle: "Exercícios práticos em ambientes reais de teste."
     },
     installBanner: {
       title: "Instale nosso app",
-      subtitle: "Acesse offline + notificações",
+      subtitle: "Acesse offline e receba atualizações quando disponível.",
       dismiss: "Não agora",
       install: "Instalar"
     },
@@ -167,8 +169,8 @@ window.TG_I18N = {
       step3: { title: "Acompanhe seu avanço", desc: "Monitore o progresso no painel para manter motivação e clareza sobre o que vem a seguir." }
     },
     quick: {
-      community: { title: "Comunidade oficial", desc: "Suporte prático para dúvidas e estudos ao vivo.", action: "Entrar →" },
-      summaries: { title: "Resumos de livros", desc: "Aprenda rápido com materiais selecionados para testers e QA.", action: "Ler agora →" }
+      community: { title: "Comunidade oficial", desc: "Suporte prático para dúvidas e estudos ao vivo.", action: "Entrar" },
+      summaries: { title: "Resumos de livros", desc: "Aprenda rápido com materiais selecionados para testers e QA.", action: "Ler agora" }
     },
     home: {
       emptyTitle: "Trilhas carregando...",
@@ -176,21 +178,21 @@ window.TG_I18N = {
     },
     verify: {
       title: "Verificação de certificado",
-      subtitle: "Confirme a autenticidade do certificado",
+      subtitle: "Confirme a autenticidade do certificado (verificação local neste navegador)",
       inputPlaceholder: "Cole o código de verificação (8 caracteres)",
       verifyButton: "Verificar",
       loginPrompt: "Faça login para verificar certificados.",
       loginLink: "Entrar para verificar certificados",
-      leaderboardTitle: "🏆 Certificados recentes",
-      backToCourse: "← Voltar para o curso",
+      leaderboardTitle: "Certificados recentes",
+      backToCourse: "Voltar para o curso",
       errorSignIn: "Faça login para verificar certificados.",
       errorInvalidCode: "Informe um código válido (8 caracteres).",
       invalidCertificateTitle: "Certificado inválido",
-      invalidCertificateMessage: "O código não corresponde aos dados do certificado. Possível adulteração.",
+      invalidCertificateMessage: "O código não corresponde aos dados do certificado. Possível adulteração ou código inválido.",
       certificateVerifiedTitle: "Certificado verificado!",
       certificateVerifiedSuccess: "✓ Este certificado é autêntico e foi gerado em {date}",
       certificateNotFoundTitle: "Certificado não encontrado",
-      certificateNotFoundMessage: "Este código não corresponde a nenhum certificado verificado. Verifique sua entrada.",
+      certificateNotFoundMessage: "Este código não foi encontrado nos registros locais deste navegador. Verifique o código.",
       labels: {
         name: "Nome:",
         path: "Trilha:",
@@ -205,10 +207,10 @@ window.TG_I18N = {
       labs: { label: "Labs práticos", title: "Exercícios reais de QA", desc: "Testes manuais, automação e análise de resultados em ambientes que simulam o mercado." },
       community: { label: "Comunidade ativa", title: "Suporte e networking", desc: "Entre no Discord, tire dúvidas e cresça junto com outros estudantes e profissionais." }
     },
-    roadmap: { start: "Começar →", why: "Por quê" }
+    roadmap: { start: "Começar agora", why: "Por quê" }
   },
   en: {
-    meta: { title: "Null and Void QA Course — Free QA Training EN + PT-BR", description: "Free QA training from zero to senior. 9 tracks, 130+ lessons, hands-on labs, and LinkedIn-ready certificates — no paywall, no signup." },
+    meta: { title: "Null and Void QA Course - Free QA Training EN + PT-BR", description: "Free QA course in EN + PT-BR with 5 practical tracks, lessons, quizzes, labs, and shareable certificates - no paywall, no signup." },
     nav: {
       home: "Home",
       tracks: "Paths",
@@ -222,9 +224,9 @@ window.TG_I18N = {
     },
     hero: {
       badge: "100% Free",
-      title: "Learn QA from zero to senior — free, practical, and clear.",
+      title: "Learn QA from zero to senior - free, practical, and clear.",
       subtitle: "Paths, labs, and progress for every QA career.",
-      description: "Structured paths, hands-on labs, real-world exercises, and community support. The most complete free QA course online — no paywall, no signup required.",
+      description: "Structured paths, hands-on labs, real-world exercises, and community support. A free QA course with practical tracks - no paywall, no signup required.",
       ctaExplore: "Explore paths",
       statBooks: "Books",
       statCategories: "Categories",
@@ -280,7 +282,7 @@ window.TG_I18N = {
       invalidCertificateTitle: "Invalid Certificate",
       invalidCertificateMessage: "The code does not match the certificate data. Possible tampering.",
       certificateVerifiedTitle: "Certificate Verified!",
-      certificateVerifiedSuccess: "✓ This certificate is authentic and was generated on {date}",
+      certificateVerifiedSuccess: "This certificate is authentic and was generated on {date}",
       certificateNotFoundTitle: "Certificate Not Found",
       certificateNotFoundMessage: "This code does not match any verified certificate. Please check your input.",
       labels: {
@@ -329,7 +331,7 @@ window.TG_I18N = {
       title: "Practical labs",
       subtitle: "Hands-on exercises in real testing environments."
     },
-    persona: { title: "What is your profile?", beginner: "Beginner", experienced: "Intermediate", senior: "Senior", saved: "Profile saved" },
+    persona: { title: "What is your profile?", beginner: "Beginner", experienced: "Intermediate", senior: "Sênior", saved: "Profile saved" },
     sections: {
       availableTracks: "Guild Paths",
       availableTracksSub: "Explore clear, free learning paths for QA step by step.",
@@ -349,13 +351,15 @@ window.TG_I18N = {
       achievementsSub: "Celebrate milestones and unlocked skills."
     },
     features: {
-      dual: { title: "Beginner + Senior", desc: "Guild Master notes inside each pathway for faster growth." },
+      dual: { title: "Beginner + Sênior", desc: "Guild Master notes inside each pathway for faster growth." },
       unlocked: { title: "Everything unlocked", desc: "Full access without barriers or subscriptions." },
-      tracks: { title: "9 paths", desc: "From zero to mastery." },
+      tracks: { title: "5 paths", desc: "From basics to advanced practice." },
       progress: { title: "Local progress", desc: "Your progress saved in the browser, no signup needed." }
     },
     track: { unlocked: "UNLOCKED", modules: "modules", hours: "h", hoursLong: "hours", free: "Free", lessonsDone: "lessons completed", lessonsProgress: "lessons", completed: "completed", inProgress: "In progress" },
     lesson: {
+      objectives: "What you'll learn",
+      prerequisites: "Prerequisites",
       freeAccess: "Free access",
       completed: "Completed",
       inProgress: "In progress",
@@ -368,10 +372,10 @@ window.TG_I18N = {
       seniorTitle: "Guild Master",
       tierBeginner: "Beginner",
       tierIntermediate: "Intermediate",
-      tierSenior: "Senior",
+      tierSênior: "Sênior",
       prev: "Previous",
       next: "Next",
-      quizIntro: "quick question(s) — test your understanding",
+      quizIntro: "quick question(s) - test your understanding",
       quizCheck: "Check",
       quizReset: "Reset",
       feedbackTitle: "Feedback",
@@ -382,14 +386,14 @@ window.TG_I18N = {
     },
     quiz: { title: "Path Quiz", start: "Start Quiz", takeQuiz: "Take Quiz", backTrack: "Back to Track", submit: "Check answers", passed: "Passed!", failed: "Try again", score: "Correct", questions: "questions", pass: "Pass", alreadyPassed: "You already passed this quiz!" },
     checklist: { title: "Final Project Checklist", progress: "items done" },
-    settings: { theme: "Theme", seniorMode: "Senior Mode", light: "Light", dark: "Dark", toggleThemeLight: "Switch to light theme", toggleThemeDark: "Switch to dark theme", toggleLanguage: "Switch language", themeLight: "Theme light", themeDark: "Theme dark", seniorModeOn: "Senior Mode ON", seniorModeOff: "Senior Mode", seniorModeOnToast: "Senior Mode ON — beginner tips hidden", seniorModeOffToast: "Senior Mode OFF" },
+    settings: { theme: "Theme", seniorMode: "Sênior Mode", light: "Light", dark: "Dark", toggleThemeLight: "Switch to light theme", toggleThemeDark: "Switch to dark theme", toggleLanguage: "Switch language", themeLight: "Theme light", themeDark: "Theme dark", seniorModeOn: "Sênior Mode ON", seniorModeOff: "Sênior Mode", seniorModeOnToast: "Sênior Mode ON - beginner tips hidden", seniorModeOffToast: "Sênior Mode OFF" },
     certificate: { title: "Guild Certificate", download: "Print / Save PDF" },
     filter: { all: "All", beginner: "Beginner", intermediate: "Intermediate", senior: "Advanced" },
     dashboard: {
       tracksTitle: "My paths",
       continueTitle: "Continue where you left off",
       continueBtn: "Resume lesson →",
-      searchPlaceholder: "Search paths or lessons…",
+      searchPlaceholder: "Search paths or lessons...",
       exportProgress: "Export progress",
       importProgress: "Import progress",
       resetProgress: "Reset progress",

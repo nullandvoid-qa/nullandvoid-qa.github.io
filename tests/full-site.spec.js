@@ -54,9 +54,12 @@ test.describe('Null and Void QA full site coverage', () => {
     await page.locator('label.quiz-option[data-qi="2"][data-oi="1"]').click();
     await page.locator('#quiz-form button[type="submit"]').click();
 
+    await page.waitForSelector('#quiz-result:not(.hidden)', { timeout: 5000 });
+
     await expect(page.locator('#quiz-result')).toContainText(/Aprovado!|Passed!/);
 
     await expect(page.locator('#lang-toggle')).toBeVisible();
+    await page.locator('#lang-toggle').waitFor({ state: "visible", timeout: 5000 });
     await page.locator('#lang-toggle').click();
     await expect(page.locator('#lang-label')).not.toBeEmpty();
 

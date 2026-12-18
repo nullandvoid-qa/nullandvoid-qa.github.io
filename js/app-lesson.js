@@ -63,10 +63,13 @@
       || 'Conteúdo indisponível no momento. Tente novamente mais tarde.';
   }
 
-  function renderLessonErrorState(lessonDetail, message) {
+  function renderLessonErrorState(lessonDetail, message, onRetry) {
     if (!lessonDetail) return;
+    const retryBtn = onRetry
+      ? `<button class="btn btn-primary" style="margin-top:1rem;" onclick="${onRetry}">Tentar novamente</button>`
+      : "";
     lessonDetail.innerHTML = buildEmptyState(
-      message || 'Não foi possível carregar a lição no momento. Tente novamente mais tarde.',
+      (message || 'Não foi possível carregar a lição no momento.') + retryBtn,
       'lesson-error-state',
     );
   }
@@ -182,7 +185,7 @@
           console.error('Failed to load lesson content:', error);
         }
         const errorMessage = getLessonLoadErrorMessage(helpers);
-        renderLessonErrorState(lessonDetail, errorMessage);
+        renderLessonErrorState(lessonDetail, errorMessage, "window.renderLesson(\"' + rawLesson.id + '\")");
         return;
       }
     }
@@ -276,6 +279,16 @@
       lessonDetail.innerHTML = `<article class="lesson-page"><h1>${safeEscapeHtml(contentLesson.title)}</h1><div class="lesson-body">${safeEscapeHtml(processedContent)}</div></article>`;
     }
 
+    // Inject JSON-LD structured data for lesson
+    injectLessonStructuredData({
+      rawLesson,
+      rawCourse,
+      track,
+      course,
+      contentLesson,
+      lang: state.lang,
+    });
+
     helpers.attachCopyButtons(document.getElementById("lesson-detail"));
 
     if (isFinalProject) {
@@ -326,6 +339,55 @@
         t: helpers.t,
       });
     }
+  }
+
+  // Inject JSON-LD structured data for lesson pages
+  function injectLessonStructuredData({ rawLesson, rawCourse, track, course, contentLesson, lang }) {
+    const isEn = lang === "en";
+    const baseUrl = "https://nullandvoid-qa.github.io";
+    const lessonUrl = baseUrl + "#lesson/" + rawLesson.id;
+    const courseUrl = baseUrl + "#track/" + track.id + "/course/" + rawCourse.id;
+    const trackUrl = baseUrl + "#track/" + track.id;
+
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      "name": contentLesson.title,
+      "description": (rawLesson.objectives || []).join(". ") || "",
+      "url": lessonUrl,
+      "inLanguage": isEn ? "en" : "pt-BR",
+      "isPartOf": {
+        "@type": "Course",
+        "name": course.title,
+        "description": track.description || "",
+        "url": courseUrl,
+        "provider": {
+          "@type": "EducationalOrganization",
+          "name": "Null and Void QA Course",
+          "url": baseUrl
+        },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "online",
+          "courseWorkload": contentLesson.duration || "PT0H",
+          "inLanguage": isEn ? "en" : "pt-BR"
+        }
+      },
+      "educationalLevel": rawLesson.objectives?.length ? "Intermediate" : "Beginner",
+      "teaches": rawLesson.objectives || [],
+      "datePublished": rawLesson.reviewed || "2026-01-01",
+      "dateModified": rawLesson.reviewed || "2026-01-01"
+    };
+
+    // Remove existing structured data for lesson
+    const existing = document.querySelector('script[type="application/ld+json"][data-lesson-schema]');
+    if (existing) existing.remove();
+
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.setAttribute("data-lesson-schema", "true");
+    script.textContent = JSON.stringify(schema);
+    document.head.appendChild(script);
   }
 
   window.NVAppLesson = {

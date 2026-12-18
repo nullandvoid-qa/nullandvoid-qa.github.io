@@ -497,6 +497,11 @@
       helpers,
     );
 
+    // Inject JSON-LD structured data for track
+    if (typeof injectTrackStructuredData === "function") {
+      injectTrackStructuredData(track, [], helpers.t.lang || "pt");
+    }
+
     container.querySelectorAll(".lesson-item").forEach((el) => {
       const open = () => navigate("lesson", { lessonId: el.dataset.lesson });
       bindAccessibleAction(el, open);
@@ -1017,7 +1022,7 @@
     const previewHtml = `
       <div class="cert-preview" role="img" aria-label="${translate('dashboard.certificatePreviewAria', lang === 'en' ? 'Certificate preview' : 'Pré-visualização do certificado')}">
         <div class="cert-preview__badge">${previewBadge}</div>
-        <div class="cert-preview__title">${translate('dashboard.certificatePreviewTitle', lang === 'en' ? 'CERTIFICATE OF COMPLETION' : 'CERTIFICADO DE CONCLUSÃO')}</div>
+        <div class="cert-preview__title">${translate('dashboard.certificatePreviewTitle', lang === 'en' ? 'CERTIFICATE OF COMPLETION' : 'CERTIFICADO DE CONCLUSAO')}</div>
         <div class="cert-preview__name">${escapeHtml(userName)}</div>
         <div class="cert-preview__track">${escapeHtml(trackTitle)}</div>
         <div class="cert-preview__footer">${translate('dashboard.issuedOn', lang === 'en' ? 'Issued on' : 'Emitido em')} ${issueDate}
@@ -1632,6 +1637,47 @@
     return `<div class="search-empty" role="status" aria-live="polite">${safeEscapeHtml(message == null ? '' : String(message))}</div>`;
   }
 
+
+  // Inject JSON-LD structured data for track/course pages
+  function injectTrackStructuredData(track, courses, lang) {
+    const isEn = lang === "en";
+    const baseUrl = "https://nullandvoid-qa.github.io";
+    const trackUrl = baseUrl + "#track/" + track.id;
+
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "Course",
+      "name": track.title,
+      "description": track.description || "",
+      "url": trackUrl,
+      "inLanguage": isEn ? "en" : "pt-BR",
+      "provider": {
+        "@type": "EducationalOrganization",
+        "name": "Null and Void QA Course",
+        "url": baseUrl
+      },
+      "hasCourseInstance": {
+        "@type": "CourseInstance",
+        "courseMode": "online",
+        "courseWorkload": "PT" + (track.hours || "40") + "H",
+        "inLanguage": isEn ? "en" : "pt-BR"
+      },
+      "educationalLevel": track.level || "Intermediate",
+      "teaches": track.topics || [],
+      "datePublished": "2026-01-01",
+      "dateModified": "2026-01-01"
+    };
+
+    // Remove existing structured data for track
+    const existing = document.querySelector('script[type="application/ld+json"][data-track-schema]');
+    if (existing) existing.remove();
+
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.setAttribute("data-track-schema", "true");
+    script.textContent = JSON.stringify(schema);
+    document.head.appendChild(script);
+  }
   const api = {
     createFilterChipMarkup,
     getAvatarState,

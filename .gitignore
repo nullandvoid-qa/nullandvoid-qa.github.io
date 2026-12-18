@@ -1,6 +1,7 @@
-node_modules/
+﻿node_modules/
 coverage/
 test-results.json
+test-output*.txt
 allure-results/
 allure-report/
 *.log
@@ -8,3 +9,18 @@ allure-report/
 .env
 .vscode/
 .idea/
+playwright-report/
+test-results/
+page-debug.html
+quiz-*.json
+track-*.json
+live-*.png
+quiz-page.png
+tmp-*.txt
+certificate-preview.pdf
+analysis-report.md
+
+# Local scratch / review artifacts
+artifacts/
+tmp-*.js
+tmp-*.py

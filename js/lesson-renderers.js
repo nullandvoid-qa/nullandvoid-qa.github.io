@@ -43,10 +43,24 @@
       <span class="lesson-meta-item">${done ? (icons ? icons.get('check', '', '14') + ' ' : '✓ ') + t("lesson.completed") : (icons ? icons.get('book', '', '14') + ' ' : '') + t("lesson.inProgress")}</span>
     </div>`;
 
+    // Objectives section
+    let objectivesHtml = "";
+    if (rawLesson.objectives?.length) {
+      objectivesHtml = `<div class="lesson-objectives"><h3>${icons ? icons.get('target', '', '16') + ' ' : ''}${t("lesson.objectives")}</h3><ul>${rawLesson.objectives.map(o => `<li>${escapeHtml(o)}</li>`).join("")}</ul></div>`;
+    }
+
+    // Prerequisites section
+    let prerequisitesHtml = "";
+    if (rawLesson.prerequisites?.length) {
+      prerequisitesHtml = `<div class="lesson-prerequisites"><h3>${icons ? icons.get('bookOpen', '', '16') + ' ' : ''}${t("lesson.prerequisites")}</h3><ul>${rawLesson.prerequisites.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>`;
+    }
+
     return `
       <article class="lesson-content">
         ${lessonHeader}
         ${metaRow}
+        ${objectivesHtml}
+        ${prerequisitesHtml}
         ${primerHtml}
         <div class="lesson-body">${processedContent}</div>
         ${seniorHtml}

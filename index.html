@@ -3,27 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Null and Void QA Course — formação gratuita em QA do zero ao sênior com trilhas, aulas práticas, labs e certificados." />
-    <meta
-      name="keywords"
-      content="QA, testes, automação, testes de software, curso gratuito, formação QA"
-    />
+    <meta name="description" content="Curso gratuito de QA em PT-BR e EN com trilhas praticas, quizzes, labs e certificados." />
+    <meta name="keywords" content="QA, testes, automacao, testes de software, curso gratuito, formacao QA" />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://nullandvoid-qa.github.io/" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:title" content="Null and Void QA Course" />
-    <meta property="og:description" content="Formação gratuita em QA do zero ao sênior com trilhas, aulas práticas e labs reais." />
+    <meta property="og:description" content="Curso gratuito de QA em PT-BR e EN com trilhas praticas, quizzes, labs e certificados para compartilhar." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://nullandvoid-qa.github.io/" />
     <meta property="og:image" content="https://nullandvoid-qa.github.io/images/og-image.png" />
-    <meta property="og:image:alt" content="Null and Void QA Course — free QA training and certifications" />
+    <meta property="og:image:alt" content="Null and Void QA Course - free QA training and certifications" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Null and Void QA Course" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Null and Void QA Course" />
-    <meta name="twitter:description" content="Formação gratuita em QA do zero ao sênior com trilhas, aulas práticas e labs reais." />
+    <meta name="twitter:description" content="Curso gratuito de QA em PT-BR e EN com trilhas praticas, quizzes, labs e certificados para compartilhar." />
     <meta name="twitter:image" content="https://nullandvoid-qa.github.io/images/og-image.png" />
     <meta name="twitter:image:alt" content="Null and Void QA Course branding card" />
     <title>Null and Void QA Course</title>
@@ -34,10 +31,7 @@
       <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     </noscript>
     <link rel="stylesheet" href="css/styles.css">
-    <link
-      rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='70'>⚔</text></svg>"
-    />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
     <!-- PWA Support -->
     <meta name="theme-color" content="#1a1a1a" />
     <link rel="manifest" href="manifest.json" />
@@ -45,15 +39,20 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Null and Void" />
-    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'><rect fill='%2310b981' width='180' height='180' rx='40'/><text x='90' y='120' font-size='70' font-weight='bold' fill='white' text-anchor='middle'>🎓</text></svg>" />
+                <link rel="apple-touch-icon" href="images/apple-touch-icon.svg" />
+    <link rel="icon" type="image/svg+xml" href="images/icon-192x192.svg" sizes="192x192" />
+    <link rel="icon" type="image/svg+xml" href="images/icon-512x512.svg" sizes="512x512" />
+    <link rel="mask-icon" href="images/favicon.svg" color="#00e5ff" />
+    <meta name="msapplication-TileColor" content="#1a1a1a" />
+    <meta name="msapplication-TileImage" content="images/icon-144x144.svg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "EducationalOrganization",
         "name": "Null and Void QA Course",
         "url": "https://nullandvoid-qa.github.io/",
-        "description": "Formação gratuita em QA do zero ao sênior com trilhas, aulas práticas, labs e certificados.",
-        "logo": "https://nullandvoid-qa.github.io/images/og-image.svg",
+        "description": "Free QA course in EN + PT-BR with practical tracks, lessons, quizzes, labs, and shareable certificates.",
+        "logo": "https://nullandvoid-qa.github.io/images/og-image.png",
         "sameAs": [
           "https://discord.gg/evVQqq4rf"
         ]
@@ -65,7 +64,7 @@
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   </head>
   <body>
-    <a href="#main-content" class="skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link" data-i18n="skip.toContent">Skip to content</a>
 
     <header class="header">
       <div class="header-inner">
@@ -103,7 +102,7 @@
               class="lang-toggle"
               aria-label="Switch language"
             >
-              <span class="lang-flag">🇧🇷</span>
+              <span class="lang-flag" aria-hidden="true">PT/EN</span>
               <span id="lang-label" data-i18n="lang.toggle">ENG</span>
             </button>
             <!-- Auth Section -->
@@ -142,7 +141,7 @@
           <div class="hero-inner">
             <div class="hero-copy">
               <h1 class="hero-title" data-i18n="hero.title">Formação QA com clareza, prática e caminho definido.</h1>
-              <p class="hero-description" data-i18n="hero.description">Trilhas objetivas, aulas práticas, labs e apoio da comunidade. A melhor jornada gratuita para quem quer virar QA com confiança.</p>
+              <p class="hero-description" data-i18n="hero.description">Trilhas objetivas, aulas práticas, labs e apoio da comunidade. Uma jornada gratuita para aprender QA com prática e confiança.</p>
               <div class="hero-actions">
                 <button class="btn btn-primary" data-nav="tracks" data-i18n="hero.ctaExplore">Explorar trilhas</button>
                 <button class="btn btn-secondary" data-nav="roadmap" data-i18n="nav.roadmap">Ver rotas</button>
@@ -257,7 +256,7 @@
         <div class="home-discovery-panel">
           <div class="search-bar-wrap">
             <span class="search-icon" data-icon="search" data-icon-size="18"></span>
-            <label for="global-search" class="sr-only">Buscar conteúdo</label>
+            <label for="global-search" class="sr-only" data-i18n="search.label">Buscar conteudo</label>
             <input
               type="search"
               id="global-search"
@@ -265,7 +264,7 @@
               data-i18n-placeholder="dashboard.searchPlaceholder"
               placeholder="Buscar…"
               autocomplete="off"
-              aria-label="Buscar conteúdo"
+              aria-label="Buscar conteudo" data-i18n-label="search.label"
             />
             <div id="search-results" class="search-results hidden"></div>
           </div>
@@ -338,7 +337,7 @@
             </div>
             <div class="feature-card">
               <div class="feature-icon" data-icon="tracks" data-icon-size="28"></div>
-              <h3 data-i18n="features.tracks.title">9 trilhas</h3>
+              <h3 data-i18n="features.tracks.title">5 trilhas</h3>
               <p data-i18n="features.tracks.desc">Do zero à maestria.</p>
             </div>
             <div class="feature-card">
@@ -372,60 +371,8 @@
           Caminhos curados para cada objetivo.
         </p>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2rem;">
-          <!-- Rota do Recruta -->
-          <div style="background: var(--bg-elevated); border-radius: 12px; padding: 2rem; border-left: 4px solid #00e5ff;">
-            <h3 style="margin-top: 0; display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem;">
-              <span data-icon="seedling" data-icon-size="20" style="color:#00e5ff;"></span> Rota do Recruta
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Para quem nunca trabalhou com QA</p>
-            <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem;">
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="flag" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> Fundamentos de QA (40h)</div>
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="flag" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> Testes Manuais (30h)</div>
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="flag" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> BDD &amp; Gherkin (25h)</div>
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="flag" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> Primeira Automação (40h)</div>
-              <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); font-weight: 600; display:flex;align-items:center;gap:0.5rem;">
-                <span data-icon="target" data-icon-size="16" style="color:#00e5ff;"></span> Total: ~8 semanas
-              </div>
-            </div>
-          </div>
+        <div id="roadmap-content" class="roadmap-grid"></div>
 
-          <!-- Rota do Mestre -->
-          <div style="background: var(--bg-elevated); border-radius: 12px; padding: 2rem; border-left: 4px solid #ff2d78;">
-            <h3 style="margin-top: 0; display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem;">
-              <span data-icon="crown" data-icon-size="20" style="color:#ff2d78;"></span> Rota do Mestre
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Para QA intermediário → sênior</p>
-            <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem;">
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="flag" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> Automação Web Avançada (50h)</div>
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="flag" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> API Testing + Performance (45h)</div>
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="flag" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> Segurança &amp; Testes (40h)</div>
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="flag" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> Liderança &amp; Arquitetura (50h)</div>
-              <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); font-weight: 600; display:flex;align-items:center;gap:0.5rem;">
-                <span data-icon="target" data-icon-size="16" style="color:#ff2d78;"></span> Total: ~12 semanas
-              </div>
-            </div>
-          </div>
-
-          <!-- Rota Especialista -->
-          <div style="background: var(--bg-elevated); border-radius: 12px; padding: 2rem; border-left: 4px solid #f59e0b;">
-            <h3 style="margin-top: 0; display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.5rem;">
-              <span data-icon="settings" data-icon-size="20" style="color:#f59e0b;"></span> Rota Especialista
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Deep dives em tópicos específicos</p>
-            <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem;">
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="security" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> Segurança (35h)</div>
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="mobile" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> Mobile Automation (40h)</div>
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="perf" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> Performance &amp; Load (40h)</div>
-              <div style="display:flex;align-items:center;gap:0.5rem;"><span data-icon="accessibility" data-icon-size="14" style="color:var(--text-muted);flex-shrink:0;"></span> Acessibilidade (30h)</div>
-              <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border); font-weight: 600; display:flex;align-items:center;gap:0.5rem;">
-                <span data-icon="target" data-icon-size="16" style="color:#f59e0b;"></span> Pick &amp; mix
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div id="roadmap-content"></div>
       </section>
 
       <section id="view-glossary" class="view">
@@ -607,8 +554,7 @@
           <div style="margin-bottom: 1rem; color: var(--accent);" data-icon="starter" data-icon-size="48"></div>
           <h2 id="onboarding-title" style="margin-bottom: 1rem; font-size: 1.5rem;" data-i18n="onboarding.title">Bem-vindo(a)!</h2>
           <p style="color: var(--text-muted); margin-bottom: 2rem; line-height: 1.6;" data-i18n="onboarding.description">
-            Esta é uma plataforma <strong>100% gratuita</strong> para você aprender QA do zero até senior. Sem cadastro, sem paywall.
-          </p>
+            Esta é uma plataforma <strong>100% gratuita</strong> para você aprender QA do zero até sênior. Sem cadastro, sem paywall.</p>
           
           <div style="background: var(--surface-2); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; text-align: left;">
             <h3 style="margin-top: 0; margin-bottom: 1rem; font-size: 1.1rem;" data-i18n="onboarding.howToStart">Como começar:</h3>

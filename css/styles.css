@@ -1493,6 +1493,43 @@ a:hover { text-decoration: underline; }
   color: var(--text-muted);
 }
 
+/* Lesson Objectives & Prerequisites */
+.lesson-objectives,
+.lesson-prerequisites {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.lesson-objectives h3,
+.lesson-prerequisites h3 {
+  font-size: 1rem;
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lesson-objectives ul,
+.lesson-prerequisites ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.lesson-objectives li,
+.lesson-prerequisites li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.lesson-objectives li:last-child,
+.lesson-prerequisites li:last-child {
+  margin-bottom: 0;
+}
+
 .lesson-body {
   font-size: 1rem;
   line-height: 1.75;
@@ -2214,7 +2251,7 @@ a:hover { text-decoration: underline; }
   padding: 2rem;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  animation: fadeIn 0.3s ease;
+  opacity: 1;
 }
 
 .quiz-result-icon { font-size: 3rem; margin-bottom: 0.5rem; }

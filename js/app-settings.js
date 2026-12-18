@@ -94,26 +94,28 @@
 
   function applyStaticI18n() {
     const t = getTranslator();
+
+    const resolve = (key) => {
+      if (!key) return null;
+      const value = t(key);
+      return value && value !== key ? value : null;
+    };
+
     document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.dataset.i18n;
-      // Preserve existing static content unless explicitly forced.
-      const force = el.dataset.i18nForce === 'true';
-      if (key && (force || !el.textContent || !el.textContent.trim())) el.textContent = t(key);
+      const value = resolve(el.dataset.i18n);
+      if (value) el.textContent = value;
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-      const key = el.dataset.i18nPlaceholder;
-      const force = el.dataset.i18nPlaceholderForce === 'true';
-      if (key && (force || !el.placeholder || !String(el.placeholder).trim())) el.placeholder = t(key);
+      const value = resolve(el.dataset.i18nPlaceholder);
+      if (value) el.placeholder = value;
     });
     document.querySelectorAll('[data-i18n-title]').forEach((el) => {
-      const key = el.dataset.i18nTitle;
-      const force = el.dataset.i18nTitleForce === 'true';
-      if (key && (force || !el.title || !String(el.title).trim())) el.title = t(key);
+      const value = resolve(el.dataset.i18nTitle);
+      if (value) el.title = value;
     });
     document.querySelectorAll('[data-i18n-label]').forEach((el) => {
-      const key = el.dataset.i18nLabel;
-      const force = el.dataset.i18nLabelForce === 'true';
-      if (key && (force || !el.getAttribute('aria-label') || !String(el.getAttribute('aria-label')).trim())) el.setAttribute('aria-label', t(key));
+      const value = resolve(el.dataset.i18nLabel);
+      if (value) el.setAttribute('aria-label', value);
     });
 
     const langToggle = getElement('lang-toggle');
@@ -186,9 +188,34 @@
     state.lang = newLang === 'en' ? 'en' : 'pt';
     safeSetLocalStorage('testers-guild-lang', state.lang);
     document.documentElement.lang = state.lang === 'en' ? 'en' : 'pt-BR';
-    if (typeof document.title !== 'undefined') document.title = t('meta.title', document.title || '');
+    const defaultMeta = state.lang === 'en'
+      ? {
+          title: 'Null and Void QA Course - Free QA Course (EN + PT-BR)',
+          description: 'Free QA course in EN + PT-BR with practical tracks, lessons, quizzes, labs, and shareable certificates.'
+        }
+      : {
+          title: 'Null and Void QA Course - Curso gratuito de QA (PT-BR + EN)',
+          description: 'Curso gratuito de QA em PT-BR e EN com trilhas praticas, quizzes, labs e certificados para compartilhar.'
+        };
+
+    const title = t('meta.title', defaultMeta.title);
+    const description = t('meta.description', defaultMeta.description);
+    if (typeof document.title !== 'undefined') document.title = title;
+
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.content = t('meta.description', metaDesc.content || '');
+    if (metaDesc) metaDesc.content = description;
+
+    const ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (ogLocale) ogLocale.setAttribute('content', state.lang === 'en' ? 'en_US' : 'pt_BR');
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', title);
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', description);
+    const twTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twTitle) twTitle.setAttribute('content', title);
+    const twDesc = document.querySelector('meta[name="twitter:description"]');
+    if (twDesc) twDesc.setAttribute('content', description);
+
     if (typeof renderNavLinks === 'function') renderNavLinks();
     if (typeof applyStaticI18n === 'function') applyStaticI18n();
     if (typeof applyTheme === 'function') applyTheme();
