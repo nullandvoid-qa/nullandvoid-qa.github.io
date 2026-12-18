@@ -64,7 +64,7 @@ test.describe("Lesson exploration coverage", () => {
       await page.locator("#btn-bookmark").waitFor({ state: "visible", timeout: 5000 });
       await page.locator("#btn-bookmark").click();
       await page.waitForTimeout(150);
-      await expect(page.locator(".btn-bookmark.bookmarked")).toBeVisible();
+      await expect(page.locator("#btn-bookmark")).toHaveClass("bookmarked");
 
       await page.locator("#btn-complete").click();
       await page.waitForTimeout(150);
