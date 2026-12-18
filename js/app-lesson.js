@@ -1,4 +1,4 @@
-(function () {
+﻿(function () {
   function getState() {
     return window.NVApp?.state || {};
   }
@@ -347,8 +347,6 @@
     const baseUrl = "https://nullandvoid-qa.github.io";
     const lessonUrl = baseUrl + "#lesson/" + rawLesson.id;
     const courseUrl = baseUrl + "#track/" + track.id + "/course/" + rawCourse.id;
-    const trackUrl = baseUrl + "#track/" + track.id;
-
     const schema = {
       "@context": "https://schema.org",
       "@type": "LearningResource",
@@ -397,3 +395,4 @@
   };
   window.renderLesson = renderLesson;
 })();
+

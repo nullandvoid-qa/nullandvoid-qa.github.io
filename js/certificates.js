@@ -1,4 +1,4 @@
-// Certificate generation module
+﻿// Certificate generation module
 (function() {
   "use strict";
 
@@ -14,7 +14,7 @@
     if (typeof userName === 'string') {
       const trimmed = userName.trim();
       if (/^convidad/i.test(trimmed) || /^convidado$/i.test(trimmed)) return 'Guest';
-      if (/^anônimo$/i.test(trimmed) || /^anonimo$/i.test(trimmed)) return 'Guest';
+      if (/^anÃ´nimo$/i.test(trimmed) || /^anonimo$/i.test(trimmed)) return 'Guest';
       return trimmed || '';
     }
     return '';
@@ -188,7 +188,7 @@
     pdf.text(`Verification ID: ${credentialId}`, 105, 138, { align: 'center' });
 
     if (typeof pdf.setFontSize === 'function') pdf.setFontSize(10);
-    pdf.text(`Skills: ${skills.slice(0, 5).join(' • ')}`, 105, 150, { align: 'center' });
+    pdf.text(`Skills: ${skills.slice(0, 5).join(' â€¢ ')}`, 105, 150, { align: 'center' });
   }
 
   function createCanvasForCertificate(width = 1920, height = 1080) {
@@ -316,8 +316,8 @@
       function isLikelyPortuguese(text) {
         if (!text || typeof text !== 'string') return false;
         // accented characters common in PT
-        if (/[áàãâéêíóôõúçÁÀÃÂÉÊÍÓÔÕÚÇ]/.test(text)) return true;
-        const ptWords = ['teste','testes','avanç','curso','trilha','convidad','emitido','emitida','emitido'];
+        if (/[\u00e1\u00e0\u00e3\u00e2\u00e9\u00ea\u00ed\u00f3\u00f4\u00f5\u00fa\u00e7\u00c1\u00c0\u00c3\u00c2\u00c9\u00ca\u00cd\u00d3\u00d4\u00d5\u00da\u00c7]/.test(text)) return true;
+        const ptWords = ['teste','testes','avan\u00e7','curso','trilha','convidad','emitido','emitida'];
         const lower = text.toLowerCase();
         return ptWords.some(w => lower.indexOf(w) !== -1);
       }
@@ -775,3 +775,5 @@
     }
   };
 })();
+
+

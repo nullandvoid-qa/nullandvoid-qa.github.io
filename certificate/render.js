@@ -1,97 +1,159 @@
-// Lightweight renderer to fill the template with data and export as data URL
-(function(global){
-  async function renderCertificate(data) {
-    let root = document.getElementById('certificate-root');
-    let wrapper = null;
+﻿/**
+ * CertificateRenderer — renders certificate/template.html with real data via html2canvas.
+ *
+ * Usage: window.CertificateRenderer.renderCertificate(payload) -> Promise<string> (data URL PNG)
+ *
+ * Falls back to a plain canvas render when html2canvas is unavailable.
+ */
+(function (global) {
+  "use strict";
 
-    if (!root) {
-      // Fetch template and inject hidden into DOM
-      try {
-        const res = await fetch('/certificate/template.html', { cache: 'no-store' });
-        const text = await res.text();
-        const parser = new DOMParser();
-        const doc = parser.parseFromString(text, 'text/html');
-        const tplRoot = doc.getElementById('certificate-root');
-        const tplStyle = Array.from(doc.querySelectorAll('style')).map(s => s.textContent).join('\n');
-
-        if (!tplRoot) throw new Error('Template root not found in template.html');
-
-        wrapper = document.createElement('div');
-        wrapper.style.position = 'absolute';
-        wrapper.style.left = '-9999px';
-        wrapper.id = 'nv-certificate-wrapper';
-
-        if (tplStyle) {
-          const style = document.createElement('style');
-          style.textContent = tplStyle;
-          wrapper.appendChild(style);
+  // Resolve the template URL relative to this script's own location so it
+  // works at any domain (GitHub Pages, localhost, file://).
+  function getTemplateUrl() {
+    try {
+      var scripts = document.querySelectorAll('script[src]');
+      for (var i = 0; i < scripts.length; i++) {
+        var src = scripts[i].src || '';
+        if (src.indexOf('certificate/render.js') !== -1) {
+          return src.replace('render.js', 'template.html');
         }
-
-        wrapper.appendChild(tplRoot);
-        document.body.appendChild(wrapper);
-        root = wrapper.querySelector('#certificate-root');
-      } catch (err) {
-        throw new Error('Failed to load certificate template: ' + err.message);
       }
-    } else {
-      // If root exists in page, we'll clone into a hidden wrapper to avoid layout shift
-      wrapper = document.createElement('div');
-      wrapper.style.position = 'absolute';
-      wrapper.style.left = '-9999px';
-      wrapper.id = 'nv-certificate-wrapper-clone';
-      wrapper.appendChild(root.cloneNode(true));
-      document.body.appendChild(wrapper);
-      root = wrapper.querySelector('#certificate-root');
-    }
-
-    // populate fields inside the cloned root
-    const setText = (id, value) => {
-      const el = root.querySelector(`#${id}`);
-      if (!el) return;
-      if (id === 'description') el.innerHTML = value || '';
-      else el.textContent = value || el.textContent;
-    };
-
-    const recipientName = data?.recipient?.name || data?.recipient || '';
-    const courseTitle = data?.course?.name || data?.course || '';
-    const courseDescription = data?.course?.description || data?.course?.subtitle || '';
-    const durationValue = data?.course?.duration || data?.duration || '';
-    const issuedValue = data?.credential?.issued ? new Date(data.credential.issued).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-
-    if (data.id) setText('cert-id-val', data.id);
-    if (recipientName) setText('student-name', recipientName);
-    if (courseTitle) setText('course-title', courseTitle);
-    if (durationValue) setText('duration', durationValue);
-    if (data.score) setText('score', data.score);
-    setText('issued', issuedValue);
-    if (courseDescription) setText('course-description', courseDescription);
-
-    const width = 1200;
-    const height = 850;
-
-    // If html2canvas is present use it for full fidelity rendering.
-    // Render the actual DOM node attached to the hidden wrapper.
-    if (window.html2canvas) {
-      const c = await window.html2canvas(root, { width, height });
-      if (wrapper && wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
-      return c.toDataURL('image/png');
-    }
-
-    // Simple fallback: draw minimal representation to ensure a valid PNG
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#07111f';
-    ctx.fillRect(0,0,width,height);
-    ctx.fillStyle = '#fff';
-    ctx.font = '24px Arial';
-    ctx.fillText(data.recipient || 'RECIPIENT', 60, 200);
-    ctx.fillText(data.course || 'COURSE', 60, 240);
-
-    if (wrapper && wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
-    return canvas.toDataURL('image/png');
+    } catch (e) { /* ignore */ }
+    // Best-effort absolute path
+    return '/certificate/template.html';
   }
 
-  global.CertificateRenderer = { renderCertificate };
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function populateRoot(root, data) {
+    var setText = function (id, value) {
+      var el = root.querySelector('#' + id);
+      if (!el) return;
+      el.textContent = value || el.textContent;
+    };
+
+    var recipientName  = (data && data.recipient && data.recipient.name) || (data && data.recipient) || '';
+    var courseTitle    = (data && data.course && data.course.name) || (data && data.course) || '';
+    var courseDesc     = (data && data.course && (data.course.description || data.course.subtitle)) || '';
+    var duration       = (data && data.course && data.course.duration) || (data && data.duration) || '40 Hours';
+    var credentialId   = (data && data.credential && data.credential.id) || '';
+    var verifyHint     = credentialId
+      ? 'nullandvoid-qa.github.io/verify.html?code=' + credentialId.replace(/^NVA-/, '')
+      : 'nullandvoid-qa.github.io/verify.html';
+
+    var rawDate = data && data.credential && data.credential.issued;
+    var issued;
+    try {
+      issued = rawDate
+        ? new Date(rawDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
+        : new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    } catch (e) {
+      issued = rawDate || new Date().toLocaleDateString();
+    }
+
+    if (recipientName) setText('student-name', recipientName.toUpperCase());
+    if (courseTitle)   setText('course-title', '"' + courseTitle + '"');
+    if (courseDesc)    setText('course-description', 'has successfully completed the professional training in ' + courseTitle + ', demonstrating practical knowledge in ' + courseDesc);
+    setText('duration', duration);
+    setText('issued', issued);
+    if (credentialId)  setText('verify-code', credentialId);
+    setText('verify-hint', verifyHint);
+
+    // Skills chips
+    var skillsRow = root.querySelector('#skills-row');
+    if (skillsRow) {
+      var skills = (data && Array.isArray(data.skills) && data.skills.length)
+        ? data.skills.slice(0, 6)
+        : ['Testing', 'Automation', 'Quality Assurance'];
+      skillsRow.innerHTML = skills.map(function (s) {
+        return '<span class="skill-chip">' + escapeHtml(s) + '</span>';
+      }).join('');
+    }
+  }
+
+  async function renderCertificate(data) {
+    var templateUrl = getTemplateUrl();
+    var wrapper;
+    var root;
+
+    try {
+      var res = await fetch(templateUrl, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var text = await res.text();
+      var parser = new DOMParser();
+      var doc = parser.parseFromString(text, 'text/html');
+      var tplRoot = doc.getElementById('certificate-root');
+      var tplStyles = Array.from(doc.querySelectorAll('style')).map(function (s) { return s.textContent; }).join('\n');
+
+      if (!tplRoot) throw new Error('certificate-root not found in template.html');
+
+      wrapper = document.createElement('div');
+      wrapper.style.cssText = 'position:fixed;left:-9999px;top:0;width:1200px;height:850px;overflow:hidden;z-index:-1';
+      wrapper.id = 'nv-cert-render-wrapper';
+
+      if (tplStyles) {
+        var styleEl = document.createElement('style');
+        styleEl.textContent = tplStyles;
+        wrapper.appendChild(styleEl);
+      }
+      wrapper.appendChild(tplRoot);
+      document.body.appendChild(wrapper);
+      root = tplRoot;
+
+      populateRoot(root, data);
+
+      // Give the browser one frame to apply styles
+      await new Promise(function (resolve) { requestAnimationFrame(resolve); });
+
+    } catch (err) {
+      if (wrapper && wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
+      throw new Error('CertificateRenderer: template load failed — ' + err.message);
+    }
+
+    var dataUrl;
+
+    if (window.html2canvas) {
+      try {
+        var canvas = await window.html2canvas(root, {
+          width: 1200,
+          height: 850,
+          scale: 1,
+          useCORS: true,
+          backgroundColor: '#07111f',
+          logging: false,
+        });
+        dataUrl = canvas.toDataURL('image/png');
+      } catch (renderErr) {
+        if (wrapper && wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
+        throw new Error('CertificateRenderer: html2canvas failed — ' + renderErr.message);
+      }
+    } else {
+      // Minimal text-only fallback when html2canvas is not available
+      var fb = document.createElement('canvas');
+      fb.width = 1200; fb.height = 850;
+      var ctx = fb.getContext('2d');
+      ctx.fillStyle = '#07111f'; ctx.fillRect(0, 0, 1200, 850);
+      ctx.fillStyle = '#00e5ff'; ctx.font = 'bold 32px Arial'; ctx.textAlign = 'center';
+      ctx.fillText('CERTIFICATE OF COMPLETION', 600, 160);
+      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 60px Arial';
+      var name = (data && data.recipient && data.recipient.name) || '';
+      ctx.fillText(name.toUpperCase(), 600, 300);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '22px Arial';
+      var cname = (data && data.course && data.course.name) || '';
+      ctx.fillText(cname, 600, 360);
+      dataUrl = fb.toDataURL('image/png');
+    }
+
+    if (wrapper && wrapper.parentNode) wrapper.parentNode.removeChild(wrapper);
+    return dataUrl;
+  }
+
+  global.CertificateRenderer = { renderCertificate: renderCertificate };
 })(window);
