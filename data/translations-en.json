@@ -1,8 +1,8 @@
 {
   "track.starter.title": "Basic Testing",
   "track.starter.description": "Your journey as a Guild recruit. QA fundamentals, manual testing, and first automation steps.",
-  "track.web.title": "Frontend Forge",
-  "track.web.description": "Build resilient web automations with Cypress, Playwright, Selenium, and modern frameworks.",
+  "track.web.title": "Web Automation",
+  "track.web.description": "Master web test automation with Playwright, Cypress, and Selenium. From basics to scalable frameworks.",
   "track.api.title": "Integration Workshop",
   "track.api.description": "Build trust between systems. REST, contracts, Postman, and end-to-end API automation.",
   "track.mobile.title": "Mobile Testing Track",
@@ -39,8 +39,8 @@
   "course.s10.title": "First Steps in Automation",
   "course.s11.title": "Market and Career",
   "course.s12.title": "Starter Final Project",
-  "course.w1.title": "Advanced JavaScript for Web Automation",
-  "course.w2.title": "Cypress — Basic to Advanced",
+  "course.w1.title": "Web Automation Fundamentals",
+  "course.w2.title": "Advanced Automation",
   "course.w3.title": "Playwright — Modern Automation",
   "course.w4.title": "Selenium + Java",
   "course.w5.title": "Robot Framework Web",
@@ -134,5 +134,8 @@
     "message": "Content is not available right now, but you can still return to the homepage.",
     "cta": "Return to home",
     "lang": "en"
-  }
+  },
+  "lesson.w1-l1.title": "Why Automate and Tool Selection",
+  "course.cw1.title": "Web Automation Fundamentals",
+  "lesson.cw1-l1.title": "Why Automate and Tool Selection"
 }
