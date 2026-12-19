@@ -6,7 +6,7 @@
  * @global clients
  */
 
-const CACHE_VERSION = "v1.0.14";
+const CACHE_VERSION = "v1.0.15";
 const CACHE_NAME = `nullandvoid-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `nullandvoid-runtime-${CACHE_VERSION}`;
 
@@ -19,7 +19,9 @@ const NETWORK_FIRST_ASSETS = [
 
 function isNetworkFirstAsset(request) {
   const url = new URL(request.url);
-  return NETWORK_FIRST_ASSETS.includes(url.pathname) || url.pathname.startsWith("/data/");
+  return NETWORK_FIRST_ASSETS.includes(url.pathname)
+    || url.pathname.startsWith("/data/")
+    || url.pathname.startsWith("/js/");
 }
 
 function shouldServeOfflinePage(request) {
@@ -182,8 +184,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Strategy: Network first for translation assets, cache first for most static assets,
-  // and network first for anything else that may change frequently.
+  // Keep app scripts fresh so an older cache cannot override the initial view.
   if (isNetworkFirstAsset(request)) {
     event.respondWith(networkFirst(request));
   } else if (
@@ -239,7 +240,7 @@ async function cacheFirst(request) {
  */
 async function networkFirst(request) {
   try {
-    const response = await fetch(request);
+    const response = await fetch(request, { cache: "no-cache" });
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }

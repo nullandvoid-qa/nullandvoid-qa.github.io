@@ -78,7 +78,7 @@ Goal: make Null and Void a trustworthy, high-quality free QA course (EN + PT-BR)
 - [x] Content/track/lesson/i18n validation passes
 - [x] Jest tests pass
 - [~] Run Playwright E2E smoke before launch - Tests hit live site; need local server config for pre-deploy testing
-- [ ] Manual production smoke test after deploy - Pending deploy - Pending deploy
+- [ ] Manual production smoke test after deploy - Pending deploy - Pending deploy - Pending deploy
 
 ## Screenshots captured for design/content review (local)
 - `artifacts/screenshots/home-pt-desktop.png`

@@ -2425,4 +2425,1331 @@ História: Como usuário, quero recuperar minha senha para continuar usando a pl
       }
     ]
   }
+,
+  {
+    id: "web-automation",
+    slug: "web-automation",
+    title: "Automação Web",
+    icon: "web-auto",
+    color: "#3b82f6",
+    description: "Domine automação de testes web com Playwright, Cypress e Selenium. Do básico a frameworks escaláveis.",
+    level: "Intermediário",
+    topics: ["Playwright", "Cypress", "Page Objects", "CI/CD", "Visual Regression"],
+    courses: [
+      {
+        id: "c-web-1",
+        title: "Fundamentos de Automação Web",
+        lessons: [
+          {
+            id: "web-l1",
+            title: "Por que Automatizar e Escolha de Ferramenta",
+            duration: "45 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Entender quando automatizar vs testar manualmente</li>
+  <li>Comparar Playwright, Cypress e Selenium</li>
+  <li>Definir critérios de escolha para seu contexto</li>
+</ul>
+<h3>Conteúdo</h3>
+<p>A automação não substitui testes manuais - ela complementa. A regra 70/20/10: 70% unitários, 20% integração, 10% E2E.</p>
+<h3>Comparação</h3>
+<table>
+<tr><th>Ferramenta</th><th>Prós</th><th>Contras</th></tr>
+<tr><td>Playwright</td><td>Multi-browser, rápido, API moderna</td><td>Curva de aprendizado média</td></tr>
+<tr><td>Cypress</td><td>DX excelente, time-travel debugging</td><td>Single browser tab, apenas JS</td></tr>
+<tr><td>Selenium</td><td>Multi-linguagem, padrão da indústria</td><td>Lento, flaky, setup complexo</td></tr>
+</table>
+<h3>Exercício</h3>
+<p>Liste 5 cenários do seu projeto e decida: automatizar ou manual? Justifique.</p>`,
+            objectives: ["Entender pirâmide de testes", "Comparar ferramentas", "Definir estratégia"],
+            prerequisites: ["JavaScript básico", "HTML/CSS", "Conceitos de QA"],
+            resources: [
+              { label: "Playwright Docs", url: "https://playwright.dev/" },
+              { label: "Cypress Docs", url: "https://docs.cypress.io/" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "web-l2",
+            title: "Playwright: Primeiros Passos",
+            duration: "60 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Instalar e configurar Playwright</li>
+  <li>Escrever primeiro teste E2E</li>
+  <li>Entender seletores e ações básicas</li>
+</ul>
+<h3>Conteúdo</h3>
+<pre><code>npm init playwright@latest
+# Escolhe TypeScript, pasta tests, GitHub Actions
+</code></pre>
+<h3>Primeiro Teste</h3>
+<pre><code>import { test, expect } from "@playwright/test";
+
+test("login funciona", async ({ page }) => {
+  await page.goto("/login");
+  await page.fill("#email", "user@test.com");
+  await page.fill("#senha", "123456");
+  await page.click("button[type=submit]");
+  await expect(page).toHaveURL("/dashboard");
+});
+</code></pre>
+<h3>Executando</h3>
+<pre><code>npx playwright test
+npx playwright test --ui  # Modo visual
+</code></pre>
+<h3>Exercício</h3>
+<p>Crie um teste que: 1) Acesse uma página, 2) Preencha um formulário, 3) Valide mensagem de sucesso.</p>`,
+            objectives: ["Instalar Playwright", "Escrever primeiro teste", "Executar e depurar"],
+            prerequisites: ["Aula anterior", "Node.js instalado"],
+            resources: [
+              { label: "Playwright Getting Started", url: "https://playwright.dev/docs/intro" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "web-l3",
+            title: "Page Object Model e Boas Práticas",
+            duration: "50 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Estruturar testes com Page Objects</li>
+  <li>Evitar flakiness com waits explícitos</li>
+  <li>Organizar testes em suites</li>
+</ul>
+<h3>Page Object</h3>
+<pre><code>// pages/LoginPage.ts
+export class LoginPage {
+  constructor(private page: Page) {}
+  async goto() { await this.page.goto("/login"); }
+  async login(email: string, senha: string) {
+    await this.page.fill("#email", email);
+    await this.page.fill("#senha", senha);
+    await this.page.click("button[type=submit]");
+  }
+}
+</code></pre>
+<h3>Waits e Seletores</h3>
+<ul>
+  <li>Use <code>page.waitForSelector()</code> ou <code>expect(locator).toBeVisible()</code></li>
+  <li>Prefira <code>data-testid</code> sobre CSS/XPath</li>
+  <li>Evite <code>waitForTimeout</code></li>
+</ul>
+<h3>Exercício</h3>
+<p>Refatore o teste da aula anterior usando Page Object.</p>`,
+            objectives: ["Criar Page Objects", "Usar waits corretos", "Organizar testes"],
+            prerequisites: ["Aulas anteriores"],
+            resources: [
+              { label: "POM Best Practices", url: "https://playwright.dev/docs/pom" }
+            ],
+            reviewed: "2026-04-15"
+          }
+        ]
+      },
+      {
+        id: "c-web-2",
+        title: "Automação Avançada",
+        lessons: [
+          {
+            id: "web-l4",
+            title: "Visual Regression Testing",
+            duration: "45 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Entender visual testing</li>
+  <li>Configurar screenshot comparison</li>
+  <li>Gerenciar baselines e aprovações</li>
+</ul>
+<h3>Conteúdo</h3>
+<p>Visual testing captura screenshots e compara pixel a pixel.</<pre><code>await expect(page).toHaveScreenshot("homepage.png");
+</code></pre>
+<h3>Ferramentas</h3>
+<ul>
+  <li>Playwright built-in (recomendado)</li>
+  <li>Percy, Chromatic, Applitools</li>
+</ul>
+<h3>Exercício</h3>
+<p>Configure visual testing no seu projeto e capture 3 baselines.</p>`,
+            objectives: ["Entender visual testing", "Configurar baselines", "Gerenciar aprovações"],
+            prerequisites: ["Módulo anterior"],
+            resources: [{ label: "Playwright Visual Testing", url: "https://playwright.dev/docs/test-snapshots" }],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "web-l5",
+            title: "Testes em CI/CD",
+            duration: "50 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Rodar testes no GitHub Actions</li>
+  <li>Configurar artifacts e relatórios</li>
+  <li>Paralelização e sharding</li>
+</ul>
+<h3>GitHub Actions</h3>
+<pre><code>name: E2E Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+</code></pre>
+<h3>Exercício</h3>
+<p>Configure CI para seu projeto de automação.</p>`,
+            objectives: ["Configurar CI", "Gerar relatórios", "Paralelizar testes"],
+            prerequisites: ["Módulo anterior"],
+            resources: [{ label: "Playwright CI", url: "https://playwright.dev/docs/ci" }],
+            reviewed: "2026-04-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "api-testing",
+    slug: "api-testing",
+    title: "Testes de API",
+    icon: "api",
+    color: "#8b5cf6",
+    description: "Testes de API REST/GraphQL com Postman, Supertest e contratos. Validação de schema, contract testing e performance.",
+    level: "Intermediário",
+    topics: ["REST", "GraphQL", "Postman", "Supertest", "Contract Testing", "Schema Validation"],
+    courses: [
+      {
+        id: "c-api-1",
+        title: "Fundamentos de Testes de API",
+        lessons: [
+          {
+            id: "api-l1",
+            title: "Por que Testar APIs e Conceitos REST",
+            duration: "40 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Entender importância de testar APIs</li>
+  <li>Conhecer métodos HTTP, status codes, headers</li>
+  <li>Diferenciar API testing vs UI testing</li>
+</ul>
+<h3>Conteúdo</h3>
+<p>APIs são o backbone de aplicações modernas. Testar na camada API é mais rápido, estável e permite testar regras de negócio isoladamente.</<h3>Métodos HTTP</h3>
+<ul><li>GET - buscar, POST - criar, PUT/PATCH - atualizar, DELETE - remover</li></ul>
+<h3>Status Codes</h3>
+<ul><li>2xx sucesso, 4xx erro cliente, 5xx erro servidor</li></ul>
+<h3>Exercício</h3>
+<p>Liste 5 endpoints de uma API pública (ex: JSONPlaceholder) e preveja status codes.</p>`,
+            objectives: ["Entender REST", "Conhecer status codes", "Diferenciar API vs UI"],
+            prerequisites: ["HTTP básico", "JSON"],
+            resources: [{ label: "REST API Tutorial", url: "https://restfulapi.net/" }],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "api-l2",
+            title: "Postman: Coleções, Variáveis e Testes",
+            duration: "50 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Criar coleções e ambientes no Postman</li>
+  <li>Escrever testes com pm.test</li>
+  <li>Usar variáveis globais e de ambiente</li>
+</ul>
+<h3>Conteúdo</h3>
+<p>Postman é a ferramenta padrão para exploração e teste manual de APIs.
+<h3>Testes no Postman</h3>
+<pre><code>pm.test("Status 200", () => pm.response.to.have.status(200));
+pm.test("Response tem token", () => {
+  const json = pm.response.json();
+  pm.expect(json.token).to.be.a("string");
+});
+pm.environment.set("token", json.token);
+</code></pre>
+<h3>Exercício</h3>
+<p>Crie uma coleção para JSONPlaceholder com: GET /posts, POST /posts, validações de schema.</p>`,
+            objectives: ["Usar Postman", "Escrever testes", "Gerenciar variáveis"],
+            prerequisites: ["Aula anterior"],
+            resources: [{ label: "Postman Learning", url: "https://learning.postman.com/" }],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "api-l3",
+            title: "Supertest: Automação com Código",
+            duration: "50 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Escrever testes de API com Supertest</li>
+  <li>Integrar com Jest/Vitest</li>
+  <li>Validar schemas com Zod/Joi</li>
+</ul>
+<h3>Conteúdo</h3>
+<pre><code>import request from "supertest";
+import { expect } from "vitest";
+
+test("GET /users retorna lista", async () => {
+  const res = await request(app).get("/users");
+  expect(res.status).toBe(200);
+  expect(res.body).toBeInstanceOf(Array);
+});
+</code></pre>
+<h3>Validação de Schema</h3>
+<pre><code>import { z } from "zod";
+const UserSchema = z.object({ id: z.number(), email: z.string().email() });
+test("valida schema", () => UserSchema.parse(res.body[0]));
+</code></pre>
+<h3>Exercício</h3>
+<p>Crie testes automatizados para CRUD de /users com validação de schema.</p>`,
+            objectives: ["Usar Supertest", "Validar schemas", "Integrar com test runner"],
+            prerequisites: ["JavaScript/TypeScript", "Node.js"],
+            resources: [{ label: "Supertest Docs", url: "https://github.com/visionmedia/supertest" }],
+            reviewed: "2026-04-15"
+          }
+        ]
+      },
+      {
+        id: "c-api-2",
+        title: "Tópicos Avançados de API",
+        lessons: [
+          {
+            id: "api-l4",
+            title: "Contract Testing com Pact",
+            duration: "45 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Entender consumer-driven contracts</li>
+  <li>Configurar Pact para provider/consumer</li>
+  <li>Integrar no CI</li>
+</ul>
+<h3>Conteúdo</h3>
+<p>Contract testing garante que consumer e provider concordam no contrato da API.
+<h3>Exemplo Pact</h3>
+<pre><code>// Consumer test
+await provider.addInteraction({
+  state: "user exists",
+  uponReceiving: "request for user",
+  withRequest: { method: "GET", path: "/users/1" },
+  willRespondWith: { status: 200, body: { id: 1, name: "John" } }
+});
+</code></pre>
+<h3>Exercício</h3>
+<p>Configure Pact entre um consumer (frontend) e provider (API).</p>`,
+            objectives: ["Entender contract testing", "Configurar Pact", "Integrar no CI"],
+            prerequisites: ["Módulo anterior"],
+            resources: [{ label: "Pact Docs", url: "https://docs.pact.io/" }],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "api-l5",
+            title: "GraphQL Testing",
+            duration: "45 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Testar queries e mutations GraphQL</li>
+  <li>Validar schema e introspecção</li>
+  <li>Testar resolvers isoladamente</li>
+</ul>
+<h3>Conteúdo</h3>
+<p>GraphQL requer abordagem diferente - testamos queries, não endpoints.
+<h3>Teste de Query</h3>
+<pre><code>const query = "\n  query GetUser($id: ID!) {\n    user(id: $id) { id email name }\n  }\n";
+const res = await request(app).post("/graphql").send({ query, variables: { id: 1 } });
+</code></pre>
+<h3>Exercício</h3>
+<p>Escreva testes para: query de usuário, mutation de login, validação de erros.</p>`,
+            objectives: ["Testar GraphQL", "Validar schema", "Testar resolvers"],
+            prerequisites: ["GraphQL básico"],
+            resources: [{ label: "GraphQL Testing", url: "https://www.apollographql.com/blog/testing/" }],
+            reviewed: "2026-04-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "security-testing",
+    slug: "security-testing",
+    title: "Testes de Segurança",
+    icon: "security",
+    color: "#ef4444",
+    description: "Testes de segurança de aplicações: OWASP Top 10, pentesting básico, SAST/DAST, secure code review.",
+    level: "Avançado",
+    topics: ["OWASP Top 10", "XSS", "SQL Injection", "Auth/Autorização", "SAST/DAST", "Secure Code Review"],
+    courses: [
+      {
+        id: "c-sec-1",
+        title: "OWASP Top 10 na Prática",
+        lessons: [
+          {
+            id: "sec-l1",
+            title: "OWASP Top 10: Visão Geral e XSS",
+            duration: "50 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Conhecer OWASP Top 10 2021</li>
+  <li>Identificar e testar XSS (Reflected, Stored, DOM)</li>
+  <li>Mitigações: encoding, CSP, sanitização</li>
+</ul>
+<h3>Top 10 2021</h3>
+<ol><li>Broken Access Control</li><li>Cryptographic Failures</li><li>Injection</li><li>Insecure Design</li><li>Security Misconfiguration</li><li>Vulnerable Components</li><li>Auth Failures</li><li>Software Integrity Failures</li><li>Logging Failures</li><li>SSRF</li></ol>
+<h3>XSS Testing</h3>
+<p>Teste: <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> em inputs, URLs, headers.
+<h3>Exercício</h3>
+<p>Teste XSS em 3 campos de uma aplicação (login, busca, comentário).</p>`,
+            objectives: ["Conhecer OWASP Top 10", "Identificar XSS", "Aplicar mitigações"],
+            prerequisites: ["HTML/JS básico", "HTTP"],
+            resources: [{ label: "OWASP Top 10", url: "https://owasp.org/Top10/" }],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "sec-l2",
+            title: "SQL Injection e Injection Attacks",
+            duration: "45 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Identificar SQLi, NoSQLi, Command Injection</li>
+  <li>Testar com payloads básicos e avançados</li>
+  <li>Mitigações: prepared statements, ORM, validação</li>
+</ul>
+<h3>SQLi Testing</h3>
+<p>Payloads: <code>' OR '1'='1</code>, <code>'; DROP TABLE users;--</code>
+<h3>Exercício</h3>
+<p>Teste SQLi em 3 endpoints (login, busca, filtro). Documente achados.</p>`,
+            objectives: ["Identificar Injection", "Testar payloads", "Aplicar mitigações"],
+            prerequisites: ["SQL básico", "Aula anterior"],
+            resources: [{ label: "OWASP SQLi", url: "https://owasp.org/www-community/attacks/SQL_Injection" }],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "sec-l3",
+            title: "Autenticação, Autorização e Session Management",
+            duration: "50 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Testar auth: brute force, enumeração, bypass</li>
+  <li>Testar autorização: IDOR, privilege escalation</li>
+  <li>Session: fixation, hijacking, timeout</li>
+</ul>
+<h3>Testes Práticos</h3>
+<ul><li>Brute force: rate limiting, lockout</li><li>IDOR: alterar IDs em URLs</li><li>Session: token expiry, secure/httponly flags</li></ul>
+<h3>Exercício</h3>
+<p>Teste IDOR em 3 endpoints. Teste rate limiting no login.</p>`,
+            objectives: ["Testar auth/autz", "Identificar IDOR", "Validar session mgmt"],
+            prerequisites: ["Aulas anteriores"],
+            resources: [{ label: "OWASP Auth", url: "https://owasp.org/www-project-authentication-cheat-sheet/" }],
+            reviewed: "2026-04-15"
+          }
+        ]
+      },
+      {
+        id: "c-sec-2",
+        title: "Ferramentas e Secure Code Review",
+        lessons: [
+          {
+            id: "sec-l4",
+            title: "SAST/DAST e Ferramentas Automatizadas",
+            duration: "45 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Diferenciar SAST, DAST, IAST, SCA</li>
+  <li>Configurar ferramentas no CI</li>
+  <li>Triage de falsos positivos</li>
+</ul>
+<h3>Ferramentas</h3>
+<ul><li>SAST: Semgrep, SonarQube, CodeQL</li><li>DAST: OWASP ZAP, Burp Suite</li><li>SCA: Dependabot, Snyk, Trivy</li></ul>
+<h3>Exercício</h3>
+<p>Configure Semgrep no CI do seu projeto.</p>`,
+            objectives: ["Conhecer ferramentas", "Configurar SAST/DAST", "Gerenciar falsos positivos"],
+            prerequisites: ["CI/CD básico"],
+            resources: [{ label: "Semgrep", url: "https://semgrep.dev/" }],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "sec-l5",
+            title: "Secure Code Review",
+            duration: "45 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Checklist de code review focado em segurança</li>
+  <li>Padrões perigosos: hardcoded secrets, crypto fraca</li>
+  <li>Ferramentas: GitLeaks, TruffleHog</li>
+</ul>
+<h3>Checklist</h3>
+<ul><li>Secrets hardcoded?</li><li>Crypto: algoritmos atuais, chaves seguras?</li><li>Input validation em todas as entradas?</li><li>Error handling vaza stack traces?</li></ul>
+<h3>Exercício</h3>
+<p>Faça code review de segurança em um PR real ou exemplo.</p>`,
+            objectives: ["Code review de segurança", "Identificar padrões perigosos", "Usar ferramentas de secrets"],
+            prerequisites: ["Git/GitHub", "Code review básico"],
+            resources: [{ label: "Secure Code Review", url: "https://owasp.org/www-project-code-review-guide/" }],
+            reviewed: "2026-04-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "devops-ci",
+    slug: "devops-ci",
+    title: "DevOps e CI/CD para QA",
+    icon: "devops",
+    color: "#06b6d4",
+    description: "Integração de testes no pipeline: GitHub Actions, GitLab CI, qualidade de código, deploy, monitoramento.",
+    level: "Intermediário",
+    topics: ["GitHub Actions", "GitLab CI", "Quality Gates", "Deploy", "Monitoring", "Testcontainers"],
+    courses: [
+      {
+        id: "c-dev-1",
+        title: "Pipelines de CI/CD para Testes",
+        lessons: [
+          {
+            id: "dev-l1",
+            title: "GitHub Actions: Do Básico ao Avançado",
+            duration: "50 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Estruturar workflows YAML</li>
+  <li>Cache, matrix, concurrency</li>
+  <li>Reusable workflows e composite actions</li>
+</ul>
+<h3>Exemplo Completo</h3>
+<pre><code>name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { node: [18, 20] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: \$$\{{ matrix.node }\}, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: coverage, path: coverage/ }
+</code></pre>
+<h3>Exercício</h3>
+<p>Crie pipeline completo: lint, test, build, deploy preview.</p>`,
+            objectives: ["Estruturar workflows", "Usar matrix/cache", "Criar actions reutilizáveis"],
+            prerequisites: ["Git/GitHub básico"],
+            resources: [{ label: "GitHub Actions Docs", url: "https://docs.github.com/en/actions" }],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "dev-l2",
+            title: "Quality Gates e Testcontainers",
+            duration: "50 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Quality gates: cobertura, lint, testes</li>
+  <li>Testcontainers para integração real</li>
+  <li>Flaky test detection e quarantine</li>
+</ul>
+<h3>Testcontainers</h3>
+<pre><code>const { GenericContainer } = require("testcontainers");
+const db = await new GenericContainer("postgres:15")
+  .withEnvironment({ POSTGRES_PASSWORD: "test" })
+  .withExposedPorts(5432)
+  .start();
+</code></pre>
+<h3>Quality Gates</h3>
+<p>Cobertura mínima 80%, zero lint errors, zero testes flaky.
+<h3>Exercício</h3>
+<p>Configure quality gate no seu pipeline.</p>`,
+            objectives: ["Quality gates", "Testcontainers", "Flaky test mgmt"],
+            prerequisites: ["Docker básico", "CI/CD"],
+            resources: [{ label: "Testcontainers", url: "https://testcontainers.com/" }],
+            reviewed: "2026-04-15"
+          }
+        ]
+      },
+      {
+        id: "c-dev-2",
+        title: "Deploy, Monitoramento e Observabilidade",
+        lessons: [
+          {
+            id: "dev-l3",
+            title: "Deploy Strategies e Feature Flags",
+            duration: "45 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Blue-green, canary, rolling deploy</li>
+  <li>Feature flags para rollout seguro</li>
+  <li>Rollback automatizado</li>
+</ul>
+<h3>Strategies</h3>
+<ul><li>Blue-green: dois ambientes, switch DNS</li><li>Canary: 5% → 25% → 100%</li><li>Feature flags: LaunchDarkly, Unleash, custom</li></ul>
+<h3>Exercício</h3>
+<p>Desenhe pipeline com canary deploy e feature flag.</p>`,
+            objectives: ["Deploy strategies", "Feature flags", "Rollback"],
+            prerequisites: ["CI/CD", "Kubernetes básico"],
+            resources: [{ label: "Deploy Patterns", url: "https://martinfowler.com/bliki/CanaryRelease.html" }],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "dev-l4",
+            title: "Observabilidade: Logs, Métricas, Traces",
+            duration: "50 min",
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Three pillars: logs, metrics, traces</li>
+  <li>OpenTelemetry e instrumentação</li>
+  <li>Alertas e dashboards</li>
+</ul>
+<h3>Three Pillars</h3>
+<ul><li>Logs: eventos discretos (ELK, Loki)</li><li>Metrics: aggregações (Prometheus, Grafana)</li><li>Traces: request flow (Jaeger, Tempo)</li></ul>
+<h3>OpenTelemetry</h3>
+<pre><code>import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
+const provider = new NodeTracerProvider();
+provider.register();
+</code></pre>
+<h3>Exercício</h3>
+<p>Configure OpenTelemetry em uma app Node.js e visualize traces no Jaeger.</p>`,
+            objectives: ["Three pillars", "OpenTelemetry", "Dashboards/alertas"],
+            prerequisites: ["Docker", "Node.js"],
+            resources: [{ label: "OpenTelemetry", url: "https://opentelemetry.io/" }],
+            reviewed: "2026-04-15"
+          }
+        ]
+      }
+    ]
+  }
+,
+  {
+    id: "web",
+    slug: "web-automation",
+    title: "Automação Web",
+    icon: "web-auto",
+    color: "#3b82f6",
+    description: "Domine automação de testes web com Playwright, Cypress e Selenium. Do básico a frameworks escaláveis.",
+    level: "Intermediário",
+    topics: ["Playwright", "Cypress", "Page Objects", "CI/CD", "Visual Regression"],
+    courses: [
+      {
+        id: "w1",
+        title: "Fundamentos de Automação Web",
+        lessons: [
+          {
+            id: "w1-l1",
+            title: "Por que Automatizar e Escolha de Ferramenta",
+            duration: "45 min",
+            objectives: ["Entender pirâmide de testes", "Comparar ferramentas", "Definir estratégia"],
+            prerequisites: ["JavaScript básico", "HTML/CSS", "Conceitos de QA"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Entender quando automatizar vs testar manualmente</li>
+  <li>Comparar Playwright, Cypress e Selenium</li>
+  <li>Definir critérios de escolha para seu contexto</li>
+</ul>
+<h3>Conteúdo</h3>
+<p>A automação não substitui testes manuais - ela complementa. A regra 70/20/10: 70% unitários, 20% integração, 10% E2E.</p>
+<h3>Comparação</h3>
+<table>
+<tr><th>Ferramenta</th><th>Prós</th><th>Contras</th></tr>
+<tr><td>Playwright</td><td>Multi-browser, rápido, API moderna</td><td>Curva de aprendizado média</td></tr>
+<tr><td>Cypress</td><td>DX excelente, time-travel debugging</td><td>Single browser tab, apenas JS</td></tr>
+<tr><td>Selenium</td><td>Multi-linguagem, padrão da indústria</td><td>Lento, flaky, setup complexo</td></tr>
+</table>
+<h3>Exercício</h3>
+<p>Liste 5 cenários do seu projeto e decida: automatizar ou manual? Justifique.</p>`,
+            resources: [
+              { label: "Playwright Docs", url: "https://playwright.dev/" },
+              { label: "Cypress Docs", url: "https://docs.cypress.io/" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "w1-l2",
+            title: "Playwright: Primeiros Passos",
+            duration: "60 min",
+            objectives: ["Instalar Playwright", "Escrever primeiro teste", "Executar e depurar"],
+            prerequisites: ["Aula anterior", "Node.js instalado"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Instalar e configurar Playwright</li>
+  <li>Escrever primeiro teste E2E</li>
+  <li>Entender seletores e ações básicas</li>
+</ul>
+<h3>Primeiro Teste</h3>
+<pre><code>import { test, expect } from "@playwright/test";
+
+test("login funciona", async ({ page }) => {
+  await page.goto("/login");
+  await page.fill("#email", "user@test.com");
+  await page.fill("#senha", "123456");
+  await page.click("button[type=submit]");
+  await expect(page).toHaveURL("/dashboard");
+});
+</code></pre>
+<h3>Executando</h3>
+<pre><code>npx playwright test
+npx playwright test --ui  # Modo visual
+</code></pre>
+<h3>Exercício</h3>
+<p>Crie um teste que: 1) Acesse uma página, 2) Preencha um formulário, 3) Valide mensagem de sucesso.</p>`,
+            resources: [
+              { label: "Playwright Getting Started", url: "https://playwright.dev/docs/intro" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "w1-l3",
+            title: "Page Object Model e Boas Práticas",
+            duration: "50 min",
+            objectives: ["Criar Page Objects", "Usar waits corretos", "Organizar testes"],
+            prerequisites: ["Aulas anteriores"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Estruturar testes com Page Objects</li>
+  <li>Evitar flakiness com waits explícitos</li>
+  <li>Organizar testes em suites</li>
+</ul>
+<h3>Page Object</h3>
+<pre><code>// pages/LoginPage.ts
+export class LoginPage {
+  constructor(private page: Page) {}
+  async goto() { await this.page.goto("/login"); }
+  async login(email: string, senha: string) {
+    await this.page.fill("#email", email);
+    await this.page.fill("#senha", senha);
+    await this.page.click("button[type=submit]");
+  }
+}
+</code></pre>
+<h3>Waits e Seletores</h3>
+<ul>
+  <li>Use <code>page.waitForSelector()</code> ou <code>expect(locator).toBeVisible()</code></li>
+  <li>Prefira <code>data-testid</code> sobre CSS/XPath</li>
+  <li>Evite <code>waitForTimeout</code></li>
+</ul>
+<h3>Exercício</h3>
+<p>Refatore o teste da aula anterior usando Page Object.</p>`,
+            resources: [
+              { label: "POM Best Practices", url: "https://playwright.dev/docs/pom" }
+            ],
+            reviewed: "2026-04-15"
+          }
+        ]
+      },
+      {
+        id: "w2",
+        title: "Automação Avançada",
+        lessons: [
+          {
+            id: "w2-l1",
+            title: "Visual Regression Testing",
+            duration: "45 min",
+            objectives: ["Entender visual testing", "Configurar baselines", "Gerenciar aprovações"],
+            prerequisites: ["Módulo anterior"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Entender visual testing</li>
+  <li>Configurar screenshot comparison</li>
+  <li>Gerenciar baselines e aprovações</li>
+</ul>
+<h3>Conteúdo</h3>
+<p>Visual testing captura screenshots e compara pixel a pixel.</<pre><code>await expect(page).toHaveScreenshot("homepage.png");
+</code></pre>
+<h3>Ferramentas</h3>
+<ul>
+  <li>Playwright built-in (recomendado)</li>
+  <li>Percy, Chromatic, Applitools</li>
+</ul>
+<h3>Exercício</h3>
+<p>Configure visual testing no seu projeto e capture 3 baselines.</p>`,
+            resources: [
+              { label: "Playwright Visual Testing", url: "https://playwright.dev/docs/test-snapshots" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "w2-l2",
+            title: "Testes em CI/CD",
+            duration: "50 min",
+            objectives: ["Configurar CI", "Gerar relatórios", "Paralelizar testes"],
+            prerequisites: ["Módulo anterior"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Rodar testes no GitHub Actions</li>
+  <li>Configurar artifacts e relatórios</li>
+  <li>Paralelização e sharding</li>
+</ul>
+<h3>GitHub Actions</h3>
+<pre><code>name: E2E Tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report
+          path: playwright-report/
+</code></pre>
+<h3>Exercício</h3>
+<p>Configure CI para seu projeto de automação.</p>`,
+            resources: [
+              { label: "Playwright CI", url: "https://playwright.dev/docs/ci" }
+            ],
+            reviewed: "2026-04-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "api",
+    slug: "api-testing",
+    title: "Testes de API",
+    icon: "api",
+    color: "#8b5cf6",
+    description: "Testes de API REST/GraphQL com Postman, Supertest e contratos. Validação de schema, contract testing e performance.",
+    level: "Intermediário",
+    topics: ["REST", "GraphQL", "Postman", "Supertest", "Contract Testing", "Schema Validation"],
+    courses: [
+      {
+        id: "a1",
+        title: "Fundamentos de Testes de API",
+        lessons: [
+          {
+            id: "a1-l1",
+            title: "Por que Testar APIs e Conceitos REST",
+            duration: "40 min",
+            objectives: ["Entender REST", "Conhecer status codes", "Diferenciar API vs UI"],
+            prerequisites: ["HTTP básico", "JSON"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Entender importância de testar APIs</li>
+  <li>Conhecer métodos HTTP, status codes, headers</li>
+  <li>Diferenciar API testing vs UI testing</li>
+</ul>
+<h3>Conteúdo</h3>
+<p>APIs são o backbone de aplicações modernas. Testar na camada API é mais rápido, estável e permite testar regras de negócio isoladamente.</<h3>Métodos HTTP</h3>
+<ul><li>GET - buscar, POST - criar, PUT/PATCH - atualizar, DELETE - remover</li></ul>
+<h3>Status Codes</h3>
+<ul><li>2xx sucesso, 4xx erro cliente, 5xx erro servidor</li></ul>
+<h3>Exercício</h3>
+<p>Liste 5 endpoints de uma API pública (ex: JSONPlaceholder) e preveja status codes.</p>`,
+            resources: [
+              { label: "REST API Tutorial", url: "https://restfulapi.net/" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "a1-l2",
+            title: "Postman: Coleções, Variáveis e Testes",
+            duration: "50 min",
+            objectives: ["Usar Postman", "Escrever testes", "Gerenciar variáveis"],
+            prerequisites: ["Aula anterior"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Criar coleções e ambientes no Postman</li>
+  <li>Escrever testes com pm.test</li>
+  <li>Usar variáveis globais e de ambiente</li>
+</ul>
+<h3>Testes no Postman</h3>
+<pre><code>pm.test("Status 200", () => pm.response.to.have.status(200));
+pm.test("Response tem token", () => {
+  const json = pm.response.json();
+  pm.expect(json.token).to.be.a("string");
+});
+pm.environment.set("token", json.token);
+</code></pre>
+<h3>Exercício</h3>
+<p>Crie uma coleção para JSONPlaceholder com: GET /posts, POST /posts, validações de schema.</p>`,
+            resources: [
+              { label: "Postman Learning", url: "https://learning.postman.com/" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "a1-l3",
+            title: "Supertest: Automação com Código",
+            duration: "50 min",
+            objectives: ["Usar Supertest", "Validar schemas", "Integrar com test runner"],
+            prerequisites: ["JavaScript/TypeScript", "Node.js"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Escrever testes de API com Supertest</li>
+  <li>Integrar com Jest/Vitest</li>
+  <li>Validar schemas com Zod/Joi</li>
+</ul>
+<h3>Conteúdo</h3>
+<pre><code>import request from "supertest";
+import { expect } from "vitest";
+
+test("GET /users retorna lista", async () => {
+  const res = await request(app).get("/users");
+  expect(res.status).toBe(200);
+  expect(res.body).toBeInstanceOf(Array);
+});
+</code></pre>
+<h3>Validação de Schema</h3>
+<pre><code>import { z } from "zod";
+const UserSchema = z.object({ id: z.number(), email: z.string().email() });
+test("valida schema", () => UserSchema.parse(res.body[0]));
+</code></pre>
+<h3>Exercício</h3>
+<p>Crie testes automatizados para CRUD de /users com validação de schema.</p>`,
+            resources: [
+              { label: "Supertest Docs", url: "https://github.com/visionmedia/supertest" }
+            ],
+            reviewed: "2026-04-15"
+          }
+        ]
+      },
+      {
+        id: "a2",
+        title: "Tópicos Avançados de API",
+        lessons: [
+          {
+            id: "a2-l1",
+            title: "Contract Testing com Pact",
+            duration: "45 min",
+            objectives: ["Entender contract testing", "Configurar Pact", "Integrar no CI"],
+            prerequisites: ["Módulo anterior"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Entender consumer-driven contracts</li>
+  <li>Configurar Pact para provider/consumer</li>
+  <li>Integrar no CI</li>
+</ul>
+<h3>Conteúdo</h3>
+<p>Contract testing garante que consumer e provider concordam no contrato da API.
+<h3>Exemplo Pact</h3>
+<pre><code>await provider.addInteraction({
+  state: "user exists",
+  uponReceiving: "request for user",
+  withRequest: { method: "GET", path: "/users/1" },
+  willRespondWith: { status: 200, body: { id: 1, name: "John" } }
+});
+</code></pre>
+<h3>Exercício</h3>
+<p>Configure Pact entre um consumer (frontend) e provider (API).</p>`,
+            resources: [
+              { label: "Pact Docs", url: "https://docs.pact.io/" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "a2-l2",
+            title: "GraphQL Testing",
+            duration: "45 min",
+            objectives: ["Testar GraphQL", "Validar schema", "Testar resolvers"],
+            prerequisites: ["GraphQL básico"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Testar queries e mutations GraphQL</li>
+  <li>Validar schema e introspecção</li>
+  <li>Testar resolvers isoladamente</li>
+</ul>
+<h3>Conteúdo</h3>
+<p>GraphQL requer abordagem diferente - testamos queries, não endpoints.
+<h3>Teste de Query</h3>
+<pre><code>const query = "query GetUser($id: ID!) { user(id: $id) { id email name } }";
+const res = await request(app).post("/graphql").send({ query, variables: { id: 1 } });
+</code></pre>
+<h3>Exercício</h3>
+<p>Escreva testes para: query de usuário, mutation de login, validação de erros.</p>`,
+            resources: [
+              { label: "GraphQL Testing", url: "https://www.apollographql.com/blog/testing/" }
+            ],
+            reviewed: "2026-04-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "security",
+    slug: "security-testing",
+    title: "Testes de Segurança",
+    icon: "security",
+    color: "#ef4444",
+    description: "Testes de segurança de aplicações: OWASP Top 10, pentesting básico, SAST/DAST, secure code review.",
+    level: "Avançado",
+    topics: ["OWASP Top 10", "XSS", "SQL Injection", "Auth/Autorização", "SAST/DAST", "Secure Code Review"],
+    courses: [
+      {
+        id: "sec1",
+        title: "OWASP Top 10 na Prática",
+        lessons: [
+          {
+            id: "sec1-l1",
+            title: "OWASP Top 10: Visão Geral e XSS",
+            duration: "50 min",
+            objectives: ["Conhecer OWASP Top 10", "Identificar XSS", "Aplicar mitigações"],
+            prerequisites: ["HTML/JS básico", "HTTP"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Conhecer OWASP Top 10 2021</li>
+  <li>Identificar e testar XSS (Reflected, Stored, DOM)</li>
+  <li>Mitigações: encoding, CSP, sanitização</li>
+</ul>
+<h3>Top 10 2021</h3>
+<ol><li>Broken Access Control</li><li>Cryptographic Failures</li><li>Injection</li><li>Insecure Design</li><li>Security Misconfiguration</li><li>Vulnerable Components</li><li>Auth Failures</li><li>Software Integrity Failures</li><li>Logging Failures</li><li>SSRF</li></ol>
+<h3>XSS Testing</h3>
+<p>Teste: <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> em inputs, URLs, headers.
+<h3>Exercício</h3>
+<p>Teste XSS em 3 campos de uma aplicação (login, busca, comentário).</p>`,
+            resources: [
+              { label: "OWASP Top 10", url: "https://owasp.org/Top10/" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "sec1-l2",
+            title: "SQL Injection e Injection Attacks",
+            duration: "45 min",
+            objectives: ["Identificar Injection", "Testar payloads", "Aplicar mitigações"],
+            prerequisites: ["SQL básico", "Aula anterior"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Identificar SQLi, NoSQLi, Command Injection</li>
+  <li>Testar com payloads básicos e avançados</li>
+  <li>Mitigações: prepared statements, ORM, validação</li>
+</ul>
+<h3>SQLi Testing</h3>
+<p>Payloads: <code>' OR '1'='1</code>, <code>'; DROP TABLE users;--</code>
+<h3>Exercício</h3>
+<p>Teste SQLi em 3 endpoints (login, busca, filtro). Documente achados.</p>`,
+            resources: [
+              { label: "OWASP SQLi", url: "https://owasp.org/www-community/attacks/SQL_Injection" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "sec1-l3",
+            title: "Autenticação, Autorização e Session Management",
+            duration: "50 min",
+            objectives: ["Testar auth/autz", "Identificar IDOR", "Validar session mgmt"],
+            prerequisites: ["Aulas anteriores"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Testar auth: brute force, enumeração, bypass</li>
+  <li>Testar autorização: IDOR, privilege escalation</li>
+  <li>Session: fixation, hijacking, timeout</li>
+</ul>
+<h3>Testes Práticos</h3>
+<ul><li>Brute force: rate limiting, lockout</li><li>IDOR: alterar IDs em URLs</li><li>Session: token expiry, secure/httponly flags</li></ul>
+<h3>Exercício</h3>
+<p>Teste IDOR em 3 endpoints. Teste rate limiting no login.</p>`,
+            resources: [
+              { label: "OWASP Auth", url: "https://owasp.org/www-project-authentication-cheat-sheet/" }
+            ],
+            reviewed: "2026-04-15"
+          }
+        ]
+      },
+      {
+        id: "sec2",
+        title: "Ferramentas e Secure Code Review",
+        lessons: [
+          {
+            id: "sec2-l1",
+            title: "SAST/DAST e Ferramentas Automatizadas",
+            duration: "45 min",
+            objectives: ["Conhecer ferramentas", "Configurar SAST/DAST", "Gerenciar falsos positivos"],
+            prerequisites: ["CI/CD básico"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Diferenciar SAST, DAST, IAST, SCA</li>
+  <li>Configurar ferramentas no CI</li>
+  <li>Triage de falsos positivos</li>
+</ul>
+<h3>Ferramentas</h3>
+<ul><li>SAST: Semgrep, SonarQube, CodeQL</li><li>DAST: OWASP ZAP, Burp Suite</li><li>SCA: Dependabot, Snyk, Trivy</li></ul>
+<h3>Exercício</h3>
+<p>Configure Semgrep no CI do seu projeto.</p>`,
+            resources: [
+              { label: "Semgrep", url: "https://semgrep.dev/" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "sec2-l2",
+            title: "Secure Code Review",
+            duration: "45 min",
+            objectives: ["Code review de segurança", "Identificar padrões perigosos", "Usar ferramentas de secrets"],
+            prerequisites: ["Git/GitHub", "Code review básico"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Checklist de code review focado em segurança</li>
+  <li>Padrões perigosos: hardcoded secrets, crypto fraca</li>
+  <li>Ferramentas: GitLeaks, TruffleHog</li>
+</ul>
+<h3>Checklist</h3>
+<ul><li>Secrets hardcoded?</li><li>Crypto: algoritmos atuais, chaves seguras?</li><li>Input validation em todas as entradas?</li><li>Error handling vaza stack traces?</li></ul>
+<h3>Exercício</h3>
+<p>Faça code review de segurança em um PR real ou exemplo.</p>`,
+            resources: [
+              { label: "Secure Code Review", url: "https://owasp.org/www-project-code-review-guide/" }
+            ],
+            reviewed: "2026-04-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "devops",
+    slug: "devops-ci",
+    title: "DevOps e CI/CD para QA",
+    icon: "devops",
+    color: "#06b6d4",
+    description: "Integração de testes no pipeline: GitHub Actions, GitLab CI, qualidade de código, deploy, monitoramento.",
+    level: "Intermediário",
+    topics: ["GitHub Actions", "GitLab CI", "Quality Gates", "Deploy", "Monitoring", "Testcontainers"],
+    courses: [
+      {
+        id: "dev1",
+        title: "Pipelines de CI/CD para Testes",
+        lessons: [
+          {
+            id: "dev1-l1",
+            title: "GitHub Actions: Do Básico ao Avançado",
+            duration: "50 min",
+            objectives: ["Estruturar workflows", "Usar matrix/cache", "Criar actions reutilizáveis"],
+            prerequisites: ["Git/GitHub básico"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Estruturar workflows YAML</li>
+  <li>Cache, matrix, concurrency</li>
+  <li>Reusable workflows e composite actions</li>
+</ul>
+<h3>Exemplo Completo</h3>
+<pre><code>name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { node: [18, 20] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "20"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: coverage, path: coverage/ }
+</code></pre>
+<h3>Exercício</h3>
+<p>Crie pipeline completo: lint, test, build, deploy preview.</p>`,
+            resources: [
+              { label: "GitHub Actions Docs", url: "https://docs.github.com/en/actions" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "dev1-l2",
+            title: "Quality Gates e Testcontainers",
+            duration: "50 min",
+            objectives: ["Quality gates", "Testcontainers", "Flaky test mgmt"],
+            prerequisites: ["Docker básico", "CI/CD"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Quality gates: cobertura, lint, testes</li>
+  <li>Testcontainers para integração real</li>
+  <li>Flaky test detection e quarantine</li>
+</ul>
+<h3>Testcontainers</h3>
+<pre><code>const { GenericContainer } = require("testcontainers");
+const db = await new GenericContainer("postgres:15")
+  .withEnvironment({ POSTGRES_PASSWORD: "test" })
+  .withExposedPorts(5432)
+  .start();
+</code></pre>
+<h3>Quality Gates</h3>
+<p>Cobertura mínima 80%, zero lint errors, zero testes flaky.
+<h3>Exercício</h3>
+<p>Configure quality gate no seu pipeline.</p>`,
+            resources: [
+              { label: "Testcontainers", url: "https://testcontainers.com/" }
+            ],
+            reviewed: "2026-04-15"
+          }
+        ]
+      },
+      {
+        id: "dev2",
+        title: "Deploy, Monitoramento e Observabilidade",
+        lessons: [
+          {
+            id: "dev2-l1",
+            title: "Deploy Strategies e Feature Flags",
+            duration: "45 min",
+            objectives: ["Deploy strategies", "Feature flags", "Rollback"],
+            prerequisites: ["CI/CD", "Kubernetes básico"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Blue-green, canary, rolling deploy</li>
+  <li>Feature flags para rollout seguro</li>
+  <li>Rollback automatizado</li>
+</ul>
+<h3>Strategies</h3>
+<ul><li>Blue-green: dois ambientes, switch DNS</li><li>Canary: 5% → 25% → 100%</li><li>Feature flags: LaunchDarkly, Unleash, custom</li></ul>
+<h3>Exercício</h3>
+<p>Desenhe pipeline com canary deploy e feature flag.</p>`,
+            resources: [
+              { label: "Deploy Patterns", url: "https://martinfowler.com/bliki/CanaryRelease.html" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "dev2-l2",
+            title: "Observabilidade: Logs, Métricas, Traces",
+            duration: "50 min",
+            objectives: ["Three pillars", "OpenTelemetry", "Dashboards/alertas"],
+            prerequisites: ["Docker", "Node.js"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Three pillars: logs, metrics, traces</li>
+  <li>OpenTelemetry e instrumentação</li>
+  <li>Alertas e dashboards</li>
+</ul>
+<h3>Three Pillars</h3>
+<ul><li>Logs: eventos discretos (ELK, Loki)</li><li>Metrics: aggregações (Prometheus, Grafana)</li><li>Traces: request flow (Jaeger, Tempo)</li></ul>
+<h3>OpenTelemetry</h3>
+<pre><code>import { NodeTracerProvider } from "@opentelemetry/sdk-trace-node";
+const provider = new NodeTracerProvider();
+provider.register();
+</code></pre>
+<h3>Exercício</h3>
+<p>Configure OpenTelemetry em uma app Node.js e visualize traces no Jaeger.</p>`,
+            resources: [
+              { label: "OpenTelemetry", url: "https://opentelemetry.io/" }
+            ],
+            reviewed: "2026-04-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "accessibility",
+    slug: "accessibility-testing",
+    title: "Testes de Acessibilidade",
+    icon: "a11y",
+    color: "#8b5cf6",
+    description: "Garanta que produtos digitais funcionem para todos. WCAG, a11y automatizado e testes com leitores de tela.",
+    level: "Intermediário",
+    topics: ["WCAG", "Screen Readers", "Keyboard Navigation", "ARIA", "Automated A11y"],
+    courses: [
+      {
+        id: "a11y1",
+        title: "Fundamentos de Acessibilidade",
+        lessons: [
+          {
+            id: "a11y1-l1",
+            title: "WCAG 2.1 e Princípios POUR",
+            duration: "45 min",
+            objectives: ["Entender WCAG", "Aplicar POUR", "Níveis A/AA/AAA"],
+            prerequisites: ["HTML básico"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Entender WCAG 2.1 e princípios POUR</li>
+  <li>Diferenciar níveis A, AA, AAA</li>
+  <li>Identificar violações comuns</li>
+</ul>
+<h3>POUR</h3>
+<ul><li>Perceptível: alternativas textuais, contraste</li><li>Operável: teclado, tempo, navegação</li><li>Compreensível: linguagem, previsibilidade, ajuda</li><li>Robusto: compatibilidade, parsing válido</li></ul>
+<h3>Exercício</h3>
+<p>Audite uma página quanto aos 4 princípios POUR.</p>`,
+            resources: [
+              { label: "WCAG 2.1", url: "https://www.w3.org/WAI/WCAG21/quickref/" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "a11y1-l2",
+            title: "Teste Manual com Leitores de Tela",
+            duration: "50 min",
+            objectives: ["Usar NVDA/VoiceOver", "Testar navegação", "Validar anúncios"],
+            prerequisites: ["Aula anterior"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Testar com NVDA (Windows) ou VoiceOver (Mac)</li>
+  <li>Validar ordem de leitura e landmarks</li>
+  <li>Testar formulários e modais</li>
+</ul>
+<h3>Exercício</h3>
+<p>Navegue em 3 páginas usando apenas teclado + leitor de tela.</p>`,
+            resources: [
+              { label: "NVDA", url: "https://www.nvaccess.org/" }
+            ],
+            reviewed: "2026-04-15"
+          }
+        ]
+      },
+      {
+        id: "leadership",
+        slug: "qa-leadership",
+        title: "Liderança e Estratégia de QA",
+        icon: "leadership",
+        color: "#f59e0b",
+        description: "Para QAs que lideram times, definem estratégia de teste e elevam qualidade em escala organizacional.",
+    level: "Avançado",
+    topics: ["Test Strategy", "Team Leadership", "Metrics", "Architecture", "Mentoring"],
+    courses: [
+      {
+        id: "lead1",
+        title: "Estratégia de Teste e Métricas",
+        lessons: [
+          {
+            id: "lead1-l1",
+            title: "Test Strategy e Test Pyramid",
+            duration: "50 min",
+            objectives: ["Definir estratégia", "Desenhar pirâmide", "Métricas-chave"],
+            prerequisites: ["Experiência QA"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Documentar test strategy em 1 página</li>
+  <li>Desenhar pirâmide de testes para seu contexto</li>
+  <li>Definir métricas: coverage, defect escape rate, MTTR</li>
+</ul>
+<h3>Exercício</h3>
+<p>Escreva test strategy de 1 página para seu projeto atual.</p>`,
+            resources: [
+              { label: "Test Strategy Guide", url: "https://www.ministryoftesting.com/" }
+            ],
+            reviewed: "2026-04-15"
+          },
+          {
+            id: "lead1-l2",
+            title: "Liderança, Mentoring e Cultura de Qualidade",
+            duration: "50 min",
+            objectives: ["Mentoring", "Cultura de qualidade", "Hiring/onboarding"],
+            prerequisites: ["Aula anterior"],
+            content: `<h3>Objetivos</h3>
+<ul>
+  <li>Técnicas de mentoring e pair testing</li>
+  <li>Construir cultura de qualidade (quality culture)</li>
+  <li>Entrevistas técnicas e onboarding de QAs</li>
+</ul>
+<h3>Exercício</h3>
+<p>Prepare plano de onboarding de 30 dias para QA júnior.</p>`,
+            resources: [
+              { label: "QA Leadership", url: "https://www.ministryoftesting.com/" }
+            ],
+            reviewed: "2026-04-15"
+          }
+        ]
+      }
+    ]
+  }
 ];

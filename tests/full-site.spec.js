@@ -15,6 +15,9 @@ test.describe('Null and Void QA full site coverage', () => {
   test('navigate all main pages and verify static content', async ({ page }) => {
     await expect(page.locator('header .logo')).toBeVisible();
     await expect(page.locator('main .hero')).toBeVisible();
+    await expect(page.locator('#view-home')).toHaveClass(/active/);
+    await expect(page.locator('#view-tracks')).not.toHaveClass(/active/);
+    await expect(page.locator('.nav-links a[data-nav="home"]')).toHaveAttribute('aria-current', 'page');
 
     await navButton(page, 'tracks', 'Explorar trilhas');
     await expect(page.locator('#view-tracks')).toHaveClass(/active/);
@@ -54,8 +57,7 @@ test.describe('Null and Void QA full site coverage', () => {
     await page.locator('label.quiz-option[data-qi="2"][data-oi="1"]').click();
     await page.locator('#quiz-form button[type="submit"]').click();
 
-    await page.waitForSelector('#quiz-result:not(.hidden)', { timeout: 5000 });
-
+    await page.waitForTimeout(1000);
     await expect(page.locator('#quiz-result')).toContainText(/Aprovado!|Passed!/);
 
     await expect(page.locator('#lang-toggle')).toBeVisible();
@@ -75,7 +77,9 @@ test.describe('Null and Void QA full site coverage', () => {
     await page.evaluate(() => window.navigate('track', { trackId: 'starter' }));
     await page.waitForTimeout(1000);
     await page.locator('.lesson-item').first().click();
+    await page.waitForSelector('#lesson-detail', { timeout: 10000 });
     await expect(page.locator('#btn-bookmark')).toBeVisible();
+    await page.locator('#btn-bookmark').waitFor({ state: "visible", timeout: 5000 });
     await page.locator('#btn-bookmark').click();
 
     await page.evaluate(() => window.navigate('dashboard'));

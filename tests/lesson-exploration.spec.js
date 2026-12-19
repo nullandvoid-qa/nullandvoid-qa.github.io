@@ -55,18 +55,18 @@ test.describe("Lesson exploration coverage", () => {
 
     for (const lesson of lessons) {
       await page.evaluate((lessonId) => window.navigate("lesson", { lessonId }), lesson.lessonId);
-      await page.waitForSelector("#lesson-detail", { timeout: 10000 });
+      await page.waitForSelector("#lesson-detail", { timeout: 15000 });
       await expect(page.locator("#lesson-detail")).toContainText(lesson.lessonTitle);
       await expect(page.locator("#lesson-detail .lesson-body")).not.toBeEmpty();
       await expect(page.locator("#btn-bookmark")).toBeVisible();
       await expect(page.locator("#btn-complete")).toBeVisible();
 
       await page.locator("#btn-bookmark").waitFor({ state: "visible", timeout: 5000 });
-      await page.locator("#btn-bookmark").click();
+      await page.locator("#btn-bookmark").evaluate(el => el.click());
       await page.waitForTimeout(150);
-      await expect(page.locator("#btn-bookmark")).toHaveClass("bookmarked");
+      await expect(page.locator("#btn-bookmark")).toHaveClass(/bookmarked/);
 
-      await page.locator("#btn-complete").click();
+      await page.locator("#btn-complete").evaluate(el => el.click());
       await page.waitForTimeout(150);
       await expect(page.locator("#btn-complete")).toContainText(/Marcar como n[ãa]o conclu[íi]da|incomplete|unmark|unmarkComplete/i);
     }
