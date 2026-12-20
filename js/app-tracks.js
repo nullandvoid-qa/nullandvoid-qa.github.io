@@ -2,6 +2,74 @@
  * Extracted helper to merge track data sources.
  */
 (function () {
+  function buildMobileLessonContent(lab, index, language) {
+    const english = language === 'en';
+    const translated = english ? lab.en || {} : {};
+    const escapeHtml = window.escapeHtml || ((value) => String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;'));
+    const name = translated.name || lab.name || `Mobile Lab ${index + 1}`;
+    const device = lab.device || (Array.isArray(lab.devices) ? lab.devices.join(', ') : 'N/A');
+    const tools = Array.isArray(lab.tools) ? lab.tools.join(', ') : 'Appium + WebDriverIO';
+    const expectedResult = translated.expectedResult || lab.expectedResult ||
+      (english
+        ? 'The session starts the app, allows you to inspect the result, and closes without leaving resources running.'
+        : 'A sessão inicia o app, permite observar o resultado e encerra sem deixar recursos em execução.');
+    const successCriteria = translated.successCriteria || lab.successCriteria || [];
+    const freeAlternative = translated.freeAlternative || lab.freeAlternative;
+    const troubleshooting = translated.troubleshooting || lab.troubleshooting || (
+      english
+        ? ['Confirm the device state and required tools.', 'Review server logs and configured app paths.']
+        : ['Confirme o estado do device e as ferramentas necessárias.', 'Verifique os logs do servidor e os caminhos do app.']
+    );
+    const commonMistakes = translated.commonMistakes || lab.commonMistakes || (
+      english
+        ? ['Starting without validating the environment', 'Committing service credentials']
+        : ['Iniciar sem validar o ambiente', 'Versionar credenciais de serviço']
+    );
+    const listHtml = (items) => items.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+    const labels = english
+      ? { concept: 'Concept', type: 'Type', device: 'Device', tools: 'Tools', cost: 'Cost', alternative: 'No-cost alternative', practice: 'Guided practice', setup: 'Setup guide and session example', expected: 'Expected result', criteria: 'Success criteria', troubleshooting: 'Troubleshooting', mistakes: 'Common mistakes', recap: 'Recap' }
+      : { concept: 'Conceito', type: 'Tipo', device: 'Dispositivo', tools: 'Ferramentas', cost: 'Custo', alternative: 'Alternativa sem custo', practice: 'Prática guiada', setup: 'Passos de configuração e exemplo de sessão', expected: 'Resultado esperado', criteria: 'Critérios de sucesso', troubleshooting: 'Resolução de problemas', mistakes: 'Erros comuns', recap: 'Recapitulando' };
+    const type = lab.type === 'real-devices'
+      ? (english ? 'Real devices' : 'Devices reais')
+      : (english ? 'Emulator or simulator' : 'Emulador ou simulador');
+
+    return `
+      <h2>${escapeHtml(name)}</h2>
+      <h3>${labels.concept}</h3>
+      <p>${english
+        ? 'This lab applies mobile testing in a controlled simulator or real-device environment.'
+        : 'Este laboratório aplica testes mobile em um ambiente real ou simulador controlado.'}</p>
+      <p><strong>${labels.type}:</strong> ${escapeHtml(type)}</p>
+      <p><strong>${labels.device}:</strong> ${escapeHtml(device)}</p>
+      <p><strong>${labels.tools}:</strong> ${escapeHtml(tools)}</p>
+      <p><strong>${labels.cost}:</strong> ${escapeHtml(translated.cost || lab.cost || 'N/A')}</p>
+      ${freeAlternative ? `<h3>${labels.alternative}</h3><p>${escapeHtml(freeAlternative)}</p>` : ''}
+      <h3>${labels.practice}</h3>
+      <p>${escapeHtml(translated.practice || lab.practice || (english
+        ? 'Configure the environment, run a test session, and record reproducible evidence.'
+        : 'Configure o ambiente, execute uma sessão de teste e registre evidências reproduzíveis.'))}</p>
+      <h3>${labels.setup}</h3>
+      <pre><code>${escapeHtml(translated.setup || lab.setup || '')}</code></pre>
+      <h3>${labels.expected}</h3>
+      <p>${escapeHtml(expectedResult)}</p>
+      <h3>${labels.criteria}</h3>
+      <ul>${listHtml(successCriteria)}</ul>
+      <h3>${labels.troubleshooting}</h3>
+      <ul>${listHtml(troubleshooting)}</ul>
+      <h3>${labels.mistakes}</h3>
+      <ul>${listHtml(commonMistakes)}</ul>
+      <h3>${labels.recap}</h3>
+      <p>${escapeHtml(translated.recap || lab.recap || (english
+        ? 'Choose the appropriate mobile environment and keep each run reproducible.'
+        : 'Use o ambiente mobile adequado e mantenha a execução reproduzível.'))}</p>
+    `;
+  }
+
   function mergeTrackSources() {
     const baseTracks = Array.isArray(window.TG_QAWAY_TRACKS) ? window.TG_QAWAY_TRACKS : [];
     const mergedTracks = [...baseTracks];
@@ -14,10 +82,10 @@
         icon: 'perf',
         title: 'Arena de Carga',
         color: '#f59e0b',
-        description: 'Performance testing com K6 e JMeter.',
-        level: 'Sênior',
+        description: 'Defina cenários e limites, execute testes de baixa escala em alvos autorizados e interprete métricas com k6 e JMeter.',
+        level: 'Intermediário',
         modules: 3,
-        hours: 40,
+        hours: 6,
         topics: ['Load Testing', 'K6', 'JMeter'],
       },
       {
@@ -59,7 +127,12 @@
         id: `mobile-lab-${index + 1}-${lab.id}`,
         title: lab.name || `Mobile Lab ${index + 1}`,
         duration: '20 min',
-        content: `\n          <h2>${lab.name || `Mobile Lab ${index + 1}`}</h2>\n          <p><strong>Tipo:</strong> ${lab.type || 'mobile'}</p>\n          <p><strong>Dispositivo:</strong> ${lab.device || (Array.isArray(lab.devices) ? lab.devices.join(', ') : 'N/A')}</p>\n          <p><strong>Ferramentas:</strong> ${Array.isArray(lab.tools) ? lab.tools.join(', ') : 'Appium + WebDriverIO'}</p>\n          <p><strong>Custo:</strong> ${lab.cost || 'N/A'}</p>\n          <pre>${lab.setup || ''}</pre>\n        `,
+        reviewed: lab.reviewed,
+        objectives: Array.isArray(lab.objectives) ? lab.objectives : [],
+        prerequisites: Array.isArray(lab.prerequisites) ? lab.prerequisites : [],
+        resources: Array.isArray(lab.resources) ? lab.resources : [],
+        content: buildMobileLessonContent(lab, index, 'pt'),
+        contentEn: buildMobileLessonContent(lab, index, 'en'),
       }));
 
       const mobileTrack = mergedTracks.find((track) => track.id === 'mobile');
@@ -69,7 +142,7 @@
         icon: 'mobile',
         title: 'Trilha de Testes Mobile',
         color: '#22c55e',
-        description: 'Trilha única para testes mobile em emuladores, simuladores e dispositivos reais.',
+        description: 'Configure sessões Appium guiadas em emuladores, simuladores ou serviços de devices reais e registre resultados reproduzíveis.',
         level: 'Intermediário',
         modules: mobileLessons.length,
         hours: Math.max(4, mobileLessons.length),

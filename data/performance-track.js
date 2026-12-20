@@ -9,10 +9,10 @@ window.TG_PERFORMANCE_TRACK = {
   title: "Arena de Carga",
   icon: "perf",
   color: "#10b981",
-  description: "Domine testes de performance: load testing, stress testing, profiling e otimizacao com K6, JMeter e ferramentas reais.",
-  level: "Senior",
+  description: "Defina cenários e limites, execute testes de baixa escala em alvos autorizados e interprete métricas com k6 e JMeter.",
+  level: "Intermediário",
   modules: 3,
-  hours: 40,
+  hours: 6,
   topics: ["Load Testing", "K6", "JMeter", "Performance Analysis", "SLAs"],
   courses: [
     {
@@ -23,34 +23,29 @@ window.TG_PERFORMANCE_TRACK = {
           id: "perf-l1",
           title: "Por que Performance Importa",
           duration: "40 min",
-          reviewed: "2026-04-15",
+          reviewed: "2026-12-20",
           objectives: [
-            "Entender o impacto financeiro da performance ruim",
-            "Conhecer os principais tipos de teste de performance",
-            "Saber definir SLAs realistas para sua aplicacao"
+            "Explicar como performance afeta a experiência em uma tarefa",
+            "Diferenciar padrões comuns de teste de performance",
+            "Definir objetivos mensuráveis de performance para um cenário"
           ],
           prerequisites: ["Conceitos basicos de HTTP", "Noções de arquitetura web"],
           content: `
 <h3>Objetivos da Aula</h3>
 <ul>
-  <li>Entender o impacto financeiro da performance ruim</li>
-  <li>Conhecer os principais tipos de teste de performance</li>
-  <li>Saber definir SLAs realistas para sua aplicacao</li>
+  <li>Explicar como performance afeta a experiência em uma tarefa</li>
+  <li>Diferenciar padrões comuns de teste de performance</li>
+  <li>Definir objetivos mensuráveis de performance para um cenário</li>
 </ul>
 
-<h3>O Custo Real</h3>
-<p>Cada segundo que sua app demora = usuarios deixam. Dados:</p>
-<ul>
-  <li>1s de atraso -> 7% perda de conversao</li>
-  <li>3s de atraso -> 40% de bounce</li>
-  <li>Pagina lenta no mobile -> 50% saem antes de carregar</li>
-</ul>
+<h3>Impacto na experiência</h3>
+<p>Respostas lentas podem frustrar usuários e reduzir a conclusão de tarefas. O efeito depende do público, da tarefa e do contexto; meça a experiência do seu próprio produto em vez de assumir uma porcentagem universal.</p>
 
-<h3>Exemplos Reais</h3>
+<h3>Exemplos de impacto</h3>
 <ul>
-  <li><strong>Amazon:</strong> 100ms de delay = 1% perda de vendas</li>
-  <li><strong>Google:</strong> Adicionou 0.5s ao search = trafego caiu 20%</li>
-  <li><strong>Walmart:</strong> Melhorou load time em 1s = conversao +2%</li>
+  <li>Uma busca lenta pode interromper a comparação de produtos.</li>
+  <li>Uma falha durante o checkout pode impedir a conclusão da compra.</li>
+  <li>Uma tela lenta em uma tarefa urgente pode levar a pessoa a tentar novamente ou abandonar o fluxo.</li>
 </ul>
 
 <h3>Performance Testing = Prevencao</h3>
@@ -58,15 +53,14 @@ window.TG_PERFORMANCE_TRACK = {
 
 <h3>Tipos de Teste</h3>
 <ul>
-  <li><strong>Load Test:</strong> Comportamento normal (1000 usuarios)</li>
-  <li><strong>Stress Test:</strong> Quebra o sistema (10000 usuarios)</li>
-  <li><strong>Endurance Test:</strong> Longo prazo (8 horas de trafego)</li>
-  <li><strong>Spike Test:</strong> Pico subito (1000 -> 10000 usuarios instantaneamente)</li>
-  <li><strong>Soak Test:</strong> Vazamento de memoria (roda 24h)</li>
+  <li><strong>Load test:</strong> avalia o comportamento sob uma carga esperada e definida.</li>
+  <li><strong>Stress test:</strong> aumenta a carga além do esperado para observar limites e degradação.</li>
+  <li><strong>Spike test:</strong> avalia uma mudança abrupta de carga.</li>
+  <li><strong>Endurance/soak test:</strong> mantém uma carga por período prolongado para observar degradação gradual.</li>
 </ul>
 
 <h3>SLA = Service Level Agreement</h3>
-<p>Seu compromisso: <em>Pagina carrega em &lt;2s com &lt;1% erro</em>. Performance testing valida SLA.</p>
+<p>Um SLA é um compromisso acordado entre partes. Para planejar testes, defina objetivos mensuráveis (SLOs), como um limite de latência P95 e uma taxa máxima de erros, para uma jornada, carga e janela de medição específicas. Os valores devem vir dos requisitos do produto, não de um limite universal.</p>
 
 <h3>Erros Comuns</h3>
 <ul>
@@ -78,67 +72,71 @@ window.TG_PERFORMANCE_TRACK = {
 
 <h3>Recap</h3>
 <ul>
-  <li>Performance impacta diretamente receita e retencao</li>
-  <li>Existem 5 tipos principais de teste de carga</li>
-  <li>SLA define o contrato de qualidade com o usuario</li>
-  <li>Teste de performance e prevencao, nao apenas validacao</li>
+  <li>Performance afeta a experiência e a conclusão de tarefas, mas o impacto deve ser medido no contexto do produto.</li>
+  <li>Load, stress, spike e endurance/soak respondem a perguntas diferentes.</li>
+  <li>Use objetivos de serviço mensuráveis e acordados para avaliar resultados.</li>
+  <li>Teste em ambientes autorizados e planeje a carga antes de executá-la.</li>
 </ul>
 
 <h3>Exercicio Pratico</h3>
-<p>Escolha um site que voce usa diariamente. Usando o DevTools (Network tab), faca 5 requests e anote:</p>
+<p>Em um site de demonstração ou ambiente que você está autorizado a testar, use o DevTools (Network tab) para observar 5 requests e anote:</p>
 <ol>
   <li>Tempo de resposta (ms)</li>
   <li>Status code</li>
   <li>Tamanho da resposta</li>
 </ol>
-<p>O que isso te diz sobre a experiencia do usuario?</p>
+<p>Relacione cada observação à experiência da tarefa. Esta inspeção manual é uma amostra exploratória, não um teste de carga nem uma medida isolada de SLA.</p>
 `,
           resources: [
-            { label: "Performance Testing Guide", url: "https://www.perfmatrix.com/performance-testing/" },
+            { label: "Grafana k6: Load test types", url: "https://grafana.com/docs/k6/latest/testing-guides/test-types/" },
             { label: "Google: Web Performance", url: "https://web.dev/performance/" },
             { label: "WebPageTest", url: "https://www.webpagetest.org/" }
           ],
           answerKey: {
-            exercise: "Edge cases vary by app. Examples: 1) Login without internet -> expect offline error message. 2) Password with special chars -> should accept or show validation. 3) Rapid click submit -> should debounce or disable button.",
-            rubric: "3 distinct edge cases (1 pt each). Bonus: identifies security/performance implications (1 pt)."
+            exercise: "Answers vary by site and network. For each of five requests, capture elapsed time, HTTP status, and transferred size from DevTools. Explain which user task each request supports and investigate unusually slow or failed responses. Do not treat one browser run as a representative load test.",
+            rubric: "Five requests with all three observations (3 pts); connects at least one observation to user impact (1 pt); notes that results depend on browser, network, and sample conditions (1 pt).",
+            exercisePt: "As respostas variam conforme o site e a rede. Para cinco requisições, registre no DevTools tempo decorrido, status HTTP e tamanho transferido. Relacione cada requisição a uma tarefa do usuário e investigue respostas muito lentas ou com falha. Uma única execução no navegador não representa um teste de carga.",
+            rubricPt: "Cinco requisições com as três observações (3 pts); relaciona ao menos uma observação ao impacto para o usuário (1 pt); reconhece que os resultados variam conforme navegador, rede e amostra (1 pt)."
           }
         },
         {
           id: "perf-l2",
           title: "Load, Stress e Endurance Testing",
           duration: "45 min",
-          reviewed: "2026-04-15",
+          reviewed: "2026-12-20",
           objectives: [
             "Diferenciar load, stress, endurance e spike tests",
-            "Saber quando usar cada tipo de teste",
-            "Definir cenarios realistas para Black Friday"
+            "Escolher e justificar o tipo de teste adequado para uma pergunta de negócio",
+            "Desenhar um perfil de carga e identificar limites seguros de execução"
           ],
           prerequisites: ["Aula anterior: Por que Performance Importa"],
           content: `
 <h3>Objetivos da Aula</h3>
 <ul>
   <li>Diferenciar load, stress, endurance e spike tests</li>
-  <li>Saber quando usar cada tipo de teste</li>
-  <li>Definir cenarios realistas para Black Friday</li>
+  <li>Escolher e justificar o tipo de teste adequado para uma pergunta de negócio</li>
+  <li>Desenhar um perfil de carga e identificar limites seguros de execução</li>
 </ul>
 
 <h3>Load Test: Sob Carga Normal</h3>
-<p>Simula carga esperada: <em>Pagina carrega em &lt;2s com 1000 usuarios simultaneos?</em></p>
-<p>Uso: Validar que o sistema atende SLA em condicoes normais.</p>
+<p>Simula a carga esperada para o sistema. Exemplo de pergunta: as jornadas críticas atendem aos objetivos acordados com o volume previsto?</p>
+<p>Uso: validar o comportamento do sistema sob condições normais de operação.</p>
+<p>Defina a carga esperada com base em requisitos e dados de uso, não em um número genérico. Execute somente em um ambiente próprio/autorizado e combine limites e janela de teste com quem o opera.</p>
 
 <h3>Stress Test: Ate o Limite</h3>
-<p>Aumenta carga ate quebrar: <em>Quando falha? Em 5000? 10000 usuarios?</em></p>
-<p>Uso: Encontrar breaking point e entender comportamento sob pressao.</p>
+<p>Aumente a carga de forma controlada além do esperado até alcançar um limite de segurança ou um objetivo de serviço. Defina uma condição de parada e monitore o sistema para evitar danos.</p>
+<p>Uso: entender a margem operacional e como o sistema degrada sob carga maior.</p>
 
 <h3>Endurance Test: Resistencia</h3>
 <p>Testa por horas: <em>Ha memory leak? A performance degrada com o tempo?</em></p>
 <p>Uso: Detectar vazamentos de memoria, conexoes nao fechadas, degradacao gradual.</p>
 
 <h3>Spike Test: Pico Subito</h3>
-<p>Traffic jump: Black Friday de 100 para 10000 users em segundos. O sistema aguenta?</p>
-<p>Uso: Validar auto-scaling, cache warmup, circuit breakers.</p>
+<p>Avalia uma mudança abrupta entre níveis de carga definidos no perfil do teste. O tamanho e a duração do pico devem refletir requisitos e limites aprovados.</p>
+<p>Uso: observar comportamento de escalabilidade, cache e mecanismos de proteção.</p>
 
-<h3>Exemplo real: e-commerce na Black Friday</h3>
+<h3>Perfil hipotético: e-commerce em período de pico</h3>
+<p>Os números abaixo são fictícios e servem somente para desenhar um perfil, não para executar essa carga. Dimensione testes reais com dados e requisitos do ambiente, autorização explícita e limites acordados com quem o opera.</p>
 <pre><code>Load Test: 5000 usuarios simultaneos -> esperado
 Stress Test: aumenta ate 50000 -> encontra breaking point
 Spike Test: 100 -> 10000 em 10 segundos -> falha?
@@ -147,8 +145,8 @@ Endurance: roda 8 horas -> memoria saudavel?</code></pre>
 <h3>Erros Comuns</h3>
 <ul>
   <li>Confundir load test com stress test</li>
-  <li>Nao testar spike (o cenario mais critico para e-commerce)</li>
-  <li>Rodar endurance por tempo insuficiente (&lt;2h)</li>
+  <li>Assumir que spike é sempre o cenário mais crítico sem analisar riscos e uso do produto</li>
+  <li>Escolher a duração de endurance sem relacioná-la ao risco ou ao padrão de uso</li>
   <li>Nao monitorar recursos do servidor durante o teste</li>
 </ul>
 
@@ -156,11 +154,11 @@ Endurance: roda 8 horas -> memoria saudavel?</code></pre>
 <ul>
   <li>Load = carga normal, Stress = ate quebrar, Endurance = longo prazo, Spike = pico repentino</li>
   <li>Cada tipo responde a uma pergunta de negocio diferente</li>
-  <li>Black Friday exige os 4 tipos</li>
+  <li>Selecione os tipos de teste conforme risco, perfil de uso e objetivos do serviço</li>
 </ul>
 
 <h3>Exercicio Pratico</h3>
-<p>Desenhe o perfil de carga (stages) para um site de streaming que lança uma nova serie as 21h de sexta. Considere:</p>
+<p>Como exercício somente de planejamento, desenhe um perfil de carga (stages) para um site de streaming que lança uma nova série às 21h de sexta. Não execute os números fictícios abaixo. Entregue as etapas, pausas de pensamento, janela do teste, métricas a monitorar, uma condição de parada e a aprovação necessária do responsável pelo ambiente. Explique qual pergunta de negócio o perfil responde.</p>
 <ul>
   <li>Usuarios basicos: 5000</li>
   <li>Pico no lancamento: 50000 em 5 min</li>
@@ -169,19 +167,21 @@ Endurance: roda 8 horas -> memoria saudavel?</code></pre>
 </ul>
 `,
           resources: [
-            { label: "Types of Performance Testing", url: "https://www.blazemeter.com/blog/types-of-performance-testing" },
-            { label: "k6 Test Types", url: "https://k6.io/docs/test-types/" }
+            { label: "Grafana k6: Load test types", url: "https://grafana.com/docs/k6/latest/testing-guides/test-types/" },
+            { label: "Grafana k6: Scenarios", url: "https://grafana.com/docs/k6/latest/using-k6/scenarios/" }
           ],
           answerKey: {
-            exercise: "Stages: 1) Ramp-up 5000->50000 over 5 min. 2) Sustained 50000 for 2 hours. 3) Ramp-down 50000->0 over 10 min. Include think time.",
-            rubric: "Correct stage definitions (2 pts). Realistic think time (1 pt). Identifies spike at launch (2 pts)."
+            exercise: "Planning-only profile: ramp from 5,000 to 50,000 over 5 minutes, hold for 2 hours, then ramp down over 10 minutes; include user think time and identify the launch spike. Also name the test window, metrics to monitor, a stop condition (for example, agreed error/latency limit or resource ceiling), and the environment owner's approval. These fictional values are not for execution.",
+            rubric: "Stages and spike are correctly identified (2 pts); think time and monitoring are included (2 pts); stop condition and owner authorization are explicit (3 pts); explains how the profile answers a business question (2 pts); labels the figures as planning-only (1 pt).",
+            exercisePt: "Perfil somente para planejamento: aumente de 5.000 para 50.000 em 5 minutos, mantenha por 2 horas e reduza em 10 minutos; inclua pausas de pensamento e identifique o pico do lançamento. Informe também a janela, métricas a monitorar, uma condição de parada (por exemplo, limite acordado de erros/latência ou de recursos) e aprovação da pessoa responsável pelo ambiente. Os valores fictícios não devem ser executados.",
+            rubricPt: "Etapas e pico corretos (2 pts); inclui pausas e monitoramento (2 pts); explicita condição de parada e autorização (3 pts); relaciona o perfil à pergunta de negócio (2 pts); identifica os números como exclusivos de planejamento (1 pt)."
           }
         },
         {
           id: "perf-l3",
           title: "Metricas: Latencia, Throughput, Taxa de Erro",
           duration: "40 min",
-          reviewed: "2026-04-15",
+          reviewed: "2026-12-20",
           objectives: [
             "Interpretar latencia (min, max, P50, P95, P99)",
             "Calcular e analisar throughput (RPS)",
@@ -202,8 +202,8 @@ Endurance: roda 8 horas -> memoria saudavel?</code></pre>
   <li><strong>Min:</strong> melhor caso</li>
   <li><strong>Max:</strong> pior caso</li>
   <li><strong>P50 (mediana):</strong> 50% das respostas abaixo deste valor</li>
-  <li><strong>P95:</strong> 95% das respostas abaixo (padrao de SLA)</li>
-  <li><strong>P99:</strong> 99% abaixo (mede outliers)</li>
+  <li><strong>P95:</strong> 95% das respostas no valor ou abaixo dele; use quando esse percentil fizer sentido para o objetivo do serviço.</li>
+  <li><strong>P99:</strong> 99% das respostas no valor ou abaixo dele; ajuda a observar a cauda longa da distribuição.</li>
 </ul>
 <p><strong>Regra de ouro:</strong> NUNCA use apenas media. P95 e P99 revelam a experiencia real do usuario.</p>
 
@@ -214,7 +214,7 @@ Endurance: roda 8 horas -> memoria saudavel?</code></pre>
 
 <h3>Taxa de Erro</h3>
 <p>% de requisicoes que falham (HTTP 5xx, timeout, network error).</p>
-<p>Esperado: &lt;1%. Se 2%, problema.</p>
+<p>Defina a taxa máxima de erros como um objetivo do serviço. Um limite aceitável depende dos requisitos, do tipo de operação e do impacto das falhas.</p>
 
 <h3>Exemplo de Relatorio</h3>
 <pre><code>Load Test Results:
@@ -225,40 +225,42 @@ P95: 300ms
 P99: 800ms
 Taxa de erro: 0.5%
 
-Veredito: PASSOU (dentro de SLA: &lt;2s, &lt;1% erro)</code></pre>
+Exemplo de veredito: PASSOU apenas se esses resultados atenderem aos objetivos acordados para o serviço.</code></pre>
 
 <h3>Erros Comuns</h3>
 <ul>
   <li>Reportar apenas media de latencia (esconde outliers)</li>
-  <li>Ignorar P99 - 1% dos usuarios tem experiencia terrivel</li>
+  <li>Ignorar a cauda longa quando ela for relevante para o objetivo do serviço</li>
   <li>Nao correlacionar throughput com latencia</li>
-  <li>Aceitar taxa de erro &gt;1% como "normal"</li>
+  <li>Aceitar falhas sem compará-las com os limites acordados e o impacto do fluxo</li>
 </ul>
 
 <h3>Recap</h3>
 <ul>
   <li>Latencia: use P95/P99, nao media</li>
   <li>Throughput: RPS sustentavel vs pico</li>
-  <li>Taxa de erro: &lt;1% e o padrao</li>
+  <li>Avalie taxa de erro em relação ao limite acordado</li>
   <li>Sempre defina thresholds ANTES de rodar o teste</li>
 </ul>
 
 <h3>Exercicio Pratico</h3>
-<p>Dado o relatorio abaixo, o teste PASSA ou FALHA para SLA: P95 &lt; 500ms, Error &lt; 1%?</p>
-<pre><code>Label    | Samples | Avg   | P95   | P99   | Error%
----------|---------|-------|-------|-------|-------
-login    | 1000    | 200ms | 450ms | 900ms | 0.5%
-search   | 1000    | 800ms | 1200ms| 2500ms| 0.2%
-checkout | 1000    | 1500ms| 3000ms| 5000ms| 2%</code></pre>
-<p><em>Resposta: FALHA - checkout P95=3000ms (&gt;500ms) e error=2% (&gt;1%)</em></p>
+<p>Para este exercício, considere o objetivo acordado: P95 &lt; 500 ms e taxa de erro &lt; 1%. Calcule RPS por endpoint e identifique quais atendem a ambos os limites.</p>
+<pre><code>Endpoint | Requests | Duration | RPS | P95    | Error%
+---------|----------|----------|-----|--------|-------
+login    | 1000     | 10s      | 100 | 450ms  | 0.5%
+search   | 1000     | 20s      | 50  | 1200ms | 0.2%
+checkout | 1000     | 20s      | 50  | 3000ms | 2%</code></pre>
+<p>RPS = amostras ÷ duração em segundos. Use os limites acima apenas para este exercício, não como valores universais.</p>
 `,
           resources: [
-            { label: "Understanding Percentiles", url: "https://k6.io/docs/results-analysis/percentiles/" },
-            { label: "k6 Thresholds", url: "https://k6.io/docs/using-k6/thresholds/" }
+            { label: "Grafana k6: Metrics and percentiles", url: "https://grafana.com/docs/k6/latest/using-k6/metrics/reference/" },
+            { label: "Grafana k6: Thresholds", url: "https://grafana.com/docs/k6/latest/using-k6/thresholds/" }
           ],
           answerKey: {
-            exercise: "FAIL. Checkout P95=3000ms (>500ms SLA) and error=2% (>1% SLA). Login and Search pass.",
-            rubric: "Identifies checkout failure (2 pts). Cites both P95 and error rate (2 pts). Recommends DB/caching investigation (1 pt)."
+            exercise: "Login: 100 RPS, P95 450 ms and 0.5% errors, so it passes. Search: 50 RPS, P95 1200 ms and 0.2% errors, so it fails latency only. Checkout: 50 RPS, P95 3000 ms and 2% errors, so it fails both limits.",
+            rubric: "Calculates all three RPS values (2 pts); correctly applies both limits to each endpoint (2 pts); proposes a follow-up investigation tied to a failing endpoint (1 pt).",
+            exercisePt: "Login: 100 RPS, P95 de 450 ms e 0,5% de erros: aprovado. Search: 50 RPS, P95 de 1.200 ms e 0,2% de erros: falha apenas no limite de latência. Checkout: 50 RPS, P95 de 3.000 ms e 2% de erros: falha nos dois limites.",
+            rubricPt: "Calcula os três valores de RPS (2 pts); aplica corretamente os dois limites a cada endpoint (2 pts); propõe uma investigação relacionada a um endpoint reprovado (1 pt)."
           }
         }
       ]
@@ -271,13 +273,13 @@ checkout | 1000    | 1500ms| 3000ms| 5000ms| 2%</code></pre>
           id: "perf-l4",
           title: "K6 Basics: Seu Primeiro Script",
           duration: "45 min",
-          reviewed: "2026-04-15",
+          reviewed: "2026-12-20",
           objectives: [
             "Instalar e configurar K6 localmente",
             "Escrever um script K6 basico com checks e thresholds",
             "Executar e interpretar o output do K6"
           ],
-          prerequisites: ["Node.js instalado", "Conceitos basicos de JavaScript"],
+          prerequisites: ["Conceitos básicos de JavaScript"],
           content: `
 <h3>Objetivos da Aula</h3>
 <ul>
@@ -298,19 +300,10 @@ checkout | 1000    | 1500ms| 3000ms| 5000ms| 2%</code></pre>
 </ul>
 
 <h3>Instalacao</h3>
-<pre><code># macOS
-brew install k6
-
-# Linux
-sudo apt-get install k6
-
-# Windows (Chocolatey)
-choco install k6
-
-# Verificar
-k6 version</code></pre>
+<p>Use as instruções oficiais de instalação atualizadas para seu sistema operacional e confirme a instalação com <code>k6 version</code>. Os métodos e pacotes disponíveis podem mudar entre versões e distribuições.</p>
 
 <h3>Seu Primeiro Script</h3>
+<p>Substitua a URL pelo endpoint de saúde de uma aplicação local ou ambiente de teste que você controla ou tem autorização explícita para testar. Não gere carga contra sites públicos ou produção sem autorização.</p>
 <pre><code>import http from 'k6/http';
 import { check, sleep } from 'k6';
 
@@ -324,7 +317,7 @@ export const options = {
 };
 
 export default function() {
-  const res = http.get('https://httpbin.org/delay/1');
+  const res = http.get('http://127.0.0.1:3000/health');
   check(res, {
     'status is 200': (r) => r.status === 200,
     'latency < 2000ms': (r) => r.timings.duration < 2000,
@@ -336,18 +329,7 @@ export default function() {
 <pre><code>k6 run script.js</code></pre>
 
 <h3>Output Esperado</h3>
-<pre><code>running (30.0s), 00/10 VUs, 300 complete and 0 interrupted iterations
-default ✓ [======================================] 10 VUs  30s
-
-checks.........................: 100.00% ✓ 600/600
-http_req_duration............: avg=1100ms p(95)=1150ms
-http_req_failed..............: 0.00%   ✓ 0/300
-
-Thresholds:
-http_req_duration p(95)<2000    ✓
-http_req_failed rate<0.01       ✓
-
-Resultado: PASSOU</code></pre>
+<p>O output depende do endpoint e do ambiente. Compare os valores reais de <code>http_req_duration</code> e <code>http_req_failed</code> com os thresholds definidos; o teste só passa se todos os thresholds forem atendidos.</p>
 
 <h3>Erros Comuns</h3>
 <ul>
@@ -366,29 +348,31 @@ Resultado: PASSOU</code></pre>
 </ul>
 
 <h3>Exercicio Pratico</h3>
-<p>Crie um script que testa <code>https://httpbin.org/get</code> com:</p>
+<p>Adapte o script para o endpoint de saúde da sua aplicação local ou ambiente autorizado:</p>
 <ul>
   <li>5 VUs por 15 segundos</li>
   <li>Threshold: P95 &lt; 1000ms, error rate &lt; 1%</li>
   <li>Check: status 200 e response tem header "Content-Type"</li>
 </ul>
-<p>Execute e interprete o resultado.</p>
+<p>Execute em baixa escala e interprete o resultado. Confirme que o alvo é seu ambiente local/de teste antes de iniciar.</p>
 `,
           resources: [
-            { label: "K6 Official Docs", url: "https://k6.io/docs/" },
-            { label: "K6 Script Examples", url: "https://k6.io/docs/examples/" },
-            { label: "k6 API Reference", url: "https://k6.io/docs/javascript-api/" }
+            { label: "Grafana k6 Documentation", url: "https://grafana.com/docs/k6/latest/" },
+            { label: "Grafana k6: Script Examples", url: "https://grafana.com/docs/k6/latest/examples/" },
+            { label: "Grafana k6: JavaScript API", url: "https://grafana.com/docs/k6/latest/javascript-api/" }
           ],
           answerKey: {
-            exercise: "Script with 5 VUs, 15s duration, thresholds P95<1000ms and error<1%, checks status 200 and Content-Type header.",
-            rubric: "Correct VUs/duration (1 pt). Thresholds defined (2 pts). Both checks implemented (2 pts)."
+            exercise: "Example adaptation: options use 5 VUs and 15 seconds; thresholds are `http_req_duration: ['p(95)<1000']` and `http_req_failed: ['rate<0.01']`. Check `res.status === 200` and that a response header name matches `content-type` case-insensitively. Keep the URL on 127.0.0.1 or another explicitly authorized test target.",
+            rubric: "Uses 5 VUs for 15 seconds (2 pts); defines both correct thresholds (3 pts); checks status 200 and Content-Type (3 pts); confirms the target is local/authorized (2 pts).",
+            exercisePt: "Adaptação de exemplo: options usa 5 VUs por 15 segundos; os limites são `http_req_duration: ['p(95)<1000']` e `http_req_failed: ['rate<0.01']`. Verifique `res.status === 200` e se o nome de um cabeçalho corresponde a `content-type` sem diferenciar maiúsculas/minúsculas. Mantenha a URL em 127.0.0.1 ou em outro alvo de teste explicitamente autorizado.",
+            rubricPt: "Usa 5 VUs por 15 segundos (2 pts); define os dois limites corretos (3 pts); verifica status 200 e Content-Type (3 pts); confirma alvo local/autorizado (2 pts)."
           }
         },
         {
           id: "perf-l5",
           title: "Load Test Real: Simulando Black Friday",
           duration: "50 min",
-          reviewed: "2026-04-15",
+          reviewed: "2026-12-20",
           objectives: [
             "Cenarios de stages para ramp-up e spike",
             "Configurar thresholds realistas para e-commerce",
@@ -404,19 +388,104 @@ Resultado: PASSOU</code></pre>
 </ul>
 
 <h3>Cenario: E-commerce Black Friday</h3>
-<p>Voce precisa testar se seu checkout aguenta o pico da Black Friday.</p>
+<p>Você precisa avaliar um fluxo de compra em um ambiente de teste autorizado. O exemplo abaixo usa uma aplicação local ilustrativa: adapte as rotas e os dados ao contrato do seu próprio demo; não execute contra produção nem contra um serviço de terceiros.</p>
 
-<h3>Script K6 Realista</h3>
+<h3>API de demonstração local</h3>
+<p>Salve como <code>server.mjs</code> e execute com <code>node server.mjs</code>. O servidor aceita conexões somente de loopback, não acessa serviços externos e usa dados fixos para este exercício.</p>
+<pre><code>import { createServer } from 'node:http';
+
+const demoToken = 'demo-token';
+
+function send(res, status, body, contentType = 'application/json') {
+  res.writeHead(status, { 'Content-Type': contentType });
+  res.end(contentType === 'application/json' ? JSON.stringify(body) : body);
+}
+
+async function readJson(req, res) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+  } catch {
+    send(res, 400, { error: 'Invalid JSON body' });
+    return null;
+  }
+}
+
+const server = createServer(async (req, res) => {
+  if (req.method === 'GET' && req.url === '/health') {
+    send(res, 200, { status: 'ok' });
+    return;
+  }
+  if (req.method === 'GET' && req.url === '/') {
+    send(res, 200, 'Local performance-test demo', 'text/plain');
+    return;
+  }
+  if (req.method === 'GET' && req.url === '/api/products/demo-product') {
+    send(res, 200, { id: 'demo-product', name: 'Demo product', price: 10 });
+    return;
+  }
+  if (req.method === 'POST' && req.url === '/api/login') {
+    const body = await readJson(req, res);
+    if (!body) return;
+    if (body.email !== 'learner@example.test' || body.password !== 'demo-password') {
+      send(res, 401, { error: 'Invalid demo credentials' });
+      return;
+    }
+    send(res, 200, { token: demoToken });
+    return;
+  }
+
+  const authorized = req.headers.authorization === 'Bearer ' + demoToken;
+  if (req.method === 'POST' && req.url === '/api/cart') {
+    if (!authorized) {
+      send(res, 401, { error: 'Authentication required' });
+      return;
+    }
+    const body = await readJson(req, res);
+    if (!body) return;
+    if (body.productId !== 'demo-product' || body.quantity !== 1) {
+      send(res, 400, { error: 'Use the demo product and quantity 1' });
+      return;
+    }
+    send(res, 200, { id: 'demo-cart' });
+    return;
+  }
+  if (req.method === 'POST' && req.url === '/api/checkout') {
+    if (!authorized) {
+      send(res, 401, { error: 'Authentication required' });
+      return;
+    }
+    const body = await readJson(req, res);
+    if (!body) return;
+    if (body.cartId !== 'demo-cart') {
+      send(res, 400, { error: 'A valid demo cart is required' });
+      return;
+    }
+    send(res, 200, { status: 'complete', orderId: 'demo-order' });
+    return;
+  }
+  send(res, 404, { error: 'Route not found' });
+});
+
+server.listen(3000, '127.0.0.1', () => {
+  console.log('Demo API listening on http://127.0.0.1:3000');
+});</code></pre>
+<p>Em outro terminal, execute o script k6 abaixo, que usa por padrão esse endereço local. O login de demonstração é <code>learner@example.test</code> / <code>demo-password</code>; credenciais inválidas recebem 401 e não podem criar carrinho.</p>
+
+<h3>Script K6 ilustrativo</h3>
 <pre><code>import http from 'k6/http';
 import { check, sleep } from 'k6';
 
+const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:3000';
+
 export const options = {
   stages: [
-    { duration: '2m', target: 100 },   // Ramp-up
-    { duration: '5m', target: 100 },   // Sustained
-    { duration: '2m', target: 200 },   // Spike
-    { duration: '5m', target: 200 },   // Sustained high
-    { duration: '2m', target: 0 },     // Ramp-down
+    { duration: '30s', target: 2 },    // Small ramp-up for the local demo
+    { duration: '1m', target: 2 },     // Low sustained load
+    { duration: '15s', target: 5 },    // Small illustrative spike
+    { duration: '30s', target: 5 },    // Short sustained load
+    { duration: '15s', target: 0 },    // Ramp-down
   ],
   thresholds: {
     'http_req_duration': ['p(95)<2000'],
@@ -426,25 +495,43 @@ export const options = {
 };
 
 export default function() {
-  // 1. Home page
-  http.get('https://seu-ecommerce.com/');
+  const headers = { 'Content-Type': 'application/json' };
+
+  const home = http.get(\`\${BASE_URL}/\`);
+  check(home, { 'home loads': (r) => r.status === 200 });
   sleep(1);
 
-  // 2. Product page
-  let res = http.get('https://seu-ecommerce.com/products/123');
-  check(res, { 'product loads': (r) => r.status === 200 });
-  sleep(2);
+  const product = http.get(\`\${BASE_URL}/api/products/demo-product\`);
+  check(product, { 'product loads': (r) => r.status === 200 });
+  sleep(1);
 
-  // 3. Add to cart
-  res = http.post('https://seu-ecommerce.com/api/cart', {
-    product_id: 123,
-    qty: 1
-  });
-  check(res, { 'add to cart: 200': (r) => r.status === 200 });
+  const login = http.post(
+    \`\${BASE_URL}/api/login\`,
+    JSON.stringify({ email: 'learner@example.test', password: 'demo-password' }),
+    { headers },
+  );
+  check(login, { 'demo login succeeds': (r) => r.status === 200 });
+  const token = login.json('token');
+  const authHeaders = { ...headers, Authorization: \`Bearer \${token}\` };
+
+  const cart = http.post(
+    \`\${BASE_URL}/api/cart\`,
+    JSON.stringify({ productId: 'demo-product', quantity: 1 }),
+    { headers: authHeaders },
+  );
+  check(cart, { 'demo cart accepts item': (r) => r.status === 200 });
+  sleep(1);
+
+  const checkout = http.post(
+    \`\${BASE_URL}/api/checkout\`,
+    JSON.stringify({ cartId: cart.json('id') }),
+    { headers: authHeaders },
+  );
+  check(checkout, { 'demo checkout succeeds': (r) => r.status === 200 });
 }</code></pre>
 
 <h3>Analisando o resultado</h3>
-<p>Se P95 &gt; 2s ou error &gt; 1%: FALHA. Precisa otimizar infraestrutura.</p>
+<p>O exemplo usa thresholds ilustrativos. Considere falha somente quando os resultados não atendem aos objetivos acordados para a aplicação; diagnostique antes de sugerir uma mudança de infraestrutura.</p>
 <p>Foque no checkout - costuma ser o gargalo (DB writes, payment gateway, inventory lock).</p>
 
 <h3>Erros Comuns</h3>
@@ -464,20 +551,23 @@ export default function() {
 </ul>
 
 <h3>Exercicio Pratico</h3>
-<p>Modifique o script acima para:</p>
+<p>Usando somente a aplicação de demonstração local/autorizada, adapte o script para:</p>
 <ol>
-  <li>Adicionar etapa de login (POST /login)</li>
-  <li>Capturar token e usar em requests subsequentes</li>
-  <li>Adicionar threshold especifico para checkout: P95 &lt; 3000ms</li>
+  <li>Confirmar que o login falho não permite adicionar item ao carrinho.</li>
+  <li>Verificar que o token do login válido é enviado nas etapas seguintes.</li>
+  <li>Definir um threshold de checkout baseado no requisito do demo e justificar o valor.</li>
 </ol>
+<p>Comece com poucos usuários virtuais e interrompa a execução se o ambiente apresentar instabilidade.</p>
 `,
           resources: [
-            { label: "k6 Stages", url: "https://k6.io/docs/using-k6/scenarios/" },
-            { label: "k6 Checks", url: "https://k6.io/docs/using-k6/checks/" }
+            { label: "Grafana k6: Scenarios", url: "https://grafana.com/docs/k6/latest/using-k6/scenarios/" },
+            { label: "Grafana k6: Checks", url: "https://grafana.com/docs/k6/latest/using-k6/checks/" }
           ],
           answerKey: {
-            exercise: "Add POST /login step, extract token from response, set Authorization header for subsequent requests. Add checkout-specific threshold P95<3000ms.",
-            rubric: "Login step with token extraction (2 pts). Token used in headers (2 pts). Checkout threshold added (1 pt)."
+            exercise: "Send invalid credentials and verify the demo rejects login; send valid demo credentials, extract the token, and include it in cart and checkout requests. Choose and explain a checkout threshold from the demo's stated requirement.",
+            rubric: "Checks rejected invalid login (1 pt); extracts and reuses a valid token (2 pts); validates the full authorized flow (1 pt); links the threshold to an explicit requirement (1 pt).",
+            exercisePt: "Envie credenciais inválidas e confirme que o demo rejeita o login; depois use credenciais válidas de demonstração, extraia o token e inclua-o nas requisições de carrinho e checkout. Escolha um limite de checkout com base no requisito declarado pelo demo e justifique-o.",
+            rubricPt: "Confirma a rejeição do login inválido (1 pt); extrai e reutiliza um token válido (2 pts); valida o fluxo autorizado completo (1 pt); relaciona o limite a um requisito explícito (1 pt)."
           }
         }
       ]
@@ -490,13 +580,13 @@ export default function() {
           id: "perf-l6",
           title: "JMeter Basics: GUI e Componentes",
           duration: "45 min",
-          reviewed: "2026-04-15",
+          reviewed: "2026-12-20",
           objectives: [
-            "Entender a arquitetura do JMeter (Test Plan, Thread Group, Samplers, Listeners)",
+            "Identificar os componentes do JMeter (Test Plan, Thread Group, Samplers, Listeners) e explicar seus papéis",
             "Criar um Test Plan basico com HTTP Request",
             "Configurar Thread Group para carga desejada"
           ],
-          prerequisites: ["Java 8+ instalado", "Conceitos basicos de HTTP"],
+          prerequisites: ["Runtime Java compatível com a versão escolhida do JMeter", "Conceitos básicos de HTTP"],
           content: `
 <h3>Objetivos da Aula</h3>
 <ul>
@@ -520,25 +610,28 @@ export default function() {
 
 <h3>Setup Basico</h3>
 <ol>
-  <li>Download JMeter de <a href="https://jmeter.apache.org/download_jmeter.cgi" target="_blank">apache.org</a></li>
+  <li>Instale um runtime Java suportado pela versão do JMeter que baixar; confira os requisitos na <a href="https://jmeter.apache.org/download_jmeter.cgi" target="_blank" rel="noopener noreferrer">página oficial de downloads</a>.</li>
+  <li>Baixe e extraia a distribuição binária do JMeter.</li>
   <li>Abra <code>jmeter.bat</code> (Windows) ou <code>jmeter.sh</code> (Mac/Linux)</li>
-  <li>Crie Test Plan (ja vem padrao)</li>
+  <li>Inicie o demo local criado na aula anterior ou escolha outro endpoint local/autorizado.</li>
 </ol>
 
 <h3>Adicionar Thread Group</h3>
+<p>Comece pelo padrão do JMeter: 2 threads, ramp-up de 10 segundos e 1 loop. Use carga maior somente depois de validar a autorização, a capacidade e os limites do ambiente.</p>
 <pre><code>Test Plan
-└── Thread Group (Threads: 100, Ramp-up: 60s, Duration: 300s)
-    └── HTTP Request Sampler
+└── Thread Group (Threads: 2, Ramp-up: 10s, Loop Count: 1)
+    └── HTTP Request
         ├── Response Assertion
-        └── Listener: View Results Tree</code></pre>
+        └── Listener: Summary Report</code></pre>
 
 <h3>Configurando HTTP Request</h3>
 <ul>
-  <li><strong>Protocol:</strong> https</li>
-  <li><strong>Server Name:</strong> seu-site.com</li>
-  <li><strong>Path:</strong> /api/endpoint</li>
-  <li><strong>Method:</strong> GET/POST</li>
-  <li><strong>Parameters/Body Data:</strong> para POST</li>
+  <li><strong>Protocol:</strong> http</li>
+  <li><strong>Server Name or IP:</strong> 127.0.0.1</li>
+  <li><strong>Path:</strong> /api/products/demo-product (endpoint GET do demo local da aula anterior)</li>
+  <li><strong>Method:</strong> GET</li>
+  <li>Adicione uma Response Assertion para o campo Response Code com valor esperado 200.</li>
+  <li>Use Summary Report para analisar os resultados; View Results Tree serve para depuração de execuções pequenas e deve ser removido de testes maiores.</li>
 </ul>
 
 <h3>Erros Comuns</h3>
@@ -558,30 +651,34 @@ export default function() {
 </ul>
 
 <h3>Exercicio Pratico</h3>
+<p>Use somente uma aplicação local ou um ambiente de teste autorizado. Não rode carga contra o httpbin.org, outro serviço público ou produção sem autorização explícita.</p>
 <p>Crie um Test Plan que:</p>
 <ol>
-  <li>Faca GET em <code>https://httpbin.org/get</code></li>
-  <li>50 threads, ramp-up 30s, 10 loops</li>
-  <li>Adicione Response Assertion: status = 200</li>
-  <li>Adicione Summary Report listener</li>
-  <li>Rode e analise throughput e error rate</li>
+  <li>Inicie o demo local da aula anterior e faça GET em <code>http://127.0.0.1:3000/api/products/demo-product</code>.</li>
+  <li>Comece com 2 threads, ramp-up de 10s e 1 loop.</li>
+  <li>Adicione Response Assertion: Response Code = 200.</li>
+  <li>Adicione o listener Summary Report; use View Results Tree somente para depuração inicial.</li>
+  <li>Rode e analise throughput e error rate; interrompa se o ambiente ficar instável.</li>
 </ol>
+<p>O demo local somente responde em loopback. Na análise, confirme que as 2 requisições retornaram status 200 e que o Error % está em 0%; o throughput é apenas uma observação de uma amostra muito pequena, não uma estimativa de capacidade.</p>
 `,
           resources: [
             { label: "JMeter Official", url: "https://jmeter.apache.org/" },
-            { label: "JMeter Tutorial", url: "https://www.perfmatrix.com/jmeter-tutorial/" },
+            { label: "Apache JMeter: Getting Started", url: "https://jmeter.apache.org/usermanual/get-started.html" },
             { label: "JMeter Best Practices", url: "https://jmeter.apache.org/usermanual/best-practices.html" }
           ],
           answerKey: {
-            exercise: "Test Plan with Thread Group (50 threads, 30s ramp-up, 10 loops), HTTP Request to httpbin.org/get, Response Assertion status=200, Summary Report listener.",
-            rubric: "All components present (3 pts). Assertion correct (1 pt). Listener added (1 pt)."
+            exercise: "Test Plan with a Thread Group (2 threads, 10-second ramp-up, 1 loop), HTTP Request to the learner's authorized local demo endpoint, Response Assertion for status 200, and Summary Report listener.",
+            rubric: "All components present (3 pts). Assertion correct (1 pt). Listener added (1 pt).",
+            exercisePt: "Plano com Thread Group (2 threads, ramp-up de 10 s e 1 loop), requisição HTTP para endpoint local autorizado, Response Assertion para status 200 e listener Summary Report.",
+            rubricPt: "Todos os componentes presentes (3 pts); asserção correta (1 pt); listener adicionado (1 pt)."
           }
         },
         {
           id: "perf-l7",
           title: "Monitoramento e Analise de Resultados",
           duration: "45 min",
-          reviewed: "2026-04-15",
+          reviewed: "2026-12-20",
           objectives: [
             "Escolher o listener adequado para cada analise",
             "Interpretar Summary Report e identificar gargalos",
@@ -598,72 +695,72 @@ export default function() {
 
 <h3>Listeners: Vendo Resultados</h3>
 <ul>
-  <li><strong>Summary Report:</strong> Resumo rapido (recomendado para CI/CD)</li>
-  <li><strong>View Results Tree:</strong> Cada requisicao individualmente (debug)</li>
-  <li><strong>Graph Results:</strong> Grafico de latencia ao longo do tempo</li>
-  <li><strong>Response Time Graph:</strong> Visualiza P95, P99</li>
-  <li><strong>Aggregate Report:</strong> Similar ao Summary com mais metricas</li>
-  <li><strong>Backend Listener:</strong> Envia metricas para InfluxDB/Grafana (producao)</li>
+  <li><strong>Summary Report:</strong> resumo compacto para análise rápida.</li>
+  <li><strong>View Results Tree:</strong> inspeciona amostras individuais para depuração; evite mantê-lo habilitado durante cargas maiores.</li>
+  <li><strong>Aggregate Report:</strong> resume amostras e percentis disponíveis na versão/configuração usada.</li>
+  <li><strong>Graph listeners/plugins:</strong> podem mostrar tendências; confira quais métricas e agregações realmente estão configuradas.</li>
+  <li><strong>Backend Listener:</strong> envia métricas para um backend quando configurado.</li>
 </ul>
 
-<h3>Analisando Summary Report</h3>
-<pre><code>Label    | Samples | Avg   | Min   | Max   | Error%
----------|---------|-------|-------|-------|-------
-login    | 1000    | 250ms | 100ms | 800ms | 0%
-checkout | 1000    | 1500ms| 500ms | 3000ms| 2%
-product  | 1000    | 300ms | 50ms  | 2000ms| 0%
+<h3>Analisando resultados agregados</h3>
+<p>O exemplo abaixo inclui percentil e duração para permitir calcular RPS. Os limites de aprovação devem vir dos objetivos acordados para o serviço.</p>
+<pre><code>Endpoint | Samples | Duration | RPS  | P95     | Error%
+---------|---------|----------|------|---------|-------
+login    | 1000    | 60s      | 16.7 | 250ms   | 0.1%
+checkout | 1000    | 60s      | 16.7 | 1500ms  | 2%
+product  | 1000    | 60s      | 16.7 | 300ms   | 0%</code></pre>
 
-Problema: checkout lento (1500ms avg, 3000ms max, 2% error)</code></pre>
+<h3>Exemplo de tendência por janela</h3>
+<pre><code>Window | Throughput | P95    | Error%
+-------|------------|--------|-------
+1 min  | 50 RPS     | 300ms  | 0.1%
+2 min  | 50 RPS     | 350ms  | 0.1%
+3 min  | 30 RPS     | 1200ms | 2%</code></pre>
 
 <h3>O que observar</h3>
 <ul>
-  <li><strong>Error% &gt; 1%:</strong> Falha critica - investigar logs do servidor</li>
-  <li><strong>Max muito alto vs Avg:</strong> Outliers - verificar GC pauses, lock contention</li>
-  <li><strong>Throughput baixo:</strong> Gargalo de CPU, DB, network ou thread pool</li>
-  <li><strong>Latencia crescendo ao longo do tempo:</strong> Memory leak ou connection pool exhaustion</li>
+  <li><strong>Error%:</strong> compare com o limite acordado e avalie o impacto para usuários.</li>
+  <li><strong>Máximo muito maior que a média:</strong> inspecione outliers e correlacione com evidências, como pausas de GC ou contenção de locks.</li>
+  <li><strong>Throughput baixo:</strong> investigue possíveis limites de CPU, banco de dados, rede ou thread pool.</li>
+  <li><strong>Latência crescente:</strong> verifique hipóteses como exaustão de pool, contenção ou degradação de recursos; uma métrica, sozinha, não prova a causa.</li>
 </ul>
 
-<h3>Próximos Passos</h3>
-<p>Checkout com problema: investigar query de banco de dados, caching, e capacidade do servidor.</p>
-<ul>
-  <li>Ativar slow query log no DB</li>
-  <li>Verificar connection pool size</li>
-  <li>Analisar execution plan da query</li>
-  <li>Considerar read replicas para SELECTs</li>
-</ul>
-
+<h3>Investigação baseada em evidências</h3>
+<p>Para um problema de checkout, correlacione logs da aplicação e do banco, saturação de recursos e comportamento de pools de conexão ou dependências. Considere slow-query logs, configuração de pool e planos de execução somente quando as evidências apontarem nessa direção. Não presuma que uma réplica de leitura ou mudança de infraestrutura seja a solução antes de investigar.</p>
 <h3>Erros Comuns</h3>
 <ul>
-  <li>Olhar apenas Average (esconde P95/P99)</li>
-  <li>Nao correlacionar com metricas de servidor (CPU, RAM, DB)</li>
-  <li>Concluir "passou" so porque error% = 0 (latencia pode ser inaceitavel)</li>
-  <li>Nao salvar resultados brutos para comparacao historica</li>
+  <li>Olhar apenas Average, escondendo P95/P99.</li>
+  <li>Não correlacionar com métricas de servidor, CPU, memória ou banco de dados.</li>
+  <li>Declarar sucesso porque os erros são zero, mesmo que a latência não atenda ao objetivo.</li>
+  <li>Não salvar resultados brutos para comparação histórica.</li>
 </ul>
 
 <h3>Recap</h3>
 <ul>
-  <li>Summary Report = visao rapida; View Results Tree = debug</li>
-  <li>Foque em Error%, P95, P99, Throughput</li>
-  <li>Correlacione app metrics com infra metrics</li>
-  <li>Salve relatorios para trend analysis</li>
+  <li>Summary Report oferece uma visão rápida; View Results Tree serve para depuração.</li>
+  <li>Considere erros, P95/P99, throughput e objetivos do serviço em conjunto.</li>
+  <li>Correlacione métricas da aplicação com evidências da infraestrutura.</li>
+  <li>Salve relatórios para comparar tendências.</li>
 </ul>
 
 <h3>Exercicio Pratico</h3>
-<p>Gere um relatorio JMeter (Summary Report) e identifique:</p>
+<p>Use as tabelas de exemplo (não gere carga contra um serviço público) e identifique:</p>
 <ol>
-  <li>Qual endpoint tem maior P95?</li>
-  <li>Qual tem maior taxa de erro?</li>
-  <li>O throughput esta estavel ou decaindo ao longo do tempo?</li>
+  <li>Qual endpoint tem o maior P95?</li>
+  <li>Qual endpoint tem a maior taxa de erro?</li>
+  <li>Como throughput e P95 mudam entre as janelas de tempo?</li>
 </ol>
 <p>Escreva 3 acoes de investigacao para o pior endpoint.</p>
 `,
           resources: [
             { label: "JMeter Listeners", url: "https://jmeter.apache.org/usermanual/component_reference.html#listeners" },
-            { label: "Analyzing JMeter Results", url: "https://www.perfmatrix.com/analyze-jmeter-results/" }
+            { label: "Apache JMeter: Generating Dashboard Report", url: "https://jmeter.apache.org/usermanual/generating-dashboard.html" }
           ],
           answerKey: {
-            exercise: "Identify endpoint with highest P95, highest error rate, and throughput trend. Write 3 investigation actions for worst endpoint (e.g., enable slow query log, check connection pool, analyze execution plan).",
-            rubric: "Correctly identifies worst endpoint (2 pts). Three specific investigation actions (3 pts)."
+            exercise: "Checkout has the highest endpoint P95 (1500 ms) and error rate (2%). Across windows, throughput drops from 50 to 30 RPS while P95 rises from 300 to 1200 ms and errors reach 2%. Investigate application/DB logs, resource saturation, and connection-pool or dependency behavior before attributing a cause.",
+            rubric: "Identifies checkout's P95 and error rate (2 pts); describes the time-window trend accurately (1 pt); proposes three evidence-led investigations without asserting an unproven cause (2 pts).",
+            exercisePt: "Checkout tem o maior P95 por endpoint (1.500 ms) e a maior taxa de erros (2%). Entre as janelas, o throughput cai de 50 para 30 RPS, enquanto o P95 sobe de 300 para 1.200 ms e os erros chegam a 2%. Investigue logs da aplicação/banco, saturação de recursos e comportamento de pools ou dependências antes de atribuir uma causa.",
+            rubricPt: "Identifica o maior P95 e taxa de erros no checkout (2 pts); descreve corretamente a tendência entre janelas (1 pt); propõe três investigações baseadas em evidências sem afirmar causa não comprovada (2 pts)."
           }
         }
       ]
@@ -675,17 +772,17 @@ Problema: checkout lento (1500ms avg, 3000ms max, 2% error)</code></pre>
 window.TG_K6_SCRIPTS = [
   {
     id: "k6-simple",
-    name: "Teste Simples - 10 usuarios",
-    code: "import http from 'k6/http';\nimport { check } from 'k6';\n\nexport const options = {\n  vus: 10,\n  duration: '30s',\n};\n\nexport default function() {\n  const res = http.get('https://httpbin.org/get');\n  check(res, {\n    'status 200': (r) => r.status === 200,\n  });\n}"
+    name: "Teste local simples - 2 usuarios",
+    code: "import http from 'k6/http';\nimport { check } from 'k6';\n\nconst BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:3000';\n\nexport const options = {\n  vus: 2,\n  duration: '10s',\n};\n\nexport default function() {\n  const res = http.get(`${BASE_URL}/health`);\n  check(res, {\n    'status 200': (r) => r.status === 200,\n  });\n}"
   },
   {
     id: "k6-rampup",
-    name: "Ramp-up Test - Carga gradual",
-    code: "import http from 'k6/http';\n\nexport const options = {\n  stages: [\n    { duration: '1m', target: 50 },\n    { duration: '1m', target: 100 },\n    { duration: '1m', target: 50 },\n    { duration: '1m', target: 0 },\n  ],\n};\n\nexport default function() {\n  http.get('https://httpbin.org/delay/1');\n}"
+    name: "Ramp-up local - carga gradual baixa",
+    code: "import http from 'k6/http';\n\nconst BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:3000';\n\nexport const options = {\n  stages: [\n    { duration: '10s', target: 1 },\n    { duration: '10s', target: 3 },\n    { duration: '10s', target: 0 },\n  ],\n};\n\nexport default function() {\n  http.get(`${BASE_URL}/health`);\n}"
   },
   {
     id: "k6-post",
-    name: "POST Request - API Testing",
-    code: "import http from 'k6/http';\nimport { check } from 'k6';\n\nexport const options = {\n  vus: 20,\n  duration: '1m',\n};\n\nexport default function() {\n  const payload = JSON.stringify({\n    name: 'Test User',\n    email: 'test@example.com'\n  });\n\n  const res = http.post('https://httpbin.org/post', payload);\n  check(res, {\n    'is status 200': (r) => r.status === 200,\n  });\n}"
+    name: "POST local - API Testing",
+    code: "import http from 'k6/http';\nimport { check } from 'k6';\n\nconst BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:3000';\n\nexport const options = {\n  vus: 2,\n  duration: '10s',\n};\n\nexport default function() {\n  const payload = JSON.stringify({ email: 'learner@example.test', password: 'demo-password' });\n  const res = http.post(`${BASE_URL}/api/login`, payload, {\n    headers: { 'Content-Type': 'application/json' },\n  });\n  check(res, {\n    'demo login succeeds': (r) => r.status === 200 && Boolean(r.json('token')),\n  });\n}"
   }
 ];

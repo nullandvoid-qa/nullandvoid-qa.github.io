@@ -779,6 +779,26 @@ a:hover { text-decoration: underline; }
   font-size: 0.85rem;
 }
 
+.sw-update-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.25rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.sw-update-banner[hidden] {
+  display: none;
+}
+
+.sw-update-banner p {
+  margin: 0;
+}
+
 /* ═══════════════════════════════════════════════════
    GUIDANCE PANEL
 ═══════════════════════════════════════════════════ */
@@ -1535,6 +1555,32 @@ a:hover { text-decoration: underline; }
   line-height: 1.75;
 }
 
+.lesson-body blockquote {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.lesson-body blockquote p {
+  margin: 0.5rem 0;
+}
+
+.lesson-body blockquote p:first-child {
+  margin-top: 0;
+}
+
+.lesson-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
 .lesson-body h3 {
   font-size: 1.1rem;
   margin: 1.5rem 0 0.75rem;
@@ -1555,6 +1601,28 @@ a:hover { text-decoration: underline; }
   font-size: 0.85rem;
   margin: 1rem 0;
   line-height: 1.5;
+}
+
+.lesson-answer-key {
+  margin: 1.25rem 0;
+  padding: 0.9rem 1rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.lesson-answer-key summary {
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lesson-answer-key[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+.lesson-answer-key-content p {
+  margin: 0.5rem 0;
 }
 
 .lesson-resources {

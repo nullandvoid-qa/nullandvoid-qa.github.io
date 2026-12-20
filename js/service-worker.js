@@ -6,7 +6,7 @@
  * @global clients
  */
 
-const CACHE_VERSION = "v1.0.15";
+const CACHE_VERSION = "v1.0.16";
 const CACHE_NAME = `nullandvoid-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `nullandvoid-runtime-${CACHE_VERSION}`;
 
@@ -120,7 +120,6 @@ const CRITICAL_ASSETS = [
   "/data/mentorship.js",
   "/data/mobile-labs.js",
   "/data/daily-challenges.js",
-  "/data/video-scripts.js"
 ];
 
 
@@ -134,34 +133,22 @@ self.addEventListener("install", (event) => {
       });
     })
   );
-  self.skipWaiting(); // Activate immediately
 });
 
 // Activate: clean up old caches
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((cacheNames) => {
-      return Promise.all(
+    Promise.all([
+      caches.keys().then((cacheNames) => Promise.all(
         cacheNames.map((cacheName) => {
           if (cacheName !== CACHE_NAME && cacheName !== RUNTIME_CACHE) {
             return caches.delete(cacheName);
           }
         })
-      );
-    })
+      )),
+      self.clients.claim(),
+    ])
   );
-  self.clients.claim(); // Take control of all clients immediately
-
-  // Notify open pages that a new service worker has taken control so they can reload.
-  self.clients.matchAll({ includeUncontrolled: true, type: 'window' }).then((clients) => {
-    for (const client of clients) {
-      try {
-        client.postMessage({ type: 'SW_UPDATED', version: CACHE_VERSION });
-      } catch (e) {
-        // ignore
-      }
-    }
-  });
 });
 
 // Fetch: implement caching strategy

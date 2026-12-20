@@ -9,8 +9,8 @@ Resumo rápido: usei o `QUALITY_CHECKLIST.md` como referência. Para cada aula l
 
 ## 2. Papéis: QA, QC e Tester (l2)
 - Pontos fortes: comparação clara e tópicos bem estruturados; bom para entrevistas.
-- Problemas: ausência de exercícios práticos aplicáveis; pouco conteúdo multimídia (ex.: vídeo explicativo).
-- Ações sugeridas: adicionar 1 estudo de caso para classificar atividades (QA/QC/Tester) e um vídeo curto ou animação.
+- Problemas: ausência de exercícios práticos aplicáveis com gabarito aprofundado.
+- Ações sugeridas: adicionar 1 estudo de caso para classificar atividades (QA/QC/Tester), com gabarito.
 
 ## 3. Critérios de Aceitação e Definição de Pronto (l9)
 - Pontos fortes: foco em escrita de critérios testáveis; exemplos práticos.

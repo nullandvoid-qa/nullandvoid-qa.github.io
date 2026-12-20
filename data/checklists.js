@@ -23,6 +23,52 @@ window.TG_CHECKLISTS = {
       ]
     }
   },
+  "intermediate": {
+    "pt": {
+      "title": "Projeto de Técnicas de Teste — Checklist",
+      "items": [
+        "Escolher um fluxo de produto e registrar objetivo, usuários e riscos principais",
+        "Definir classes válidas e inválidas para pelo menos 3 entradas",
+        "Criar pelo menos 6 casos cobrindo partições e valores-limite",
+        "Executar um charter exploratório de 20 minutos e registrar observações com evidências",
+        "Documentar cada defeito com passos, resultado esperado e resultado atual",
+        "Resumir cobertura, riscos restantes e recomendação de reteste"
+      ]
+    },
+    "en": {
+      "title": "Test Design Project — Checklist",
+      "items": [
+        "Choose a product flow and record its goal, users, and main risks",
+        "Define valid and invalid equivalence classes for at least 3 inputs",
+        "Create at least 6 cases covering partitions and boundary values",
+        "Run a 20-minute exploratory charter and record observations with evidence",
+        "Document each defect with steps, expected result, and actual result",
+        "Summarize coverage, remaining risks, and retest recommendation"
+      ]
+    }
+  },
+  "senior": {
+    "pt": {
+      "title": "Projeto de Colaboração Ágil — Checklist",
+      "items": [
+        "Escrever uma história de usuário com critérios de aceite claros",
+        "Simular um refinamento Three Amigos e registrar perguntas, decisões e riscos",
+        "Definir atividades de QA para planejamento, execução e revisão da sprint",
+        "Propor um critério de pronto verificável para a história",
+        "Registrar uma melhoria de retrospectiva com responsável e medida de sucesso"
+      ]
+    },
+    "en": {
+      "title": "Agile Collaboration Project — Checklist",
+      "items": [
+        "Write a user story with clear acceptance criteria",
+        "Simulate a Three Amigos refinement and record questions, decisions, and risks",
+        "Define QA activities for sprint planning, execution, and review",
+        "Propose a verifiable Definition of Done for the story",
+        "Record one retrospective improvement with an owner and success measure"
+      ]
+    }
+  },
   "web": {
     "pt": {
       "title": "Projeto Web — Checklist",

@@ -21,6 +21,22 @@ certificate-preview.pdf
 analysis-report.md
 
 # Local scratch / review artifacts
-artifacts/
+artifacts/*
+!artifacts/screenshots/
+artifacts/screenshots/*
+!artifacts/screenshots/home-pt-desktop.png
+!artifacts/screenshots/home-en-desktop.png
+!artifacts/screenshots/home-pt-mobile.png
+!artifacts/screenshots/home-en-mobile.png
+!artifacts/screenshots/tracks-desktop.png
+!artifacts/screenshots/tracks-mobile.png
+!artifacts/screenshots/track-detail-desktop.png
+!artifacts/screenshots/track-detail-mobile.png
+!artifacts/screenshots/lesson-desktop.png
+!artifacts/screenshots/lesson-mobile.png
+!artifacts/screenshots/dashboard-desktop.png
+!artifacts/screenshots/dashboard-mobile.png
+!artifacts/screenshots/verify-desktop.png
+!artifacts/screenshots/verify-mobile.png
 tmp-*.js
 tmp-*.py

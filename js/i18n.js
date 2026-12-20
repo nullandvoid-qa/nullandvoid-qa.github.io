@@ -49,15 +49,18 @@ window.TG_I18N = {
       achievementsSub: "Celebre marcos e habilidades desbloqueadas."
     },
     features: {
-      dual: { title: "Iniciante + Sênior", desc: "Notas de Guild Master em cada trilha para quem quer crescer rápido." },
+      dual: { title: "Aprenda no seu ritmo", desc: "Conteúdo gratuito para construir fundamentos e praticar QA." },
       unlocked: { title: "Tudo liberado", desc: "Acesso completo sem barreiras ou assinaturas." },
-      tracks: { title: "5 trilhas", desc: "Do básico à prática avançada." },
+      tracks: { title: "Trilhas de QA", desc: "Aprenda fundamentos e pratique técnicas de teste." },
       progress: { title: "Progresso local", desc: "Seu avanço salvo no navegador, sem cadastro." }
     },
     track: { unlocked: "LIBERADO", modules: "módulos", hours: "h", hoursLong: "horas", free: "Grátis", lessonsDone: "aulas concluídas", lessonsProgress: "aulas", completed: "concluído", inProgress: "Em andamento" },
     lesson: {
       objectives: "O que você vai aprender",
       prerequisites: "Pré-requisitos",
+      answerKeyTitle: "Confira sua resposta",
+      answerKeyExercise: "Resposta sugerida",
+      answerKeyRubric: "Critérios de autoavaliação",
       freeAccess: "Acesso gratuito",
       completed: "Concluída",
       inProgress: "Em andamento",
@@ -116,7 +119,7 @@ window.TG_I18N = {
       certificatesEmpty: "Conclua uma trilha para ganhar um certificado de conclusão.", lessonUndone: "Aula marcada como não concluída", progressReset: "Progresso resetado", exportProgressSuccess: "Progresso exportado com sucesso!", exportProgressFail: "Falha ao exportar progresso", importProgressSuccess: "Progresso importado com sucesso!", importProgressFail: "Falha ao importar progresso", invalidProgressFile: "Arquivo de progresso inválido", langChanged: "Idioma alterado", personaSaved: "Perfil atualizado", bookmarkAdded: "Aula favoritada", bookmarkRemoved: "Aula removida dos favoritos", quizPassed: "Quiz aprovado!", achievementUnlocked: "Conquista desbloqueada!", copySuccess: "Código copiado! Cole em seu projeto!", progressSavedLocal: "Progresso salvo localmente", certificateDownloaded: "Certificado baixado!", certificateDownloadError: "Erro" },
     // local guest sign-in removed
     footer: {
-      line1: "Null and Void QA Course - do iniciante ao sênior",
+      line1: "Null and Void QA Course - aprendizado gratuito em QA",
       line2: "Aprenda QA de forma gratuita e prática.",
       title: "Biblioteca 15min",
       disclaimer: "Resumos interpretativos para estudantes e profissionais.",
@@ -127,7 +130,7 @@ window.TG_I18N = {
     onboarding: {
       close: "Fechar",
       title: "Bem-vindo(a)!",
-      description: "Esta é uma plataforma 100% gratuita para você aprender QA do zero até senior. Sem cadastro, sem paywall.",
+      description: "Esta é uma plataforma gratuita para estudar fundamentos de qualidade e praticar testes de software. Sem cadastro, sem paywall.",
       howToStart: "Como começar:",
       steps: {
         step1: { title: "Escolha seu perfil:", desc: "Iniciante ou Intermediário" },
@@ -203,14 +206,43 @@ window.TG_I18N = {
     brand: {
       name: "Null and Void",
       suffix: "QA Course",
-      fullPaths: { label: "Trilhas completas", title: "Jornada clara do iniciante ao sênior", desc: "Aprenda QA com um caminho definido, sem pagar nada e com foco em prática real." },
+      fullPaths: { label: "Aprendizado prático", title: "Comece pelos fundamentos de QA", desc: "Aulas, labs e técnicas de teste para praticar no seu ritmo." },
       labs: { label: "Labs práticos", title: "Exercícios reais de QA", desc: "Testes manuais, automação e análise de resultados em ambientes que simulam o mercado." },
       community: { label: "Comunidade ativa", title: "Suporte e networking", desc: "Entre no Discord, tire dúvidas e cresça junto com outros estudantes e profissionais." }
     },
-    roadmap: { start: "Começar agora", why: "Por quê" }
+    roadmap: {
+      start: "Começar agora",
+      why: "Por quê",
+      recruitTitle: "Rota de Fundamentos de QA",
+      recruitDesc: "Comece pelas aulas introdutórias disponíveis",
+      recruitItems: [
+        "Qualidade de software e papéis de QA",
+        "Ciclo de vida e tipos de teste",
+        "Escolha uma trilha prática de interesse"
+      ],
+      recruitSummary: "No seu ritmo",
+      masterTitle: "Rota de Prática",
+      masterDesc: "Avance dos fundamentos para trilhas práticas",
+      masterItems: [
+        "Desenho de testes e exploração",
+        "Escolha de ferramentas de automação web",
+        "Labs de configuração de testes mobile",
+        "Fundamentos de performance"
+      ],
+      masterSummary: "Escolha um foco",
+      specialistTitle: "Trilhas por Tema",
+      specialistDesc: "Introduções práticas a temas selecionados",
+      specialistItems: [
+        "Fundamentos de automação web",
+        "Labs de testes mobile",
+        "Fundamentos de testes de performance",
+        "Colaboração ágil para QA"
+      ],
+      specialistSummary: "Explore no seu ritmo"
+    }
   },
   en: {
-    meta: { title: "Null and Void QA Course - Free QA Training EN + PT-BR", description: "Free QA course in EN + PT-BR with 5 practical tracks, lessons, quizzes, labs, and shareable certificates - no paywall, no signup." },
+    meta: { title: "Null and Void QA Course - Free QA Training EN + PT-BR", description: "Free QA learning paths in EN + PT-BR with lessons, quizzes, labs, and shareable certificates - no paywall, no signup." },
     nav: {
       home: "Home",
       tracks: "Paths",
@@ -224,8 +256,8 @@ window.TG_I18N = {
     },
     hero: {
       badge: "100% Free",
-      title: "Learn QA from zero to senior - free, practical, and clear.",
-      subtitle: "Paths, labs, and progress for every QA career.",
+      title: "Practical QA learning, free and open.",
+      subtitle: "Start with fundamentals, practice with guided labs, and track your progress.",
       description: "Structured paths, hands-on labs, real-world exercises, and community support. A free QA course with practical tracks - no paywall, no signup required.",
       ctaExplore: "Explore paths",
       statBooks: "Books",
@@ -256,7 +288,7 @@ window.TG_I18N = {
     brand: {
       name: "Null and Void",
       suffix: "QA Course",
-      fullPaths: { label: "Full paths", title: "Clear journey from beginner to senior", desc: "Learn QA with a defined path, no cost, and real practical focus." },
+      fullPaths: { label: "Practical learning", title: "Start with QA fundamentals", desc: "Lessons, labs, and testing techniques to practice at your own pace." },
       labs: { label: "Practical labs", title: "Real QA exercises", desc: "Manual tests, automation, and result analysis in market-like environments." },
       community: { label: "Active community", title: "Active community", desc: "Join Discord, ask questions, and grow with learners and professionals." }
     },
@@ -295,33 +327,32 @@ window.TG_I18N = {
     roadmap: {
       start: "Start →",
       why: "Why",
-      recruitTitle: "Recruit Route",
-      recruitDesc: "For people new to QA",
+      recruitTitle: "QA Foundations Route",
+      recruitDesc: "Start with the available introductory lessons",
       recruitItems: [
-        "QA Fundamentals (40h)",
-        "Manual Testing (30h)",
-        "BDD & Gherkin (25h)",
-        "First Automation (40h)"
+        "Software quality and QA roles",
+        "Software lifecycle and testing types",
+        "Choose a focused practice path"
       ],
-      recruitSummary: "Total: ~8 weeks",
-      masterTitle: "Master Route",
-      masterDesc: "From intermediate QA to senior",
+      recruitSummary: "Self-paced",
+      masterTitle: "Practice Route",
+      masterDesc: "Build on the fundamentals with focused learning paths",
       masterItems: [
-        "Advanced Web Automation (50h)",
-        "API Testing + Performance (45h)",
-        "Security & Testing (40h)",
-        "Leadership & Architecture (50h)"
+        "Test design and exploratory testing",
+        "Web automation tool selection",
+        "Mobile testing setup labs",
+        "Performance testing fundamentals"
       ],
-      masterSummary: "Total: ~12 weeks",
-      specialistTitle: "Specialist Route",
-      specialistDesc: "Deep dives into focused topics",
+      masterSummary: "Choose a focus",
+      specialistTitle: "Focused Learning Paths",
+      specialistDesc: "Practical introductions to selected topics",
       specialistItems: [
-        "Security (35h)",
-        "Mobile Automation (40h)",
-        "Performance & Load (40h)",
-        "Accessibility (30h)"
+        "Web automation basics",
+        "Mobile testing labs",
+        "Performance testing fundamentals",
+        "Agile collaboration for QA"
       ],
-      specialistSummary: "Pick & mix"
+      specialistSummary: "Explore at your own pace"
     },
     glossary: {
       title: "QA glossary",
@@ -351,15 +382,18 @@ window.TG_I18N = {
       achievementsSub: "Celebrate milestones and unlocked skills."
     },
     features: {
-      dual: { title: "Beginner + Sênior", desc: "Guild Master notes inside each pathway for faster growth." },
+      dual: { title: "Learn at your pace", desc: "Free content to build QA fundamentals and practice testing." },
       unlocked: { title: "Everything unlocked", desc: "Full access without barriers or subscriptions." },
-      tracks: { title: "5 paths", desc: "From basics to advanced practice." },
+      tracks: { title: "QA learning paths", desc: "Learn the fundamentals and practice core testing techniques." },
       progress: { title: "Local progress", desc: "Your progress saved in the browser, no signup needed." }
     },
     track: { unlocked: "UNLOCKED", modules: "modules", hours: "h", hoursLong: "hours", free: "Free", lessonsDone: "lessons completed", lessonsProgress: "lessons", completed: "completed", inProgress: "In progress" },
     lesson: {
       objectives: "What you'll learn",
       prerequisites: "Prerequisites",
+      answerKeyTitle: "Check your answer",
+      answerKeyExercise: "Suggested answer",
+      answerKeyRubric: "Self-review rubric",
       freeAccess: "Free access",
       completed: "Completed",
       inProgress: "In progress",
@@ -420,7 +454,7 @@ window.TG_I18N = {
     toast: { lessonDone: "Lesson completed!", lessonUndone: "Lesson marked as incomplete", progressReset: "Progress reset", exportProgressSuccess: "Progress exported successfully!", exportProgressFail: "Failed to export progress", importProgressSuccess: "Progress imported successfully!", importProgressFail: "Failed to import progress", invalidProgressFile: "Invalid progress file", langChanged: "Language changed", personaSaved: "Profile updated", bookmarkAdded: "Lesson bookmarked", bookmarkRemoved: "Lesson removed from bookmarks", quizPassed: "Quiz passed!", achievementUnlocked: "Achievement unlocked!", copySuccess: "Code copied! Paste it into your project.", progressSavedLocal: "Progress saved locally", certificateDownloaded: "Certificate downloaded!", certificateDownloadError: "Error" },
     // local guest sign-in removed
     footer: {
-      line1: "Null and Void QA Course · Beginner to senior",
+      line1: "Null and Void QA Course · Free QA learning",
       line2: "Learn QA for free with practical content.",
       title: "15min Library",
       disclaimer: "Interpretive summaries for students and professionals.",
@@ -431,7 +465,7 @@ window.TG_I18N = {
     onboarding: {
       close: "Close",
       title: "Welcome!",
-      description: "This is a 100% free platform for learning QA from zero to senior. No sign-up, no paywall.",
+      description: "This free platform helps you study software quality fundamentals and practice testing. No sign-up, no paywall.",
       howToStart: "How to start:",
       steps: {
         step1: { title: "Choose your profile:", desc: "Beginner or Intermediate" },

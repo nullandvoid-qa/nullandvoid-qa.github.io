@@ -133,7 +133,6 @@ Fallback humanizado se não encontrar
 1. **Algumas páginas markdown**:
    - `content/INTERATIVIDADE_PRATICA.md`
    - `content/RECURSOS_BONUS.md`
-   - `content/ROTEIROS_VIDEO.md`
    - `content/lessons/*.md` (conteúdo descritivo)
 
 2. **Documentação interna** (não é UI):

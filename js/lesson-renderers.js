@@ -28,6 +28,22 @@
           .map((r) => `<a class="resource-link" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">${icons ? icons.get('externalLink', '', '16') + ' ' : ''}${escapeHtml(r.label)}</a>`)
           .join("")}</div>`
       : "";
+    const answerKey = rawLesson.answerKey;
+    const answerKeyExercise = lang === "en"
+      ? answerKey?.exercise
+      : answerKey?.exercisePt || answerKey?.exercise;
+    const answerKeyRubric = lang === "en"
+      ? answerKey?.rubric
+      : answerKey?.rubricPt || answerKey?.rubric;
+    const answerKeyHtml = answerKeyExercise && answerKeyRubric
+      ? `<details class="lesson-answer-key">
+          <summary>${t("lesson.answerKeyTitle", lang === "en" ? "Check your answer" : "Confira sua resposta")}</summary>
+          <div class="lesson-answer-key-content">
+            <p><strong>${t("lesson.answerKeyExercise", lang === "en" ? "Suggested answer" : "Resposta sugerida")}:</strong> ${escapeHtml(answerKeyExercise)}</p>
+            <p><strong>${t("lesson.answerKeyRubric", lang === "en" ? "Self-review rubric" : "Critérios de autoavaliação")}:</strong> ${escapeHtml(answerKeyRubric)}</p>
+          </div>
+        </details>`
+      : "";
     const lessonHeader = `
       <div class="lesson-header-row">
         <h1>${escapeHtml(lesson.title)}</h1>
@@ -41,18 +57,19 @@
     const metaRow = `<div class="lesson-meta-row">
       <span class="lesson-meta-item">${icons ? icons.get('clock', '', '14') + ' ' : ''}${escapeHtml(lesson.duration)}</span>
       <span class="lesson-meta-item">${done ? (icons ? icons.get('check', '', '14') + ' ' : '✓ ') + t("lesson.completed") : (icons ? icons.get('book', '', '14') + ' ' : '') + t("lesson.inProgress")}</span>
+      ${rawLesson.reviewed ? `<span class="lesson-meta-item">${t("lesson.lastReviewed", lang === "en" ? "Last reviewed" : "Última revisão")}: ${escapeHtml(rawLesson.reviewed)}</span>` : ""}
     </div>`;
 
     // Objectives section
     let objectivesHtml = "";
-    if (rawLesson.objectives?.length) {
-      objectivesHtml = `<div class="lesson-objectives"><h3>${icons ? icons.get('target', '', '16') + ' ' : ''}${t("lesson.objectives")}</h3><ul>${rawLesson.objectives.map(o => `<li>${escapeHtml(o)}</li>`).join("")}</ul></div>`;
+    if (lesson.objectives?.length) {
+      objectivesHtml = `<div class="lesson-objectives"><h3>${icons ? icons.get('target', '', '16') + ' ' : ''}${t("lesson.objectives")}</h3><ul>${lesson.objectives.map(o => `<li>${escapeHtml(o)}</li>`).join("")}</ul></div>`;
     }
 
     // Prerequisites section
     let prerequisitesHtml = "";
-    if (rawLesson.prerequisites?.length) {
-      prerequisitesHtml = `<div class="lesson-prerequisites"><h3>${icons ? icons.get('bookOpen', '', '16') + ' ' : ''}${t("lesson.prerequisites")}</h3><ul>${rawLesson.prerequisites.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>`;
+    if (lesson.prerequisites?.length) {
+      prerequisitesHtml = `<div class="lesson-prerequisites"><h3>${icons ? icons.get('bookOpen', '', '16') + ' ' : ''}${t("lesson.prerequisites")}</h3><ul>${lesson.prerequisites.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul></div>`;
     }
 
     return `
@@ -63,6 +80,7 @@
         ${prerequisitesHtml}
         ${primerHtml}
         <div class="lesson-body">${processedContent}</div>
+        ${answerKeyHtml}
         ${seniorHtml}
         ${resourcesHtmlMarkup}
         <div id="lesson-checklist-zone"></div>

@@ -453,6 +453,24 @@ All external links include `rel="noopener noreferrer"`:
 
 Data loaded from localStorage should be validated (currently basic try-catch).
 
+### Certificate Verification
+
+The current MVP stores issued certificates in the browser's `localStorage`
+under `testers-guild-certificates`. The verification page reads this collection
+and accepts only certificates available in the same browser context. This is
+adequate for local demo and MVP verification, but not as a public credential
+registry.
+
+Before adding cross-device verification, define a versioned certificate
+schema and a signed verification code. The production implementation should:
+
+- Issue and persist certificates through an authenticated backend.
+- Return an immutable public certificate identifier.
+- Expose a read-only verification endpoint with no authentication requirement.
+- Store issuance date, track/course, recipient, score, and verification status.
+- Revoke or supersede certificates without deleting the audit record.
+- Preserve backward compatibility with existing local certificates.
+
 ## Testing Strategy
 
 ### Current Tests

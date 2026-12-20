@@ -2,20 +2,17 @@ window.TG_QAWAY_EN = {
   "tracks": {
     "starter": {
       "title": "Basic Testing",
-      "description": "Your journey as a Guild recruit. QA fundamentals, manual testing, and first automation steps.",
+      "description": "Explain QA's role across the software lifecycle and write verifiable criteria for common risks and workflows.",
       "level": "Beginner",
       "topics": [
         "QA Fundamentals",
-        "Manual testing",
-        "BDD/Gherkin",
-        "Agile",
-        "Git",
-        "Basic JavaScript"
+        "Software lifecycle",
+        "Testing types"
       ]
     },
     "mobile": {
       "title": "Mobile Testing Track",
-      "description": "A single track for testing Android and iOS apps on emulators, simulators, and real devices with Appium and WebdriverIO.",
+      "description": "Configure guided Appium sessions on emulators, simulators, or real-device services and record reproducible results.",
       "level": "Intermediate",
       "topics": [
         "Appium",
@@ -23,29 +20,48 @@ window.TG_QAWAY_EN = {
         "Android",
         "iOS",
         "Emulators",
-        "Mobile CI"
+        "Real-device testing"
       ]
     },
     "senior": {
-      "title": "QA Mastery",
-      "description": "Quality leadership, test strategy, and mentoring.",
-      "level": "Advanced",
+      "title": "Agile Practices for QA",
+      "description": "Contribute useful questions, criteria, and evidence to Scrum events and Three Amigos refinement.",
+      "level": "Intermediate",
       "topics": [
-        "Leadership",
-        "Strategy",
-        "CI/CD",
-        "Test architecture"
+        "Scrum",
+        "Agile ceremonies",
+        "Three Amigos"
       ]
     },
     "intermediate": {
-      "title": "Advanced Testing",
-      "description": "Sophisticated testing techniques: automation, performance, security.",
+      "title": "Test Design Techniques",
+      "description": "Apply partitions, boundary values, and exploratory testing to produce reviewable test cases and notes.",
       "level": "Intermediate",
       "topics": [
-        "Automation",
-        "Performance",
-        "Security",
-        "API Testing"
+        "Equivalence partitioning",
+        "Boundary values",
+        "Exploratory testing"
+      ]
+    },
+    "web": {
+      "title": "Web Automation Basics",
+      "description": "Compare tools in context and run an isolated Playwright test against a synthetic interface.",
+      "level": "Intermediate",
+      "topics": [
+        "Automation strategy",
+        "Playwright",
+        "Cypress",
+        "Selenium"
+      ]
+    },
+    "performance": {
+      "title": "Performance Testing",
+      "description": "Define scenarios and thresholds, run low-volume tests against authorized targets, and interpret k6 and JMeter metrics.",
+      "level": "Intermediate",
+      "topics": [
+        "Load testing",
+        "K6",
+        "JMeter"
       ]
     }
   },
@@ -87,6 +103,12 @@ window.TG_QAWAY_EN = {
       "title": "Starter Final Project"
     },
     "s13": {
+      "title": "Starter Final Project"
+    },
+    "sw1": {
+      "title": "Web Automation Fundamentals"
+    },
+    "s14": {
       "title": "Technical QA Tools"
     },
     "w1": {
@@ -258,23 +280,151 @@ window.TG_QAWAY_EN = {
   "lessons": {
     "s1-l1": {
       "title": "What is QA and why it matters",
-      "content": "<p>Software Quality (QA) is the practice of making sure digital products work as expected, remain secure, and deliver value to users.</p><h3>What a QA does</h3><ul><li>Plans and executes tests</li><li>Reports bugs clearly</li><li>Collaborates with developers and product owners</li><li>Automates repetitive scenarios</li><li>Advocates for the user experience</li></ul><h3>Common myths</h3><p>QA is not \"just clicking around\". It is analysis, strategy, communication, and increasingly, programming.</p>"
+      "content": `
+<h3>Concept</h3>
+<p>QA is an ongoing practice for reducing risk and building confidence in a product. Quality is a team responsibility; QA helps make it explicit and verifiable.</p>
+<h3>What QA does</h3>
+<ul><li>Understands risks and user expectations</li><li>Proposes test scenarios</li><li>Collaborates from the start of the work</li><li>Communicates evidence and impact</li></ul>
+<h3>Example: turn risk into a verifiable criterion</h3>
+<p>Risk: the cart subtotal does not reflect the selected quantity, so a user may confirm a purchase for the wrong amount.</p>
+<p>Criterion: given an item priced at $10.00 and quantity 2, when the user changes the quantity to 3, the cart shows quantity 3 and a $30.00 subtotal before shipping and tax. If quantity 0 is entered, the system explains that it is invalid and keeps the last valid value.</p>
+<h3>Guided practice</h3>
+<ol><li>Choose a simple feature in a product you know.</li><li>List three ways it could fail for a user.</li><li>For each risk, describe an observation or test that could detect it.</li><li>Turn one risk into a criterion with an action and observable result, as in the example.</li></ol>
+<h3>Common mistakes</h3>
+<ul><li>Treating QA as the final step before release.</li><li>Confusing quality with having no bugs at all.</li><li>Reporting a problem without explaining who is affected or why it matters.</li></ul>
+<h3>Recap</h3>
+<p>QA works with the team to prevent problems, assess risk, and protect the user experience.</p>`,
+      "objectives": ["Explain how QA contributes to confidence in a product", "Describe common QA responsibilities"],
+      "prerequisites": []
     },
     "s1-l2": {
       "title": "Roles: QA, QC, and Tester",
-      "content": "<p><strong>QA (Quality Assurance)</strong> focuses on processes and prevention. <strong>QC (Quality Control)</strong> focuses on verification. <strong>Tester</strong> executes tests day to day.</p><p>In practice, companies mix these terms — what matters is understanding you can work in manual testing, automation, performance, security, and more.</p>"
+      "content": `
+<h3>Key distinctions</h3>
+<ul><li><strong>QA:</strong> focuses on processes and preventing defects.</li><li><strong>QC:</strong> focuses on evaluating whether the product meets quality criteria.</li><li><strong>Testing:</strong> an activity that designs and executes checks; no single tester owns product quality.</li></ul>
+<h3>Team scenario: a checkout discount code</h3>
+<p>A team is adding discount codes to a shop. Product explains minimum-order and expiration rules; Development proposes an implementation and adds unit checks; QA asks about expired codes, ineligible items, and combining discounts before the criteria are finalized. Someone then tests the checkout flow and records evidence against those criteria.</p>
+<p>These focuses overlap: one person may contribute to prevention (QA), evaluate the product (QC), and design or run tests. The labels alone do not define rigid job titles or exclusive ownership of quality.</p>
+<h3>Guided practice</h3>
+<p>Classify each action by its main focus: reviewing acceptance criteria before development, checking a purchase flow, and running regression tests after a fix. Explain how the actions complement one another.</p>
+<h3>Common mistakes</h3>
+<ul><li>Treating QA, QC, and tester as universal job titles with rigid boundaries.</li><li>Assuming prevention removes the need to evaluate the product.</li><li>Assigning quality only to the person who runs tests.</li></ul>
+<h3>Recap</h3>
+<p>QA emphasizes prevention and process; QC emphasizes evaluation; testing contributes to both.</p>`,
+      "objectives": ["Distinguish quality assurance, quality control, and testing", "Relate each role to preventing or detecting problems"],
+      "prerequisites": ["What is QA and why it matters"]
     },
     "s1-l3": {
+    },
+    "sw1-l1": {
+      "title": "Why Automate and Tool Selection",
+      "content": `
+<h3>When to automate</h3>
+<p>Automation complements manual testing and is useful for checks that are repeatable, deterministic, and valuable. Consider risk, frequency, stability, and maintenance cost. The testing pyramid is a discussion heuristic, not a mandatory ratio for every project.</p>
+<h3>Comparing tools</h3>
+<ul><li><strong>Playwright:</strong> multi-browser automation with auto-waiting and support for several languages; assess its fit with your team's stack and ecosystem.</li><li><strong>Cypress:</strong> an integrated runner and debugging tools for JavaScript/TypeScript web tests; consider its execution model and project requirements.</li><li><strong>Selenium:</strong> a mature ecosystem, broad browser coverage, and bindings for several languages; setup and synchronization depend on the chosen configuration.</li></ul>
+<h3>Runnable example: interaction with an isolated interface</h3>
+<p>This test uses <code>page.setContent</code> to create a small in-memory interface; it does not access external sites or services. It demonstrates interaction, basic accessibility, and assertions, but does not replace tests of a real application. Save it as <code>tests/cart.spec.js</code>.</p>
+<pre><code>import { test, expect } from '@playwright/test';
+
+test('updates subtotal and rejects an invalid quantity', async ({ page }) =&gt; {
+  await page.setContent('&lt;main&gt;&lt;h1&gt;Cart&lt;/h1&gt;&lt;label for=quantity&gt;Quantity&lt;/label&gt;&lt;input id=quantity type=number min=1 max=5 value=1&gt;&lt;button type=button&gt;Update total&lt;/button&gt;&lt;output aria-label=Subtotal&gt;$10.00&lt;/output&gt;&lt;p role=alert&gt;&lt;/p&gt;&lt;/main&gt;');
+  await page.evaluate(() =&gt; {
+    const input = document.querySelector('#quantity');
+    const subtotal = document.querySelector('[aria-label="Subtotal"]');
+    const alert = document.querySelector('[role="alert"]');
+    document.querySelector('button').addEventListener('click', () =&gt; {
+      const quantity = Number(input.value);
+      if (!Number.isInteger(quantity) || quantity &lt; 1 || quantity &gt; 5) {
+        alert.textContent = 'Enter a quantity from 1 to 5.';
+        return;
+      }
+      alert.textContent = '';
+      subtotal.textContent = '$' + (quantity * 10).toFixed(2);
+    });
+  });
+
+  await page.getByLabel('Quantity').fill('3');
+  await page.getByRole('button', { name: 'Update total' }).click();
+  await expect(page.getByLabel('Subtotal')).toHaveText('$30.00');
+
+  await page.getByLabel('Quantity').fill('0');
+  await page.getByRole('button', { name: 'Update total' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Enter a quantity from 1 to 5.');
+  await expect(page.getByLabel('Subtotal')).toHaveText('$30.00');
+});</code></pre>
+<p>In an existing Node project, install the runner and browser:</p>
+<pre><code>npm install --save-dev @playwright/test
+npx playwright install chromium
+npx playwright test tests/cart.spec.js</code></pre>
+<p>This example tests only the synthetic interface created within the test.</p>
+<h3>Choose a tool for the project context</h3>
+<ul>
+  <li><strong>Playwright:</strong> consider it for multi-browser flows, isolated contexts, and language support that fits the team.</li>
+  <li><strong>Cypress:</strong> consider it when the team primarily builds JavaScript/TypeScript web apps and values its integrated runner and debugging model.</li>
+  <li><strong>Selenium:</strong> consider it when an existing WebDriver/Grid, language, or ecosystem requirement matters; evaluate setup and synchronization costs.</li>
+</ul>
+<p>No tool is universally best: compare required coverage, team familiarity, integration, stability, and maintenance cost.</p>
+<h3>Guided practice</h3>
+<p>List five scenarios from a project. For each, compare risk, frequency, stability, and cost; decide between manual testing and automation, choose a test level, and justify the tool based on team requirements.</p>
+<h3>Common mistakes</h3>
+<ul><li>Automating an unstable interface before expected behavior is clear.</li><li>Choosing a tool only because it is popular or personally preferred.</li><li>Relying on end-to-end tests without considering faster, more isolated checks.</li></ul>
+<h3>Recap</h3>
+<p>Automate when recurring benefits justify total cost. Choose tools for your context and distribute checks across suitable test levels.</p>`,
+      "objectives": ["Explain the testing pyramid as a heuristic, not a fixed rule", "Compare tools against project requirements", "Create and run a Playwright test for valid and invalid behavior"],
+      "prerequisites": ["Basic QA concepts", "Familiarity with web applications"]
+    },
+    "s1-l4": {
       "title": "Soft skills of successful QAs",
       "content": "<h3>Essential skills</h3><ul><li>Curiosity and attention to detail</li><li>Clear communication when reporting bugs</li><li>Critical thinking</li><li>Organization and prioritization</li><li>Continuous learning</li></ul><p>A weak bug report says \"it doesn't work\". A strong bug report includes steps, expected result, actual result, environment, and evidence.</p>"
     },
     "s2-l1": {
       "title": "SDLC and where QA fits",
-      "content": "<p>The software development lifecycle (SDLC) includes requirements, design, development, testing, deployment, and maintenance.</p><p>QA participates early: requirements review, sprint testing, staging validation, and post-production monitoring (shift-left).</p>"
+      "content": `
+<h3>The software development lifecycle</h3>
+<p>The SDLC includes planning, understanding requirements, design, implementation, verification, delivery, and maintenance. Names and sequence vary by process.</p>
+<h3>QA from the start</h3>
+<p>QA can review requirements and risks before code exists, collaborate during implementation, and help verify the solution before and after release. This early involvement is often called shift-left.</p>
+<h3>Worked example: adding a coupon to checkout</h3>
+<ol>
+  <li><strong>Understanding:</strong> clarify expiry, minimum spend, and eligible products. Evidence: acceptance criteria reviewed by the team.</li>
+  <li><strong>Design:</strong> decide how invalid coupons are explained without losing cart data. Evidence: a flow or prototype showing success and error states.</li>
+  <li><strong>Implementation:</strong> discuss boundary cases and subtotal calculation with Development. Evidence: a unit check for the calculation and a review of expected behavior.</li>
+  <li><strong>Verification:</strong> test valid, expired, and below-minimum coupons. Evidence: recorded results with test data, expected, and actual outcomes.</li>
+  <li><strong>Delivery and maintenance:</strong> confirm the released flow and monitor coupon-related failures. Evidence: a smoke checklist and a follow-up metric or support issue.</li>
+</ol>
+<p>Activities may happen in different orders or short cycles; the goal is to make risks and evidence explicit, not to impose rigid phases.</p>
+<h3>Guided practice</h3>
+<p>Choose a feature and map the stages it passes through on your team. For each stage, record one QA question or activity and the evidence that would help the team decide whether the risk is controlled.</p>
+<h3>Common mistakes</h3>
+<ul><li>Assuming every team follows isolated, linear phases.</li><li>Waiting until implementation ends to discuss quality.</li><li>Confusing shift-left with testing earlier without considering risk.</li></ul>
+<h3>Recap</h3>
+<p>QA contributes throughout the lifecycle; discussing risks and criteria early can prevent avoidable rework.</p>`,
+      "objectives": ["Describe common stages of the software development lifecycle", "Identify opportunities for QA to contribute before implementation"],
+      "prerequisites": ["What is QA and why it matters", "Roles: QA, QC, and Tester"]
     },
     "s2-l2": {
       "title": "Functional vs non-functional testing",
-      "content": "<h3>Functional</h3><p>Validate what the system does: login, checkout, registration.</p><h3>Non-functional</h3><ul><li>Performance (speed under load)</li><li>Security</li><li>Usability</li><li>Accessibility</li><li>Compatibility</li></ul>"
+      "content": `
+<h3>Functional testing</h3>
+<p>Checks behaviors and outcomes, such as whether someone can sign in or complete a purchase.</p>
+<h3>Non-functional testing</h3>
+<p>Evaluates characteristics such as performance, security, accessibility, usability, and compatibility. These apply to functional flows and are not less important.</p>
+<h3>Example: a login quality checklist</h3>
+<ul>
+  <li><strong>Functional:</strong> valid credentials open the home page; invalid credentials do not create a session and show an understandable message.</li>
+  <li><strong>Performance:</strong> measure login latency in the agreed test environment; a goal such as P95 below 1.5 s is only an example and must be confirmed with the team.</li>
+  <li><strong>Accessibility:</strong> all fields and the button work with a keyboard, and focus remains visible.</li>
+  <li><strong>Compatibility:</strong> repeat the flow in the browsers and versions the product declares as supported.</li>
+</ul>
+<h3>Guided practice</h3>
+<p>Create a checklist of at least four checks for a login flow. For each item, record its category, test condition, observable result, and evidence; avoid vague or unapproved limits.</p>
+<h3>Common mistakes</h3>
+<ul><li>Assuming functional and non-functional testing are mutually exclusive.</li><li>Waiting until the end to consider performance or accessibility.</li><li>Using vague criteria such as fast or easy without defining observable results.</li></ul>
+<h3>Recap</h3>
+<p>Functional testing checks what the system does; non-functional testing checks how it behaves and the quality it provides.</p>`,
+      "objectives": ["Distinguish the goals of functional and non-functional testing", "Classify common software quality examples"],
+      "prerequisites": ["SDLC and where QA fits"]
     },
     "s2-l3": {
       "title": "Test levels: unit, integration, E2E",
@@ -282,23 +432,568 @@ window.TG_QAWAY_EN = {
     },
     "s3-l1": {
       "title": "Equivalence partitioning and boundary values",
-      "content": "<p>Divide inputs into equivalence classes and test boundaries. Example: age field 18–65 → test 17, 18, 65, 66.</p>"
+      "content": `
+<h3>Equivalence partitioning</h3>
+<p>Group inputs that should receive similar treatment. Partitions do not replace requirement analysis: different groups may produce different behavior.</p>
+<h3>Boundary values</h3>
+<p>Defects often occur where partitions meet. Use this explicit requirement: age must be a whole number from 18 through 65, inclusive.</p>
+<table>
+  <thead><tr><th scope="col">Partition</th><th scope="col">Example values</th><th scope="col">Expected result</th></tr></thead>
+  <tbody>
+    <tr><td>Invalid: below minimum</td><td>17 and lower values</td><td>Reject</td></tr>
+    <tr><td>Valid</td><td>18 through 65</td><td>Accept</td></tr>
+    <tr><td>Invalid: above maximum</td><td>66 and higher values</td><td>Reject</td></tr>
+  </tbody>
+</table>
+<p>To check the transitions, use 17, 18, and 19 at the lower boundary, and 64, 65, and 66 at the upper boundary. The inclusive requirement means 18 and 65 must be accepted.</p>
+<h3>Guided practice</h3>
+<p>For this requirement, record the valid and invalid partitions, then choose the six boundary values and mark accept/reject for each. Explain how “inclusive” affects the results for 18 and 65.</p>
+<h3>Common mistakes</h3>
+<ul><li>Testing only one valid and one invalid value.</li><li>Forgetting whether limits are inclusive.</li><li>Adding many values without explaining what additional risk they cover.</li></ul>
+<h3>Recap</h3>
+<p>Partitions reduce redundancy; boundary values focus checks on transitions between behaviors.</p>`,
+      "objectives": ["Group inputs into valid and invalid equivalence partitions", "Select boundary values to reduce redundant test cases"],
+      "prerequisites": ["QA fundamentals and basic test case concepts"]
     },
     "s3-l2": {
-      "title": "Decision tables and pairwise",
-      "content": "<p>Decision tables map condition/action combinations. Pairwise testing reduces combinations while keeping reasonable coverage.</p>"
+      "title": "Exploratory testing",
+      "content": `
+<h3>Exploratory testing</h3>
+<p>Learning, test design, and execution happen together. Effective exploration is deliberate, records observations, and considers risk; it is not aimless browsing.</p>
+<h3>Charters</h3>
+<p>A charter defines a mission, scope, and time limit. Example: explore password recovery for 15 minutes, focusing on messages, attempt limits, and returning to the main flow.</p>
+<h3>Complete example: demo checkout</h3>
+<ul>
+  <li><strong>Mission:</strong> explore coupon application and cart totals without completing a purchase.</li>
+  <li><strong>Scope:</strong> add/remove a coupon, success/error messages, and subtotal updates. Exclude real payments and production.</li>
+  <li><strong>Environment and data:</strong> an authorized local demo, test account, and a valid and expired coupon provided by the exercise.</li>
+  <li><strong>Time:</strong> 15 minutes; stop at the limit and record what remains uncovered.</li>
+</ul>
+<p>Fictional sample notes: minute 4 — valid coupon applied; subtotal changed, but shipping recalculation was unclear. Evidence: before/after subtotal capture. Next step: confirm shipping rules with Product. Minute 9 — expired coupon showed a message and kept the cart. Evidence: capture of the message and test data. Next step: compare the wording with the approved criterion. These are sample notes, not claims about a real product.</p>
+<h3>Guided practice</h3>
+<p>Write a charter to explore checkout in an authorized local app without completing a real purchase. Record mission, scope, environment, data, time limit, and safety boundary; then write three notes with action, observed result, evidence, and next step.</p>
+<h3>Common mistakes</h3>
+<ul><li>Confusing guided exploration with testing that has no goal or notes.</li><li>Taking actions in production without authorization and safe test data.</li><li>Ending a session without summarizing risks and evidence.</li></ul>
+<h3>Recap</h3>
+<p>A charter keeps exploration focused; useful notes turn discoveries into actionable information.</p>`,
+      "objectives": ["Explain how learning, design, and execution combine in exploratory testing", "Write a charter with a mission and time limit"],
+      "prerequisites": ["Equivalence partitioning and boundary values"]
     },
     "s3-l3": {
       "title": "Exploratory testing",
       "content": "<p>Exploratory testing means learning, designing, and executing simultaneously. Use charters: \"Explore checkout with invalid card for 45 min\".</p>"
     },
     "s4-l1": {
-      "title": "Test cases and plans",
-      "content": "<p>Test case: precondition, steps, data, expected result. Test plan: scope, risks, schedule, entry/exit criteria.</p>"
+      "title": "Scrum Events and QA Contributions",
+      "content": `
+<h3>The Sprint and its formal events</h3>
+<p>In the 2020 Scrum Guide, the Sprint contains all other events. The Guide describes Sprint Planning, the Daily Scrum, the Sprint Review, and the Sprint Retrospective as formal events. Product Backlog refinement is an ongoing activity, not a formal event.</p>
+<ul>
+  <li><strong>Sprint Planning:</strong> helps the Scrum Team define why the Sprint is valuable, what can be done, and how the work will be accomplished. QA can clarify criteria, risks, data, and evidence that help create an Increment meeting the Definition of Done.</li>
+  <li><strong>Daily Scrum:</strong> Developers inspect progress toward the Sprint Goal and adapt their plan. QA can share a blocker or risk affecting the goal and agree on a next action without turning the event into a manager status report.</li>
+  <li><strong>Sprint Review:</strong> the Scrum Team and stakeholders inspect the Sprint outcome and decide what to do next. QA can present relevant evidence and open questions; the Review is not a formal QA approval gate.</li>
+  <li><strong>Sprint Retrospective:</strong> the Scrum Team plans ways to increase quality and effectiveness. QA can propose a small, verifiable improvement, such as recording regression failures and reviewing the trend next Sprint.</li>
+</ul>
+<h3>Example: coupon story with regression risk</h3>
+<p>The team is delivering checkout coupons; discount criteria are clear, but a cart regression failed once. In Planning, ask about rounding and the evidence needed for the Definition of Done. In the Daily Scrum, state whether the failure threatens the Sprint Goal and agree on the next investigation. In the Review, show coupon-flow results and the regression status, including known limitations. In the Retrospective, propose an experiment: add a subtotal regression check and review its stability next Sprint.</p>
+<h3>Guided practice</h3>
+<p>Use the coupon story or one from your context. For each formal event, create a QA contribution and useful artifact: a question/criterion for Planning, a blocker and next step for the Daily Scrum, evidence and a stakeholder question for the Review, and a measurable improvement action for the Retrospective. Explain how each serves that event's purpose.</p>
+<h3>Common mistakes</h3>
+<ul><li>Treating the Daily Scrum as a status report or making QA solely responsible for quality.</li><li>Using the Review as a QA approval gate or only listing defects.</li><li>Turning the Retrospective into blame or an unowned action list.</li><li>Calling Product Backlog refinement a formal Scrum event.</li></ul>
+<h3>Recap</h3>
+<p>The Sprint contains four formal events, each offering a different opportunity for inspection and adaptation. QA contributes with the team by relating evidence and actions to each event's purpose.</p>`,
+      "objectives": ["Distinguish the Sprint from its four formal events", "Relate QA contributions to each event's purpose"],
+      "prerequisites": []
     },
     "s4-l2": {
-      "title": "How to report bugs professionally",
-      "content": "<h3>Template</h3><ol><li>Clear title</li><li>Severity/Priority</li><li>Environment (OS, browser, version)</li><li>Steps to reproduce</li><li>Expected vs Actual</li><li>Evidence (screenshot, video, log)</li></ol>"
+      "title": "Three Amigos",
+      "content": `
+<h3>Three perspectives</h3>
+<p>Product clarifies value and rules; Development discusses solutions and constraints; QA explores examples, risks, and failure conditions. The group refines a story before implementation begins.</p>
+<h3>Complete example: change a delivery address</h3>
+<p><strong>Story:</strong> as a customer, I want to correct the address before shipment so my order reaches the right place.</p>
+<ul>
+  <li><strong>Product asks:</strong> until when is a change allowed? Agreed rule: before the order is dispatched.</li>
+  <li><strong>Development asks:</strong> which order state is authoritative? Agreed rule: use the current state returned by the order service.</li>
+  <li><strong>QA asks:</strong> what happens to a dispatched order and an invalid postal code? Agreed rule: block changes after dispatch and validate the postal code before saving.</li>
+</ul>
+<p><strong>Verifiable criteria:</strong> given an undispatched order and a valid postal code, when the customer saves the address, the new address appears in the order summary. Given a dispatched order, when the customer tries to edit the address, no change is saved and a message explains the restriction.</p>
+<p><strong>Refinement artifact:</strong> the story, answered questions, two agreed examples, and acceptance criteria the team can review. The questions do not approve a technical solution; they clarify value, behavior, and risk.</p>
+<h3>Guided practice</h3>
+<p>Use the address story or one from your context. Record a Product, Development, and QA question; define two examples, including an invalid or boundary condition; and write criteria the team can review before implementation.</p>
+<h3>Common mistakes</h3>
+<ul><li>Using the conversation to approve a solution that is already decided.</li><li>Letting one perspective dominate or treating QA as the final approver.</li><li>Postponing examples and edge cases until after development.</li></ul>
+<h3>Recap</h3>
+<p>Three Amigos is a collaborative conversation that clarifies value, behavior, and risk before implementation.</p>`,
+      "objectives": ["Describe the product, development, and QA perspectives", "Use collaborative refinement to reduce ambiguity before development"],
+      "prerequisites": ["Agile ceremonies"]
+    },
+    "mobile-lab-1-lab-android-basic": {
+      "title": "Android Emulator — Basics",
+      "objectives": ["Create and start an Android emulator in Android Studio", "Identify device details used in Appium configuration"],
+      "prerequisites": []
+    },
+    "mobile-lab-2-lab-ios-basic": {
+      "title": "iOS Simulator — Basics",
+      "objectives": ["Start an iOS simulator in Xcode", "Configure the iOS device name for an Appium session"],
+      "prerequisites": ["macOS with Xcode installed"]
+    },
+    "mobile-lab-3-lab-saucelabs": {
+      "title": "Sauce Labs — Real Devices",
+      "objectives": ["Configure capabilities for a real-device cloud session", "Keep service credentials out of source code"],
+      "prerequisites": ["Sauce Labs account and API key", "Supported Node.js LTS and WebdriverIO", "Basic Appium concepts"]
+    },
+    "mobile-lab-4-lab-browserstack": {
+      "title": "BrowserStack — App Testing",
+      "objectives": ["Configure capabilities for a BrowserStack real-device session", "Keep service credentials out of source code"],
+      "prerequisites": ["BrowserStack account and credentials", "Supported Node.js LTS and WebdriverIO", "Basic Appium concepts"]
+    },
+    "perf-l1": {
+      "title": "Why Performance Matters",
+      "content": `
+<h3>How performance affects users</h3>
+<p>Slow responses can frustrate users and reduce task completion. The effect depends on the audience, task, and context; measure your product rather than assuming a universal percentage.</p>
+<h3>Examples of user impact</h3>
+<ul>
+  <li>A slow search can interrupt product comparisons.</li>
+  <li>A checkout failure can prevent a purchase from being completed.</li>
+  <li>A slow screen during an urgent task may cause someone to retry or abandon the flow.</li>
+</ul>
+<h3>Performance testing as prevention</h3>
+<p>Test before real users experience avoidable problems.</p>
+<h3>Common test types</h3>
+<ul>
+  <li><strong>Load test:</strong> evaluates behavior under a defined expected load.</li>
+  <li><strong>Stress test:</strong> increases load beyond the expected level to observe limits and degradation.</li>
+  <li><strong>Spike test:</strong> evaluates an abrupt change in load.</li>
+  <li><strong>Endurance/soak test:</strong> sustains load over time to look for gradual degradation.</li>
+</ul>
+<h3>SLA and SLO</h3>
+<p>An SLA is an agreement between parties. For testing, define measurable service objectives (SLOs), such as a P95 latency limit and maximum error rate for a specific journey, workload, and measurement window. Derive values from product requirements; there is no universal threshold.</p>
+<h3>Common mistakes</h3>
+<ul>
+  <li>Testing only in development with unrealistic data.</li>
+  <li>Not defining pass/fail thresholds before the run.</li>
+  <li>Looking only at averages and ignoring P95/P99.</li>
+  <li>Running a test once and treating the result as conclusive.</li>
+</ul>
+<h3>Recap</h3>
+<ul>
+  <li>Performance affects user experience, but measure impact in the product context.</li>
+  <li>Load, stress, spike, and endurance tests answer different questions.</li>
+  <li>Use agreed, measurable service objectives to evaluate results.</li>
+  <li>Test only in authorized environments and plan load before execution.</li>
+</ul>
+<h3>Guided practice</h3>
+<p>In a demo site or environment you are authorized to test, use the browser DevTools Network tab to inspect five requests. Record elapsed time, HTTP status, and transferred size. Relate each observation to a user task and investigate unusually slow or failed responses. This manual inspection is an exploratory sample, not a load test or a standalone SLA measurement.</p>`,
+      "objectives": ["Explain how performance affects a user task", "Differentiate common performance testing patterns", "Define measurable performance objectives for a scenario"],
+      "prerequisites": ["Basic HTTP concepts", "Familiarity with web architecture"]
+    },
+    "perf-l2": {
+      "title": "Load, Stress, and Endurance Testing",
+      "content": `
+<h3>Load testing: expected conditions</h3>
+<p>Simulate the expected system load. Ask whether critical user journeys meet agreed objectives at the anticipated volume. Estimate load from requirements and usage data, not a generic number. Run only in an owned or authorized environment, with limits and a test window agreed with its operator.</p>
+<h3>Stress testing: beyond expected load</h3>
+<p>Increase load in a controlled way beyond the expected level until reaching a safety limit or service objective. Define a stop condition and monitor the system to avoid damage. Use the results to understand operating margin and degradation behavior.</p>
+<h3>Endurance testing: sustained load</h3>
+<p>Run for a longer period to look for memory leaks, unclosed connections, or gradual performance degradation. Choose the duration based on risk and usage patterns.</p>
+<h3>Spike testing: abrupt changes</h3>
+<p>Evaluate an abrupt change between load levels in the test profile. The peak size and duration must reflect requirements and approved limits. Observe scaling, caching, and protective mechanisms.</p>
+<h3>Hypothetical peak-period profile</h3>
+<p>These figures are fictional and are for designing a workload profile only. Do not execute them. Size real tests using environment data and requirements, explicit authorization, and limits agreed with the operator.</p>
+<pre><code>Load test: 5,000 concurrent users — expected load
+Stress test: increase toward 50,000 — observe the safety limit
+Spike test: 100 to 10,000 in 10 seconds — observe the response
+Endurance: sustain a defined load for 8 hours — inspect resource trends</code></pre>
+<h3>Common mistakes</h3>
+<ul>
+  <li>Confusing load testing with stress testing.</li>
+  <li>Assuming a spike is always the most critical scenario without considering product usage and risk.</li>
+  <li>Choosing endurance duration without relating it to risk or usage.</li>
+  <li>Failing to monitor server resources during an approved test.</li>
+</ul>
+<h3>Recap</h3>
+<ul>
+  <li>Load tests model expected use; stress tests explore beyond it; endurance tests observe longer-term behavior; spike tests examine abrupt changes.</li>
+  <li>Each test type answers a different business question.</li>
+  <li>Select tests based on risk, usage profile, and service objectives.</li>
+</ul>
+<h3>Guided practice</h3>
+<p>As a planning-only exercise, design stages for a streaming site launching a series at 9 p.m. on Friday. Do not execute these figures without explicit approval from the environment owner. Consider a baseline of 5,000 users, a ramp to 50,000 over 5 minutes, a 2-hour hold, and a gradual ramp-down. Describe the stages, think time, monitoring, and stop conditions.</p>`,
+      "objectives": ["Distinguish load, stress, endurance, and spike tests", "Choose and justify a test type for a business question", "Design a workload profile and identify safe execution limits"],
+      "prerequisites": ["Previous lesson: Why Performance Matters"]
+    },
+    "perf-l3": {
+      "title": "Metrics: Latency, Throughput, and Error Rate",
+      "content": `
+<h3>Latency (response time)</h3>
+<p>How long does a request take?</p>
+<ul>
+  <li><strong>Minimum:</strong> the fastest observed response.</li>
+  <li><strong>Maximum:</strong> the slowest observed response.</li>
+  <li><strong>P50 (median):</strong> half of responses are at or below this value.</li>
+  <li><strong>P95:</strong> 95% of responses are at or below this value; use it when relevant to the service objective.</li>
+  <li><strong>P99:</strong> 99% of responses are at or below this value; it helps expose the long tail.</li>
+</ul>
+<p>Do not rely only on the mean. P95 and P99 can reveal slow experiences hidden by an average.</p>
+<h3>Throughput (requests per second)</h3>
+<p>Throughput describes how many requests are processed per second. Calculate it as total requests divided by test duration in seconds, and interpret it alongside latency and errors.</p>
+<h3>Error rate</h3>
+<p>The percentage of failed requests, such as HTTP 5xx responses, timeouts, or network errors. Set a maximum error-rate objective from the operation's requirements and user impact; acceptable values are not universal.</p>
+<h3>Example report</h3>
+<pre><code>Throughput: 1,500 RPS
+Mean latency: 150 ms
+P50: 120 ms
+P95: 300 ms
+P99: 800 ms
+Error rate: 0.5%
+
+Verdict: pass only if these results meet the service's agreed objectives.</code></pre>
+<h3>Common mistakes</h3>
+<ul>
+  <li>Reporting only mean latency, which hides outliers.</li>
+  <li>Ignoring the long tail when it matters to the service objective.</li>
+  <li>Failing to correlate throughput with latency.</li>
+  <li>Accepting failures without comparing them with agreed limits and user impact.</li>
+</ul>
+<h3>Recap</h3>
+<ul>
+  <li>Use P95/P99 as well as mean latency.</li>
+  <li>Compare sustainable throughput with peaks and service requirements.</li>
+  <li>Evaluate errors against an agreed limit.</li>
+  <li>Define thresholds before running a test.</li>
+</ul>
+<h3>Guided practice</h3>
+<p>For this exercise only, use the agreed objectives P95 &lt; 500 ms and error rate &lt; 1%. Calculate RPS per endpoint and identify which meet both objectives.</p>
+<pre><code>Endpoint | Requests | Duration | RPS | P95    | Error%
+---------|----------|----------|-----|--------|-------
+login    | 1000     | 10s      | 100 | 450ms  | 0.5%
+search   | 1000     | 20s      | 50  | 1200ms | 0.2%
+checkout | 1000     | 20s      | 50  | 3000ms | 2%</code></pre>
+<p>RPS = samples divided by duration in seconds. Use these limits only for this exercise, not as universal targets.</p>`,
+      "objectives": ["Interpret latency (min, max, P50, P95, P99)", "Calculate and analyze throughput (RPS)", "Define acceptable error-rate thresholds"],
+      "prerequisites": ["Previous lessons in this module"]
+    },
+    "perf-l4": {
+      "title": "k6 Basics: Your First Script",
+      "content": `
+<h3>What is k6?</h3>
+<p>k6 is an open-source performance testing tool that uses JavaScript for test scripts. Install it using the current official instructions for your operating system, then confirm the installation with <code>k6 version</code>. Installation methods may change across versions and distributions.</p>
+<h3>Why use k6?</h3>
+<ul>
+  <li>JavaScript syntax can be familiar to QA engineers.</li>
+  <li>Scripts combine options, requests, checks, and thresholds.</li>
+  <li>It is open source, with optional cloud services.</li>
+</ul>
+<h3>Your first script</h3>
+<p>Use a health endpoint on a local application or an environment you control or are explicitly authorized to test. Do not generate load against public sites or production without authorization.</p>
+<pre><code>import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+export const options = {
+  vus: 10,
+  duration: '30s',
+  thresholds: {
+    'http_req_duration': ['p(95)&lt;2000'],
+    'http_req_failed': ['rate&lt;0.01'],
+  },
+};
+
+export default function() {
+  const res = http.get('http://127.0.0.1:3000/health');
+  check(res, {
+    'status is 200': (r) =&gt; r.status === 200,
+    'latency &lt; 2000ms': (r) =&gt; r.timings.duration &lt; 2000,
+  });
+  sleep(1);
+}</code></pre>
+<h3>Run and interpret</h3>
+<pre><code>k6 run script.js</code></pre>
+<p>Output depends on the endpoint and environment. Compare actual <code>http_req_duration</code> and <code>http_req_failed</code> values with the thresholds; the run passes only if all thresholds are met.</p>
+<h3>Common mistakes</h3>
+<ul>
+  <li>Forgetting <code>sleep()</code> and generating an unrealistic request loop.</li>
+  <li>Omitting thresholds so the run has no explicit pass/fail criteria.</li>
+  <li>Using a production URL in a development script.</li>
+  <li>Forgetting to import <code>sleep</code> or <code>check</code> from k6.</li>
+</ul>
+<h3>Recap</h3>
+<ul>
+  <li>k6 scripts use JavaScript syntax but run with k6; Node.js is not required by k6 itself.</li>
+  <li><code>options</code> configures the run; the default function describes each virtual user's iteration.</li>
+  <li><code>check</code> validates responses; <code>sleep</code> controls pacing.</li>
+  <li>Thresholds define automated pass/fail criteria.</li>
+</ul>
+<h3>Guided practice</h3>
+<p>Adapt the script for a local or authorized health endpoint: use 5 VUs for 15 seconds, set P95 &lt; 1000 ms and error rate &lt; 1%, and check status 200 plus the Content-Type response header. Run at low scale and confirm the target is local or authorized before starting.</p>`,
+      "objectives": ["Install k6 using current official instructions", "Write a basic k6 script with checks and thresholds", "Run it against an authorized local or test endpoint and interpret the output"],
+      "prerequisites": ["Basic JavaScript concepts"]
+    },
+    "perf-l5": {
+      "title": "Real Load Test: Simulating Black Friday",
+      "content": `
+<h3>Scenario: a peak-period checkout flow</h3>
+<p>Evaluate a purchase journey only in an authorized test environment. This lesson uses a local illustrative app; adapt routes and data to your own demo's contract. Do not run it against production or third-party services.</p>
+<h3>Self-contained local demo API</h3>
+<p>Save as <code>server.mjs</code> and run <code>node server.mjs</code>. The server binds to loopback, makes no external requests, and uses fixed demo data.</p>
+<pre><code>import { createServer } from 'node:http';
+
+const demoToken = 'demo-token';
+
+function send(res, status, body, contentType = 'application/json') {
+  res.writeHead(status, { 'Content-Type': contentType });
+  res.end(contentType === 'application/json' ? JSON.stringify(body) : body);
+}
+
+async function readJson(req, res) {
+  const chunks = [];
+  for await (const chunk of req) chunks.push(chunk);
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
+  } catch {
+    send(res, 400, { error: 'Invalid JSON body' });
+    return null;
+  }
+}
+
+const server = createServer(async (req, res) =&gt; {
+  if (req.method === 'GET' &amp;&amp; req.url === '/health') {
+    send(res, 200, { status: 'ok' });
+    return;
+  }
+  if (req.method === 'GET' &amp;&amp; req.url === '/') {
+    send(res, 200, 'Local performance-test demo', 'text/plain');
+    return;
+  }
+  if (req.method === 'GET' &amp;&amp; req.url === '/api/products/demo-product') {
+    send(res, 200, { id: 'demo-product', name: 'Demo product', price: 10 });
+    return;
+  }
+  if (req.method === 'POST' &amp;&amp; req.url === '/api/login') {
+    const body = await readJson(req, res);
+    if (!body) return;
+    if (body.email !== 'learner@example.test' || body.password !== 'demo-password') {
+      send(res, 401, { error: 'Invalid demo credentials' });
+      return;
+    }
+    send(res, 200, { token: demoToken });
+    return;
+  }
+
+  const authorized = req.headers.authorization === 'Bearer ' + demoToken;
+  if (req.method === 'POST' &amp;&amp; req.url === '/api/cart') {
+    if (!authorized) {
+      send(res, 401, { error: 'Authentication required' });
+      return;
+    }
+    const body = await readJson(req, res);
+    if (!body) return;
+    if (body.productId !== 'demo-product' || body.quantity !== 1) {
+      send(res, 400, { error: 'Use the demo product and quantity 1' });
+      return;
+    }
+    send(res, 200, { id: 'demo-cart' });
+    return;
+  }
+  if (req.method === 'POST' &amp;&amp; req.url === '/api/checkout') {
+    if (!authorized) {
+      send(res, 401, { error: 'Authentication required' });
+      return;
+    }
+    const body = await readJson(req, res);
+    if (!body) return;
+    if (body.cartId !== 'demo-cart') {
+      send(res, 400, { error: 'A valid demo cart is required' });
+      return;
+    }
+    send(res, 200, { status: 'complete', orderId: 'demo-order' });
+    return;
+  }
+  send(res, 404, { error: 'Route not found' });
+});
+
+server.listen(3000, '127.0.0.1', () =&gt; {
+  console.log('Demo API listening on http://127.0.0.1:3000');
+});</code></pre>
+<p>In another terminal, run the k6 script below; it defaults to this local server. Demo login: <code>learner@example.test</code> / <code>demo-password</code>. Invalid credentials receive 401 and cannot create a cart.</p>
+<h3>Illustrative k6 script</h3>
+<pre><code>import http from 'k6/http';
+import { check, sleep } from 'k6';
+
+const BASE_URL = __ENV.BASE_URL || 'http://127.0.0.1:3000';
+
+export const options = {
+  stages: [
+    { duration: '30s', target: 2 },
+    { duration: '1m', target: 2 },
+    { duration: '15s', target: 5 },
+    { duration: '30s', target: 5 },
+    { duration: '15s', target: 0 },
+  ],
+  thresholds: {
+    'http_req_duration': ['p(95)&lt;2000'],
+    'http_req_failed': ['rate&lt;0.01'],
+    'checks': ['rate&gt;0.99'],
+  },
+};
+
+export default function() {
+  const headers = { 'Content-Type': 'application/json' };
+  const home = http.get(\`\${BASE_URL}/\`);
+  check(home, { 'home loads': (r) =&gt; r.status === 200 });
+  sleep(1);
+
+  const product = http.get(\`\${BASE_URL}/api/products/demo-product\`);
+  check(product, { 'product loads': (r) =&gt; r.status === 200 });
+  sleep(1);
+
+  const login = http.post(
+    \`\${BASE_URL}/api/login\`,
+    JSON.stringify({ email: 'learner@example.test', password: 'demo-password' }),
+    { headers },
+  );
+  check(login, { 'demo login succeeds': (r) =&gt; r.status === 200 });
+  const token = login.json('token');
+  const authHeaders = { ...headers, Authorization: \`Bearer \${token}\` };
+
+  const cart = http.post(
+    \`\${BASE_URL}/api/cart\`,
+    JSON.stringify({ productId: 'demo-product', quantity: 1 }),
+    { headers: authHeaders },
+  );
+  check(cart, { 'demo cart accepts item': (r) =&gt; r.status === 200 });
+  sleep(1);
+
+  const checkout = http.post(
+    \`\${BASE_URL}/api/checkout\`,
+    JSON.stringify({ cartId: cart.json('id') }),
+    { headers: authHeaders },
+  );
+  check(checkout, { 'demo checkout succeeds': (r) =&gt; r.status === 200 });
+}</code></pre>
+<h3>Analyze results</h3>
+<p>The thresholds are illustrative; judge results against the application's agreed objectives. Investigate evidence before proposing infrastructure changes. Checkout may involve database writes, inventory, or dependencies, but do not assume a bottleneck without data.</p>
+<h3>Common mistakes</h3>
+<ul>
+  <li>Testing only the home page instead of a representative journey.</li>
+  <li>Omitting think time and producing an unrealistic request pattern.</li>
+  <li>Choosing thresholds that do not reflect an explicit requirement.</li>
+  <li>Claiming to test checkout without validating the complete authorized flow.</li>
+</ul>
+<h3>Recap</h3>
+<ul>
+  <li>Stages can model ramp-up, sustained load, a small spike, and ramp-down.</li>
+  <li>A script should represent the user journey and its pacing.</li>
+  <li>Set thresholds from service requirements and keep the target authorized.</li>
+</ul>
+<h3>Guided practice</h3>
+<p>Using only the local or authorized demo, adapt the script to confirm invalid login cannot add an item to the cart, verify the valid token is sent on later requests, and choose a checkout threshold from a stated demo requirement. Start with few VUs and stop if the environment becomes unstable.</p>`,
+      "objectives": ["Model a peak-period checkout flow", "Configure thresholds from explicit service requirements", "Structure an illustrative multi-step script for an authorized local demo"],
+      "prerequisites": ["Previous lesson: k6 Basics"]
+    },
+    "perf-l6": {
+      "title": "JMeter Basics: GUI and Components",
+      "content": `
+<h3>What is JMeter?</h3>
+<p>Apache JMeter is a load-testing tool with a GUI for building and inspecting test plans and a non-GUI mode for execution. Choose tools based on the workload, team skills, and reporting needs rather than assuming one tool is always more robust.</p>
+<h3>Core test-plan components</h3>
+<ul>
+  <li><strong>Test Plan:</strong> top-level container for a test.</li>
+  <li><strong>Thread Group:</strong> virtual users (threads), ramp-up, and loop/duration settings.</li>
+  <li><strong>Samplers:</strong> requests such as HTTP Request.</li>
+  <li><strong>Listeners:</strong> summarize or inspect results, such as Summary Report or View Results Tree.</li>
+  <li><strong>Assertions:</strong> validate a response, such as its status code.</li>
+  <li><strong>Config elements:</strong> shared settings such as HTTP Header Manager or CSV Data Set Config.</li>
+</ul>
+<h3>Basic setup</h3>
+<ol>
+  <li>Install a Java runtime supported by the JMeter version you choose; check the official <a href="https://jmeter.apache.org/download_jmeter.cgi" target="_blank" rel="noopener noreferrer">download requirements</a>.</li>
+  <li>Download and extract the JMeter binary distribution.</li>
+  <li>Launch <code>jmeter.bat</code> on Windows or <code>jmeter.sh</code> on macOS/Linux.</li>
+  <li>Start the local demo from the previous lesson or choose another authorized local endpoint.</li>
+</ol>
+<h3>Begin with a small Thread Group</h3>
+<p>Start with 2 threads, a 10-second ramp-up, and 1 loop. Increase load only after authorization, capacity, and environment limits are confirmed.</p>
+<pre><code>Test Plan
+  Thread Group (Threads: 2, Ramp-up: 10s, Loop Count: 1)
+    HTTP Request
+      Response Assertion
+      Summary Report</code></pre>
+<h3>Configure the HTTP Request</h3>
+<ul>
+  <li><strong>Protocol:</strong> http</li>
+  <li><strong>Server Name or IP:</strong> 127.0.0.1</li>
+  <li><strong>Path:</strong> /api/products/demo-product (GET endpoint from the previous local demo)</li>
+  <li><strong>Method:</strong> GET</li>
+  <li>Add a Response Assertion for Response Code = 200.</li>
+  <li>Use Summary Report for analysis. View Results Tree is useful for debugging tiny runs but should be removed from larger tests.</li>
+</ul>
+<h3>Common mistakes</h3>
+<ul>
+  <li>Forgetting required headers when the endpoint needs them.</li>
+  <li>Leaving a Thread Group without a deliberate loop or duration.</li>
+  <li>Using fixed data when a scenario requires varied test data.</li>
+  <li>Adding many listeners that consume resources during execution.</li>
+</ul>
+<h3>Recap</h3>
+<p>A basic JMeter plan combines a Thread Group, sampler, assertion, and listener. Keep the first run small and use listeners that fit the analysis.</p>
+<h3>Guided practice</h3>
+<p>Start the previous lesson's local demo and GET <code>http://127.0.0.1:3000/api/products/demo-product</code>. Use 2 threads, a 10-second ramp-up, and 1 loop; assert Response Code = 200 and add Summary Report. Confirm two successful samples and 0% errors. This tiny sample is not a capacity estimate. Do not send load to public services or production without explicit authorization.</p>`,
+      "objectives": ["Identify JMeter components (Test Plan, Thread Group, Samplers, Listeners) and explain their roles", "Create a basic Test Plan with an HTTP Request", "Configure a Thread Group for the desired load"],
+      "prerequisites": ["A Java runtime supported by the chosen JMeter version", "Basic HTTP concepts"]
+    },
+    "perf-l7": {
+      "title": "Monitoring and Analyzing Results",
+      "content": `
+<h3>Choose listeners for the question</h3>
+<ul>
+  <li><strong>Summary Report:</strong> a compact summary suitable for quick analysis.</li>
+  <li><strong>View Results Tree:</strong> inspect individual samples for debugging; avoid leaving it enabled during larger runs.</li>
+  <li><strong>Aggregate Report:</strong> summarize samples and percentiles available in the version/configuration used.</li>
+  <li><strong>Graph listeners/plugins:</strong> show trends; verify which metrics and aggregations are actually configured.</li>
+  <li><strong>Backend Listener:</strong> sends metrics to a configured backend.</li>
+</ul>
+<h3>Read aggregated results</h3>
+<p>This example includes sample count and duration to calculate RPS. Pass/fail limits should come from the service's agreed objectives.</p>
+<pre><code>Endpoint | Samples | Duration | RPS  | P95     | Error%
+---------|---------|----------|------|---------|-------
+login    | 1000    | 60s      | 16.7 | 250ms   | 0.1%
+checkout | 1000    | 60s      | 16.7 | 1500ms  | 2%
+product  | 1000    | 60s      | 16.7 | 300ms   | 0%</code></pre>
+<h3>Compare time windows</h3>
+<pre><code>Window | Throughput | P95    | Error%
+-------|------------|--------|-------
+1 min  | 50 RPS     | 300ms  | 0.1%
+2 min  | 50 RPS     | 350ms  | 0.1%
+3 min  | 30 RPS     | 1200ms | 2%</code></pre>
+<h3>What to investigate</h3>
+<ul>
+  <li><strong>Error rate:</strong> compare with the agreed limit and assess user impact.</li>
+  <li><strong>High maximum vs. average:</strong> inspect outliers and correlate them with evidence such as GC pauses or lock contention.</li>
+  <li><strong>Low throughput:</strong> investigate possible CPU, database, network, or thread-pool constraints.</li>
+  <li><strong>Rising latency:</strong> check hypotheses such as pool exhaustion, contention, or resource degradation; a metric alone does not prove a cause.</li>
+</ul>
+<h3>Evidence-led next steps</h3>
+<p>For a checkout issue, correlate application and database logs, resource saturation, and connection-pool or dependency behavior. Consider slow-query logs, pool configuration, and query plans only when the evidence points to them. Do not assume a read replica or infrastructure change is the answer before investigation.</p>
+<h3>Common mistakes</h3>
+<ul>
+  <li>Looking only at Average and hiding P95/P99.</li>
+  <li>Failing to correlate results with server, CPU, memory, or database metrics.</li>
+  <li>Declaring success because errors are zero while latency may miss its objective.</li>
+  <li>Not saving raw results for a historical comparison.</li>
+</ul>
+<h3>Recap</h3>
+<ul>
+  <li>Summary Report is for a quick view; View Results Tree is for debugging.</li>
+  <li>Consider errors, P95/P99, throughput, and service objectives together.</li>
+  <li>Correlate application metrics with infrastructure evidence.</li>
+  <li>Save reports to compare trends.</li>
+</ul>
+<h3>Guided practice</h3>
+<p>Using only the sample tables above (do not generate load against a public service), identify the endpoint with the highest P95 and error rate, describe the throughput/P95/error trend across windows, and propose three evidence-led investigations for the worst endpoint without asserting an unproven cause.</p>`,
+      "objectives": ["Choose the right listener for each analysis", "Interpret a Summary Report and identify bottlenecks", "Correlate application metrics with infrastructure"],
+      "prerequisites": ["Previous lesson: JMeter Basics"]
     },
     "s4-l3": {
       "title": "Traceability matrix",

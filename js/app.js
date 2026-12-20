@@ -26,6 +26,7 @@
     c10: 's10',
     c11: 's11',
     c12: 's12',
+    cw1: 'sw1',
   };
   const EN_LESSON_ID_MAP = {
     l1: 's1-l1',
@@ -53,6 +54,7 @@
     l23: 's10-l1',
     l24: 's11-l1',
     l25: 's12-l1',
+    'cw1-l1': 'sw1-l1',
   };
   const enrichment = window.TG_LESSON_ENRICHMENT || {};
   const quizzes = window.TG_QUIZZES || {};
@@ -260,7 +262,7 @@
   const TRACK_AUDIENCE = {
     starter: "beginner",
     intermediate: "intermediate",
-    senior: "senior",
+    senior: "intermediate",
     mentorship: "intermediate",
     web: "intermediate",
     api: "intermediate",
@@ -304,7 +306,7 @@
       const o = enOverlay.tracks[track.id];
       return {
         ...track,
-        title: o.title,
+        title: o.title || track.title,
         description: o.description,
         level: o.level,
         topics: o.topics || track.topics,
@@ -328,8 +330,10 @@
       const o = enOverlay.lessons[enLessonId];
       return {
         ...lesson,
-        title: o.title,
-        content: o.content || lesson.content,
+        title: o.title || lesson.title,
+        content: o.content || lesson.contentEn || lesson.content,
+        objectives: o.objectives || lesson.objectives,
+        prerequisites: o.prerequisites || lesson.prerequisites,
       };
     }
     return lesson;
@@ -815,22 +819,66 @@
           : location.pathname.replace(/\/[^/]+$/, '/');
         const swUrl = new URL('service-worker.js', location.href).href;
 
+        let reloadForUpdate = false;
+        let swRegistration = null;
+        const showUpdateBanner = () => {
+          const banner = document.getElementById('sw-update-banner');
+          const message = document.getElementById('sw-update-message');
+          const reloadButton = document.getElementById('sw-update-reload');
+          const isEnglish = document.documentElement.lang === 'en';
+          if (message) {
+            message.textContent = isEnglish
+              ? 'A new version is ready.'
+              : 'Uma nova versão está pronta.';
+          }
+          if (reloadButton) {
+            reloadButton.textContent = isEnglish ? 'Update now' : 'Atualizar agora';
+            reloadButton.onclick = () => {
+              if (!swRegistration?.waiting) return;
+              reloadForUpdate = true;
+              swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+            };
+          }
+          if (banner) banner.hidden = false;
+        };
+
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (reloadForUpdate) window.location.reload();
+        });
+
         navigator.serviceWorker.register(swUrl, { scope: basePath })
+          .then((registration) => {
+            swRegistration = registration;
+            let watchedWorker = null;
+
+            const watchInstallingWorker = (worker) => {
+              if (!worker || watchedWorker === worker) return;
+              watchedWorker = worker;
+              worker.addEventListener('statechange', () => {
+                if (
+                  worker.state === 'installed'
+                  && navigator.serviceWorker.controller
+                ) {
+                  showUpdateBanner();
+                }
+              });
+              if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                showUpdateBanner();
+              }
+            };
+
+            if (registration.waiting && navigator.serviceWorker.controller) {
+              showUpdateBanner();
+            }
+
+            registration.addEventListener('updatefound', () => {
+              watchInstallingWorker(registration.installing);
+            });
+            watchInstallingWorker(registration.installing);
+          })
           .catch((error) => {
             console.warn('[PWA] Service Worker registration failed:', error);
           });
-        // Listen for messages from the service worker (e.g., update notifications)
-        try {
-          navigator.serviceWorker.addEventListener('message', (event) => {
-            if (event.data && event.data.type === 'SW_UPDATED') {
-              console.info('[PWA] Service worker updated to', event.data.version, '- reloading to fetch fresh content.');
-              // Force a reload so the page picks up the newest assets and content
-              window.location.reload();
-            }
-          });
-        } catch (e) {
-          // noop
-        }
       }
     } catch (e) {
       // noop

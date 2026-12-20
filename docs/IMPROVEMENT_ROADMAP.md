@@ -24,10 +24,6 @@ Prioridade Média (2-4 semanas)
 - B2 — Exemplos de scripts/infra para automação e regressão
   - Estimativa: 8-12h
 
-Prioridade Baixa (4+ semanas)
-- C1 — Produção de material multimídia (vídeos curtos) para aulas prioritárias
-  - Estimativa: produção por vídeo 4-8h (roteiro + gravação básica)
-
 Milestones
 - M1 (Fim semana 1): concluir A1 (5 aulas) + A2 (5 aulas) + A3 baseline
 - M2 (Fim semana 2): concluir A1 e A2 restantes + publicar revisão de progresso

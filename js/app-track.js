@@ -84,7 +84,8 @@
       : safeEscapeHtml(localizedTrackData.title || localizedTrackData.id || '');
 
     if (typeof window.NVViewHelpers?.buildTrackCardHtml !== 'function') {
-      const fallbackCard = document.createElement('div');
+      const fallbackCard = document.createElement('button');
+      fallbackCard.type = 'button';
       fallbackCard.className = 'track-card fallback-card';
       const accessibleLabel = title || getTranslator()("track.untitled", "Untitled track");
       const open = () => {
@@ -177,7 +178,6 @@
   }
 
   async function renderTrackDetail(trackId) {
-    try { console.log && console.log('NVAppTrack.renderTrackDetail called', trackId); } catch (e) { /* noop */ }
     const state = getState();
     const helpers = getHelpers();
     const t = getTranslator();
@@ -289,7 +289,6 @@
     // Fallback minimal track detail renderer for environments where the
     // richer renderer is not available (tests / early bootstrap).
       try {
-        try { console.log && console.log('NVAppTrack.fallback: building lessons from stateTrack/raw'); } catch (e) { /* noop */ }
       container.innerHTML = '';
       const header = document.createElement('div');
       header.className = 'track-detail-header';
@@ -308,9 +307,9 @@
         const coursesSource = (stateTrack && Array.isArray(stateTrack.courses)) ? stateTrack.courses : (Array.isArray(raw.courses) ? raw.courses : []);
         (coursesSource).forEach((c) => {
           (Array.isArray(c.lessons) ? c.lessons : []).forEach((lesson) => {
-            const el = document.createElement('div');
+            const el = document.createElement('button');
+            el.type = 'button';
             el.className = 'lesson-item';
-            el.setAttribute('role', 'button');
             if (lesson.id) el.dataset.lesson = lesson.id;
             el.textContent = lesson.title || lesson.id || 'Lesson';
             try {
@@ -326,15 +325,13 @@
       } catch (e) {
         // noop
       }
-      try { console.log && console.log('NVAppTrack.fallback: lessonsFound', lessonsFound); } catch (e) { /* noop */ }
-
       if (!lessonsFound) {
         // If no structured modules available, attempt to derive lessons from raw.courses
         (Array.isArray(raw.courses) ? raw.courses : []).forEach((c) => {
           (Array.isArray(c.lessons) ? c.lessons : []).forEach((lesson) => {
-            const el = document.createElement('div');
+            const el = document.createElement('button');
+            el.type = 'button';
             el.className = 'lesson-item';
-            el.setAttribute('role', 'button');
             if (lesson.id) el.dataset.lesson = lesson.id;
             el.textContent = lesson.title || lesson.id || 'Lesson';
             try {
@@ -351,9 +348,9 @@
 
       if (!lessonsFound) {
         // Last resort: create a single generic lesson placeholder so tests can proceed
-        const el = document.createElement('div');
+        const el = document.createElement('button');
+        el.type = 'button';
         el.className = 'lesson-item';
-        el.setAttribute('role', 'button');
         el.dataset.lesson = 'starter-lesson';
         el.textContent = t('lesson.placeholder', 'Lesson');
         bindFallbackAction(el, () => {

@@ -12,7 +12,6 @@ Tarefas recomendadas:
 Prioridade e estimativas:
 - Alta: adicionar metadados e CONTRIBUTING (3-5 horas)
 - Média: extrair exemplos e criar templates (4-8 horas)
-- Baixa: adicionar vídeos e multimídia (variável)
 
 Checklist rápido para review:
 - [ ] `data/tracks.js` tem `learningOutcomes` para cada trilha

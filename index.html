@@ -123,7 +123,7 @@
 
     <main id="main-content" class="main">
       <!-- PWA Install Banner (mobile only, bottom position) -->
-      <div id="install-banner" class="install-banner">
+      <div id="install-banner" class="install-banner" role="region" aria-label="PWA install prompt" aria-live="polite">
         <div class="install-banner-body">
           <span class="install-banner-icon">📲</span>
           <div class="install-banner-copy">
@@ -135,6 +135,10 @@
           <button id="dismiss-install-btn" class="btn btn-secondary install-banner-btn" data-i18n="installBanner.dismiss">Não agora</button>
           <button id="install-app-btn" class="btn btn-primary install-banner-btn" data-i18n="installBanner.install">Instalar</button>
         </div>
+      </div>
+      <div id="sw-update-banner" class="sw-update-banner" role="status" aria-live="polite" hidden>
+        <p id="sw-update-message">Uma nova versão está pronta.</p>
+        <button id="sw-update-reload" type="button" class="btn btn-primary install-banner-btn">Atualizar agora</button>
       </div>
       <section id="view-home" class="view active">
         <div class="hero">
@@ -201,9 +205,9 @@
 
         <div class="brand-grid">
           <article class="brand-card">
-            <span class="brand-card-label" data-i18n="brand.fullPaths.label">Trilhas completas</span>
-            <h3 data-i18n="brand.fullPaths.title">Jornada clara do iniciante ao sênior</h3>
-            <p data-i18n="brand.fullPaths.desc">Aprenda QA com um caminho definido, sem pagar nada e com foco em prática real.</p>
+            <span class="brand-card-label" data-i18n="brand.fullPaths.label">Aprendizado prático</span>
+            <h3 data-i18n="brand.fullPaths.title">Comece pelos fundamentos de QA</h3>
+            <p data-i18n="brand.fullPaths.desc">Aulas, labs e técnicas de teste para praticar no seu ritmo.</p>
           </article>
           <article class="brand-card">
             <span class="brand-card-label" data-i18n="brand.labs.label">Labs práticos</span>
@@ -266,7 +270,7 @@
               autocomplete="off"
               aria-label="Buscar conteudo" data-i18n-label="search.label"
             />
-            <div id="search-results" class="search-results hidden"></div>
+            <div id="search-results" class="search-results hidden" aria-live="polite" aria-atomic="true"></div>
           </div>
           <div class="filter-bar" id="home-filter-bar"></div>
         </div>
@@ -322,13 +326,13 @@
             Por que a Null and Void?
           </h2>
           <p class="section-sub" data-i18n="sections.whySub">
-            Iniciante e sênior na mesma plataforma.
+            Prática, comunidade e progresso real sem paywall.
           </p>
           <div class="features-grid">
             <div class="feature-card">
               <div class="feature-icon" data-icon="seedling" data-icon-size="28"></div>
-              <h3 data-i18n="features.dual.title">Iniciante + Sênior</h3>
-              <p data-i18n="features.dual.desc">Dicas e notas Guild Master em cada aula.</p>
+              <h3 data-i18n="features.dual.title">Aprenda no seu ritmo</h3>
+              <p data-i18n="features.dual.desc">Conteúdo gratuito para construir fundamentos e praticar QA.</p>
             </div>
             <div class="feature-card">
               <div class="feature-icon" data-icon="unlock" data-icon-size="28"></div>
@@ -337,8 +341,8 @@
             </div>
             <div class="feature-card">
               <div class="feature-icon" data-icon="tracks" data-icon-size="28"></div>
-              <h3 data-i18n="features.tracks.title">5 trilhas</h3>
-              <p data-i18n="features.tracks.desc">Do zero à maestria.</p>
+              <h3 data-i18n="features.tracks.title">Trilhas de QA</h3>
+              <p data-i18n="features.tracks.desc">Aprenda fundamentos e pratique técnicas de teste.</p>
             </div>
             <div class="feature-card">
               <div class="feature-icon" data-icon="dashboard" data-icon-size="28"></div>
@@ -554,7 +558,7 @@
           <div style="margin-bottom: 1rem; color: var(--accent);" data-icon="starter" data-icon-size="48"></div>
           <h2 id="onboarding-title" style="margin-bottom: 1rem; font-size: 1.5rem;" data-i18n="onboarding.title">Bem-vindo(a)!</h2>
           <p style="color: var(--text-muted); margin-bottom: 2rem; line-height: 1.6;" data-i18n="onboarding.description">
-            Esta é uma plataforma <strong>100% gratuita</strong> para você aprender QA do zero até sênior. Sem cadastro, sem paywall.</p>
+            Esta é uma plataforma <strong>gratuita</strong> para estudar fundamentos de qualidade e praticar testes de software. Sem cadastro, sem paywall.</p>
           
           <div style="background: var(--surface-2); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; text-align: left;">
             <h3 style="margin-top: 0; margin-bottom: 1rem; font-size: 1.1rem;" data-i18n="onboarding.howToStart">Como começar:</h3>
@@ -654,7 +658,6 @@
     <script src="data/labs.js" defer></script>
     <script src="data/achievements.js" defer></script>
     <script src="data/glossary.js" defer></script>
-    <script src="data/video-scripts.js" defer></script>
     <script src="data/performance-track.js" defer></script>
     <script src="data/daily-challenges.js" defer></script>
     <script src="data/mentorship.js" defer></script>
