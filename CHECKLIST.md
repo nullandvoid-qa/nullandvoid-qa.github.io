@@ -17,8 +17,8 @@ Goal: make Null and Void a trustworthy, high-quality free QA course (EN + PT-BR)
 ## Before public launch
 
 ### Deployment and PWA
-- [ ] Set GitHub Pages source to "GitHub Actions" and monitor the first production deploy. The repository token currently lacks Pages administration permission, so this requires a repository administrator.
-- [ ] Run a manual production smoke test after deploy.
+- [x] Set GitHub Pages source to "GitHub Actions" and monitor the first production deploy. Workflow run `50649893132` completed successfully.
+- [x] Run a production smoke test after deploy. Live Playwright checks passed 3/3 and the homepage returned HTTP 200.
 - [ ] Validate the service worker update flow after deploy: stale cache, refresh prompt, and activated state.
 - [ ] Complete manual PWA install and offline QA on a real mobile device.
 
