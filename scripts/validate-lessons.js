@@ -12,7 +12,7 @@ const REQUIRED_SECTIONS = [
 
 function listLessonFiles(dir = LESSONS_DIR) {
   return fs.readdirSync(dir)
-    .filter((file) => file.endsWith('.md'))
+    .filter((file) => file.endsWith('.md') && file !== 'README.md')
     .sort()
     .map((file) => path.join(dir, file));
 }

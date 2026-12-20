@@ -275,6 +275,18 @@ window.TG_QAWAY_EN = {
     },
     "lead4": {
       "title": "Leadership Final Project"
+    },
+    "c-perf-1": {
+      "title": "Performance Testing Fundamentals"
+    },
+    "c-perf-2": {
+      "title": "Modern Load Testing with k6"
+    },
+    "c-perf-3": {
+      "title": "JMeter Testing at Scale"
+    },
+    "mobile-labs-course": {
+      "title": "Mobile Testing Labs"
     }
   },
   "lessons": {

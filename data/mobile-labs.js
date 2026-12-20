@@ -38,6 +38,7 @@ window.TG_MOBILE_LABS = [
     recap: "Um emulador Android bem identificado permite registrar devices e reproduzir falhas com dados consistentes.",
     resources: [
       { label: "Android Studio: Device Manager", url: "https://developer.android.com/studio/run/managing-avds" },
+      { label: "Appium: Install the server", url: "https://appium.io/docs/en/latest/quickstart/install/" },
       { label: "Appium: Android setup", url: "https://appium.io/docs/en/latest/quickstart/uiauto2-driver/" },
       { label: "Appium: ApiDemos sample app and build", url: "https://github.com/appium/appium-android/tree/main/packages/android-apidemos" },
       { label: "Appium Android releases", url: "https://github.com/appium/appium-android/releases" },
@@ -49,7 +50,9 @@ window.TG_MOBILE_LABS = [
 3. In a terminal, list the exact AVD name with: emulator -list-avds
 4. Start that AVD: emulator -avd <AVD_NAME>
 5. Confirm the device identifier: adb devices
-6. Install Appium 2 and its Android driver: appium driver install uiautomator2
+6. Install Appium and the Android driver:
+   npm install -g appium
+   appium driver install uiautomator2
 7. Start the local Appium server: appium --address 127.0.0.1 --port 4723
 8. Install WebdriverIO in a separate demo project: npm install --save-dev webdriverio
 
@@ -102,6 +105,47 @@ The app opens, a short page-source excerpt is printed, and the session closes.
         "Running tests before confirming the emulator is started",
       ],
       recap: "A correctly identified Android emulator helps make device configuration and failure reproduction consistent.",
+      setup: `
+# Android setup (local emulator)
+1. Install Android Studio and create an Android Virtual Device in Device Manager.
+2. Obtain ApiDemos-debug.apk from the Appium Android releases page, or build it from the official appium-android monorepo. Building from source requires Java 17; from the repo root run npm install and npm run build:debug --workspace android-apidemos. The APK is app/build/outputs/apk/debug/app-debug.apk.
+3. In a terminal, list the exact AVD name: emulator -list-avds
+4. Start that AVD: emulator -avd <AVD_NAME>
+5. Confirm the device identifier: adb devices
+6. Install Appium and the Android driver:
+   npm install -g appium
+   appium driver install uiautomator2
+7. Start the local Appium server: appium --address 127.0.0.1 --port 4723
+8. Install WebdriverIO in a separate demo project: npm install --save-dev webdriverio
+
+# Replace appium:udid with the exact adb devices value and appium:app with the full APK path.
+# Minimal session example (save as an ES module in the demo project)
+import { remote } from 'webdriverio';
+
+const driver = await remote({
+  hostname: '127.0.0.1',
+  port: 4723,
+  path: '/',
+  capabilities: {
+    platformName: 'Android',
+    'appium:automationName': 'UiAutomator2',
+    'appium:deviceName': 'Android Emulator',
+    'appium:udid': 'emulator-5554',
+    'appium:app': '/absolute/path/to/ApiDemos-debug.apk',
+  },
+});
+
+try {
+  const source = await driver.getPageSource();
+  if (!source.trim()) throw new Error('The app accessibility tree is empty.');
+  console.log(source.slice(0, 500));
+} finally {
+  await driver.deleteSession();
+}
+
+# Expected result
+The app opens, a short page-source excerpt is printed, and the session closes.
+      `,
       cost: "Free",
     }
   },
@@ -139,6 +183,7 @@ The app opens, a short page-source excerpt is printed, and the session closes.
     recap: "A configuração iOS depende de Xcode, simulador e capabilities coerentes com a sessão Appium.",
     resources: [
       { label: "Apple Developer: Xcode documentation", url: "https://developer.apple.com/documentation/xcode" },
+      { label: "Appium: Install the server", url: "https://appium.io/docs/en/latest/quickstart/install/" },
       { label: "Appium XCUITest Driver: Getting Started", url: "https://appium.github.io/appium-xcuitest-driver/latest/getting-started/" },
       { label: "Appium: UIKitCatalog sample app", url: "https://github.com/appium/appium-ios/tree/main/packages/uicatalog" },
     ],
@@ -148,7 +193,9 @@ The app opens, a short page-source excerpt is printed, and the session closes.
 2. Build the UIKitCatalog simulator app from the official appium-ios repository using its documented build:uicatalog:simulator command; use the resulting .app path below.
 3. List available simulators: xcrun simctl list devices available
 4. Boot an installed simulator by its exact name in Xcode or with xcrun simctl.
-5. Install Appium 2 and its iOS driver: appium driver install xcuitest
+5. Install Appium and the iOS driver:
+   npm install -g appium
+   appium driver install xcuitest
 6. Start the local Appium server: appium --address 127.0.0.1 --port 4723
 7. Install WebdriverIO in a separate demo project: npm install --save-dev webdriverio
 
@@ -200,6 +247,45 @@ The app opens, a short page-source excerpt is printed, and the session closes.
         "Using a device name that is not installed on the current system",
       ],
       recap: "An iOS Appium session depends on Xcode, an installed simulator, and capabilities that match that simulator.",
+      setup: `
+# iOS setup (macOS with Xcode only)
+1. Install Xcode and accept its license.
+2. Build the UIKitCatalog simulator app from the official appium-ios repository using its documented build:uicatalog:simulator command; use the resulting .app path below.
+3. List available simulators: xcrun simctl list devices available
+4. Boot an installed simulator by its exact name in Xcode or with xcrun simctl.
+5. Install Appium and the iOS driver:
+   npm install -g appium
+   appium driver install xcuitest
+6. Start the local Appium server: appium --address 127.0.0.1 --port 4723
+7. Install WebdriverIO in a separate demo project: npm install --save-dev webdriverio
+
+# Replace appium:deviceName with the exact installed simulator name and appium:app with the generated .app path.
+# Minimal simulator session example (save as an ES module in the demo project)
+import { remote } from 'webdriverio';
+
+const driver = await remote({
+  hostname: '127.0.0.1',
+  port: 4723,
+  path: '/',
+  capabilities: {
+    platformName: 'iOS',
+    'appium:automationName': 'XCUITest',
+    'appium:deviceName': 'iPhone 14',
+    'appium:app': '/absolute/path/to/UIKitCatalog.app',
+  },
+});
+
+try {
+  const source = await driver.getPageSource();
+  if (!source.trim()) throw new Error('The app accessibility tree is empty.');
+  console.log(source.slice(0, 500));
+} finally {
+  await driver.deleteSession();
+}
+
+# Expected result
+The app opens, a short page-source excerpt is printed, and the session closes.
+      `,
       cost: "Free",
     }
   },

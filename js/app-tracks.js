@@ -150,7 +150,7 @@
         courses: [
           {
             id: 'mobile-labs-course',
-            title: 'Mobile Testing Labs',
+            title: 'Laboratórios de Testes Mobile',
             lessons: mobileLessons,
           },
         ],

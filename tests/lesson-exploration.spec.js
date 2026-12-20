@@ -11,47 +11,21 @@ test.describe("Lesson exploration coverage", () => {
     // (guest sign-in removed) continue without local guest auth
 
     const lessons = await page.evaluate(() => {
-      const normalizeTrack = (track, fallbackId) => ({
-        id: track?.id || fallbackId,
-        title: track?.title || fallbackId,
-        courses: Array.isArray(track?.courses) ? track.courses : [],
-      });
-
-      const collected = [];
-      const addTrack = (track, fallbackId) => {
-        const normalized = normalizeTrack(track, fallbackId);
-        normalized.courses.forEach((course) => {
-          (course?.lessons || []).forEach((lesson) => {
-            collected.push({
-              trackId: normalized.id,
-              trackTitle: normalized.title,
-              courseId: course?.id || "",
-              courseTitle: course?.title || "",
-              lessonId: lesson?.id || "",
-              lessonTitle: lesson?.title || "",
-            });
-          });
-        });
-      };
-
-      const mainTracks = window.TG_QAWAY_TRACKS || [];
-      mainTracks.forEach((track) => addTrack(track, "track"));
-
-      if (window.TG_PERFORMANCE_TRACK?.courses) {
-        addTrack(
-          {
-            id: "performance",
-            title: window.TG_PERFORMANCE_TRACK.title || "Performance",
-            courses: window.TG_PERFORMANCE_TRACK.courses,
-          },
-          "performance",
-        );
-      }
-
-      return collected;
+      return (window.NVApp?.state?.tracks || []).flatMap((track) =>
+        (track.courses || []).flatMap((course) =>
+          (course.lessons || []).map((lesson) => ({
+            trackId: track.id,
+            trackTitle: track.title,
+            courseId: course.id,
+            courseTitle: course.title,
+            lessonId: lesson.id,
+            lessonTitle: lesson.title,
+          })),
+        ),
+      );
     });
 
-    expect(lessons.length).toBeGreaterThan(0);
+    expect(lessons).toHaveLength(20);
 
     for (const lesson of lessons) {
       await page.evaluate((lessonId) => window.navigate("lesson", { lessonId }), lesson.lessonId);

@@ -20,8 +20,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "20"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -42,8 +42,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "20"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -62,8 +62,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "20"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -78,7 +78,7 @@ jobs:
         run: npm run validate:i18n
 
   check-links:
-    name: Check Links
+    name: Check Internal Links
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -87,13 +87,10 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-
-      - name: Install linkinator
-        run: npm install -g linkinator
+          node-version: "20"
 
       - name: Check links
-        run: linkinator http://localhost:8080 --skip "https://discord.gg/*" || true
+        run: npm run validate:links
 
   test-js:
     name: JavaScript Tests
@@ -106,8 +103,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "20"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -146,8 +143,8 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'npm'
+          node-version: "20"
+          cache: "npm"
 
       - name: Install dependencies
         run: npm ci
@@ -155,25 +152,8 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps
 
-      - name: Start local site
-        run: |
-          python3 -m http.server 8000 > /tmp/playwright-server.log 2>&1 &
-          echo $! > /tmp/playwright-server.pid
-
-      - name: Wait for local site
-        run: |
-          for i in $(seq 1 15); do
-            if curl -sSf http://127.0.0.1:8000 > /dev/null; then
-              echo "server ready"
-              exit 0
-            fi
-            sleep 1
-          done
-          cat /tmp/playwright-server.log
-          exit 1
-
       - name: Run Playwright tests
-        run: npx playwright test --config=playwright.config.js --reporter=list
+        run: npm run test:e2e
 
       - name: Upload Playwright report
         if: always()

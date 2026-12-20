@@ -44,6 +44,19 @@ test.describe('Reviewed navigation and responsive flows', () => {
     await expect(page.locator('#view-lesson')).toHaveClass(/active/);
     await expect(page.locator('#lesson-detail .lesson-body')).toContainText('Android Emulator — Basics');
     await expect(page.locator('#lesson-detail .lesson-body')).toContainText('Expected result');
+    await expect(page.locator('#lesson-detail .lesson-body')).toContainText('Install Appium and the Android driver');
+
+    const mobileLessonIds = await page.evaluate(() => (
+      window.NVApp?.state?.tracks?.find((track) => track.id === 'mobile')
+        ?.courses?.flatMap((course) => course.lessons.map((lesson) => lesson.id)) || []
+    ));
+    expect(mobileLessonIds).toHaveLength(4);
+    for (const id of mobileLessonIds) {
+      await page.evaluate((mobileLessonId) => window.navigate('lesson', { lessonId: mobileLessonId }), id);
+      const lessonBody = page.locator('#lesson-detail .lesson-body');
+      await expect(lessonBody).toContainText('Setup guide and session example');
+      await expect(lessonBody).not.toContainText(/Instale Appium|Confirme se|No projeto demo|Sessao WebdriverIO/i);
+    }
   });
 
   test('restores course data from the signed-in account and ignores guest cache keys', async ({ page }) => {
