@@ -17,50 +17,14 @@
     if (typeof window !== 'undefined' && window.NVAppStorage?.safeLoadJson) {
       try { return window.NVAppStorage.safeLoadJson(key, fallback, validator); } catch (e) { return fallback; }
     }
-    if (typeof window !== 'undefined' && typeof window.loadJson === 'function') {
-      try { return window.loadJson(key, fallback, validator); } catch (e) { return fallback; }
-    }
-    try {
-      if (typeof localStorage !== 'undefined') {
-        const raw = localStorage.getItem(key);
-        if (raw === null) return fallback;
-        const data = JSON.parse(raw);
-        if (validator && !validator(data)) return fallback;
-        return data;
-      }
-    } catch (e) {
-      // ignore
-    }
     return fallback;
-  }
-
-  function safeSetStoredItem(key, value) {
-    if (typeof window !== 'undefined' && window.NVAppStorage?.safeSetStoredItem) {
-      try { window.NVAppStorage.safeSetStoredItem(key, value); return; } catch (e) { /* ignore */ }
-    }
-    if (typeof window !== 'undefined' && typeof window.setStoredItem === 'function') {
-      try { window.setStoredItem(key, value); return; } catch (e) { /* ignore */ }
-    }
-    try {
-      if (typeof localStorage !== 'undefined') {
-        localStorage.setItem(key, value);
-      }
-    } catch (e) {
-      // ignore
-    }
   }
 
   function safeSaveJson(key, data) {
     if (typeof window !== 'undefined' && window.NVAppStorage?.safeSaveJson) {
-      try { window.NVAppStorage.safeSaveJson(key, data); return; } catch (e) { /* ignore */ }
+      try { return window.NVAppStorage.safeSaveJson(key, data); } catch (e) { return false; }
     }
-    if (typeof window !== 'undefined' && typeof window.saveJson === 'function') {
-      try { window.saveJson(key, data); return; } catch (e) { /* ignore */ }
-    }
-    if (typeof saveJson === 'function') {
-      try { saveJson(key, data); return; } catch (e) { /* ignore */ }
-    }
-    safeSetStoredItem(key, JSON.stringify(data));
+    return false;
   }
 
   function getStoredAchievements() {
@@ -90,36 +54,44 @@
     const state = getState();
     const helpers = getHelpers();
     const global = helpers.getGlobalProgress();
-    const passedAll = Object.keys(state.quizzesPassed || {}).length;
+    const quizTrackIds = (state.tracks || [])
+      .filter((track) => track && helpers.quizzes && helpers.quizzes[track.id])
+      .map((track) => track.id);
+    const passedAll = quizTrackIds.length
+      ? quizTrackIds.filter((trackId) => (state.quizzesPassed || {})[trackId]).length
+      : Object.keys(state.quizzesPassed || {}).length;
     const bookmarkCount = (state.bookmarks || []).length;
     const unlockedIds = [];
 
     const achievementsList = window.TG_ACHIEVEMENTS || [];
 
+    const trackDone = (trackId) => {
+      const track = (state.tracks || []).find((tr) => tr.id === trackId);
+      return track ? helpers.getTrackProgress(track).pct === 100 : false;
+    };
+    // A route is complete when every path it lists is complete.
+    const routeDone = (routeKey, fallbackTrackIds) => {
+      const steps = window.TG_ROADMAPS?.[routeKey]?.pt?.steps;
+      const ids = Array.isArray(steps) && steps.length
+        ? [...new Set(steps.map((step) => step.trackId))]
+        : fallbackTrackIds;
+      return ids.length > 0 && ids.every(trackDone);
+    };
+    const quizTotal = quizTrackIds.length || 9;
+
     const rules = [
       { id: 'first_lesson', test: () => global.done >= 1 },
       { id: 'ten_lessons', test: () => global.done >= 10 },
-      { id: 'fifty_lessons', test: () => global.done >= 50 },
+      // "Everything done" on a small catalogue, 50 lessons on a large one.
+      { id: 'fifty_lessons', test: () => global.total > 0 && global.done >= Math.min(50, global.total) },
       {
         id: 'track_complete',
         test: () => (state.tracks || []).some((tr) => helpers.getTrackProgress(tr).pct === 100),
       },
       { id: 'quiz_pass', test: () => passedAll >= 1 },
-      { id: 'all_quizzes', test: () => passedAll >= 9 },
-      {
-        id: 'recruit_route',
-        test: () => {
-          const starterTrack = (state.tracks || []).find((tr) => tr.id === 'starter');
-          return starterTrack ? helpers.getTrackProgress(starterTrack).pct === 100 : false;
-        },
-      },
-      {
-        id: 'master_route',
-        test: () => {
-          const leadTrack = (state.tracks || []).find((tr) => tr.id === 'leadership');
-          return leadTrack ? helpers.getTrackProgress(leadTrack).pct === 100 : false;
-        },
-      },
+      { id: 'all_quizzes', test: () => passedAll >= quizTotal },
+      { id: 'recruit_route', test: () => routeDone('beginner', ['starter']) },
+      { id: 'master_route', test: () => routeDone('senior', ['leadership']) },
       { id: 'bookworm', test: () => bookmarkCount >= 5 },
       {
         id: 'checklist_done',
@@ -147,7 +119,7 @@
         const ach = achievementsList.find((a) => a.id === id);
         if (ach) {
           safeShowToast(
-            `${ach.icon} ${safeTranslate('toast.achievementUnlocked', 'Achievement unlocked!')}: ${ach[state.lang]?.title || ach.pt?.title || ''}`,
+            `${ach.icon ? ach.icon + ' ' : ''}${safeTranslate('toast.achievementUnlocked', 'Achievement unlocked!')}: ${ach[state.lang]?.title || ach.pt?.title || ''}`,
           );
         }
       });

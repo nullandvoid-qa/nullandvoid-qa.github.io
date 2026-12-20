@@ -29,6 +29,7 @@ describe('app-lesson fallback renderers', () => {
     window.TG_CHECKLISTS = {};
     window.TG_LESSON_QUIZZES = {};
     window.saveJson = jest.fn();
+    window.NVAppStorage = { safeSaveJson: jest.fn() };
     window.NVViewHelpers = {
       buildChecklistHtml: jest.fn(() => ''),
       bindChecklistHandlers: jest.fn(),
@@ -123,7 +124,7 @@ describe('app-lesson fallback renderers', () => {
 
     window.NVAppLesson.renderChecklist('track-1', htmlContainer);
 
-    expect(window.saveJson).toHaveBeenCalledWith('testers-guild-checklists', { completed: ['item1'] });
+    expect(window.NVAppStorage.safeSaveJson).toHaveBeenCalledWith('testers-guild-checklists', { completed: ['item1'] });
     expect(htmlContainer.innerHTML).toContain('checklist');
   });
 });

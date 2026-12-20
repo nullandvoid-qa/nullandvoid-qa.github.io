@@ -1,13 +1,18 @@
-const _storage_safeShowToast = (typeof window !== 'undefined' && window.safeShowToast) ? window.safeShowToast : (typeof showToast === "function" ? showToast : () => {});
-const safeTranslate = typeof t === "function" ? t : (key) => key;
 const globalScope = typeof globalThis !== "undefined" ? globalThis : (typeof window !== "undefined" ? window : {});
-const getStoredProgressHelper = typeof globalScope.getStoredProgress === "function" ? globalScope.getStoredProgress : null;
-const persistProgressHelper = typeof globalScope.persistProgress === "function" ? globalScope.persistProgress : null;
 const getStoredItemHelper = typeof globalScope.getStoredItem === "function" ? globalScope.getStoredItem : null;
 const setStoredItemHelper = typeof globalScope.setStoredItem === "function" ? globalScope.setStoredItem : null;
 const removeStoredItemHelper = typeof globalScope.removeStoredItem === "function" ? globalScope.removeStoredItem : null;
 const loadJsonHelper = typeof globalScope.loadJson === "function" ? globalScope.loadJson : null;
 const saveJsonHelper = typeof globalScope.saveJson === "function" ? globalScope.saveJson : null;
+const ACCOUNT_DATA_KEYS = new Set([
+  "testers-guild-bookmarks",
+  "testers-guild-quizzes",
+  "testers-guild-checklists",
+  "testers-guild-unlocked-achievements",
+  "testers-guild-certificates",
+  "testers-guild-last-lesson",
+  "testers-guild-persona",
+]);
 
 const safeRun = (callback) => {
   try {
@@ -25,21 +30,6 @@ const validateProgress = typeof validateProgressData === "function" ? validatePr
   }
   return Object.values(data).every((value) => value && typeof value === "object" && typeof value.completedAt === "string");
 };
-const validateBookmarks = typeof validateBookmarksData === "function" ? validateBookmarksData : (data) => Array.isArray(data) && data.every((item) => typeof item === "string");
-const validateQuizzes = typeof validateQuizzesPassedData === "function" ? validateQuizzesPassedData : (data) => {
-  if (!data || typeof data !== "object" || Array.isArray(data)) {
-    return false;
-  }
-  return Object.values(data).every((value) => value && typeof value === "object" && typeof value.passedAt === "string" && typeof value.score === "number");
-};
-const validateChecklist = typeof window !== "undefined" && typeof window.validateChecklistState === "function"
-  ? window.validateChecklistState
-  : (data) => {
-      if (!data || typeof data !== "object" || Array.isArray(data)) {
-        return false;
-      }
-      return Object.values(data).every((item) => Array.isArray(item) && item.every((idx) => typeof idx === "number"));
-    };
 
 function normalizeProgressState(progressState) {
   if (!progressState || typeof progressState !== "object" || Array.isArray(progressState)) {
@@ -73,35 +63,19 @@ function normalizeQuizzesState(quizzesState) {
 
 function getAuthProgress() {
   const auth = typeof window !== "undefined" ? window.NVAuth : null;
-  if (!auth || !auth.isAuthenticated || typeof auth.getProgress !== "function") {
+  if (!auth || !auth.isAuthenticated || !auth.user || typeof auth.getProgress !== "function") {
     return null;
   }
 
-  const userProgress = auth.getProgress();
-  return userProgress && Object.keys(userProgress).length > 0 ? userProgress : null;
+  return auth.getProgress();
 }
 
 function loadProgress() {
   try {
     const authProgress = getAuthProgress();
-    if (authProgress && validateProgress(authProgress)) {
-      return normalizeProgressState(authProgress);
-    }
-
-    // Prefer an available getStoredProgress helper from the environment,
-    // fallback to requiring the local utils implementation when running in Node tests.
-    let stored = {};
-    if (typeof getStoredProgressHelper === "function") {
-      stored = getStoredProgressHelper(["testers-guild-progress", "tg-qaway-progress"], {});
-    } else {
-      try {
-        const utilsModule = require('./utils.js');
-        stored = utilsModule.getStoredProgress(["testers-guild-progress", "tg-qaway-progress"], {});
-      } catch (error) {
-        stored = {};
-      }
-    }
-    return normalizeProgressState(stored);
+    return authProgress && validateProgress(authProgress)
+      ? normalizeProgressState(authProgress)
+      : {};
   } catch (error) {
     return {};
   }
@@ -111,33 +85,19 @@ function saveProgress(progress) {
   const normalizedProgress = normalizeProgressState(progress);
   const auth = typeof window !== "undefined" ? window.NVAuth : null;
 
-  if (auth && auth.isAuthenticated && typeof auth.setProgress === "function") {
-    auth.setProgress(normalizedProgress);
+  if (!auth || !auth.isAuthenticated || !auth.user || typeof auth.setProgress !== "function") {
+    return false;
   }
-
-  // Use available persistProgress helper from environment or fallback to utils implementation
-  if (typeof persistProgressHelper === "function") {
-    persistProgressHelper(["testers-guild-progress"], normalizedProgress);
-  } else {
-    try {
-      const utilsModule = require('./utils.js');
-      if (utilsModule && typeof utilsModule.persistProgress === "function") {
-        utilsModule.persistProgress(["testers-guild-progress"], normalizedProgress);
-      }
-    } catch (error) {
-      // last resort: try to save as JSON into localStorage
-      try {
-        if (typeof localStorage !== "undefined") {
-          localStorage.setItem("testers-guild-progress", JSON.stringify(normalizedProgress));
-        }
-      } catch (storageError) {
-        // ignore
-      }
-    }
-  }
+  return auth.setProgress(normalizedProgress);
 }
 
 function safeGetStoredItem(key) {
+  if (ACCOUNT_DATA_KEYS.has(key)) {
+    const auth = typeof window !== "undefined" ? window.NVAuth : null;
+    return auth && auth.isAuthenticated && auth.user && typeof auth.getData === "function"
+      ? auth.getData(key, null)
+      : null;
+  }
   if (typeof window !== "undefined" && typeof window.getStoredItem === "function") {
     return safeGlobalFn(window.getStoredItem, key);
   }
@@ -153,6 +113,12 @@ function safeGetStoredItem(key) {
 }
 
 function safeSetStoredItem(key, value) {
+  if (ACCOUNT_DATA_KEYS.has(key)) {
+    const auth = typeof window !== "undefined" ? window.NVAuth : null;
+    return auth && auth.isAuthenticated && auth.user && typeof auth.setData === "function"
+      ? auth.setData(key, value)
+      : false;
+  }
   if (typeof window !== "undefined" && typeof window.setStoredItem === "function") {
     return safeGlobalFn(window.setStoredItem, key, value);
   }
@@ -168,6 +134,12 @@ function safeSetStoredItem(key, value) {
 }
 
 function safeRemoveStoredItem(key) {
+  if (ACCOUNT_DATA_KEYS.has(key)) {
+    const auth = typeof window !== "undefined" ? window.NVAuth : null;
+    return auth && auth.isAuthenticated && auth.user && typeof auth.removeData === "function"
+      ? auth.removeData(key)
+      : false;
+  }
   if (typeof window !== "undefined" && typeof window.removeStoredItem === "function") {
     return safeGlobalFn(window.removeStoredItem, key);
   }
@@ -183,6 +155,14 @@ function safeRemoveStoredItem(key) {
 }
 
 function safeLoadJson(key, fallback, validator) {
+  if (ACCOUNT_DATA_KEYS.has(key)) {
+    const auth = typeof window !== "undefined" ? window.NVAuth : null;
+    if (!auth || !auth.isAuthenticated || !auth.user || typeof auth.getData !== "function") {
+      return fallback;
+    }
+    const data = auth.getData(key, fallback);
+    return validator && !validator(data) ? fallback : data;
+  }
   if (typeof window !== "undefined" && typeof window.loadJson === "function") {
     return safeGlobalFn(window.loadJson, key, fallback, validator);
   }
@@ -206,6 +186,12 @@ function safeLoadJson(key, fallback, validator) {
 }
 
 function safeSaveJson(key, data) {
+  if (ACCOUNT_DATA_KEYS.has(key)) {
+    const auth = typeof window !== "undefined" ? window.NVAuth : null;
+    return auth && auth.isAuthenticated && auth.user && typeof auth.setData === "function"
+      ? auth.setData(key, data)
+      : false;
+  }
   if (typeof saveJsonHelper === "function") {
     return safeGlobalFn(saveJsonHelper, key, data);
   }
@@ -224,91 +210,6 @@ function saveLastLesson(id) {
   safeSetStoredItem("testers-guild-last-lesson", id);
 }
 
-function exportProgressToFile(progress, bookmarks, quizzesPassed, checklistState) {
-  try {
-    const payload = {
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      progress,
-      bookmarks,
-      quizzesPassed,
-      checklists: checklistState,
-    };
-    const blob = new Blob([JSON.stringify(payload, null, 2)], {
-      type: "application/json",
-    });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "nullandvoid-qa-progress.json";
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
-    URL.revokeObjectURL(url);
-    _storage_safeShowToast(safeTranslate("toast.exportProgressSuccess"));
-  } catch (error) {
-    console.error(error);
-    _storage_safeShowToast(safeTranslate("toast.exportProgressFail"));
-  }
-}
-
-function isValidImportedPayload(payload) {
-  if (typeof payload !== "object" || payload === null) {
-    return false;
-  }
-
-  const hasProgress = payload.progress === undefined || validateProgress(payload.progress);
-  const hasBookmarks = payload.bookmarks === undefined || validateBookmarks(payload.bookmarks);
-  const hasQuizzes = payload.quizzesPassed === undefined || validateQuizzes(payload.quizzesPassed);
-  const hasChecklist = payload.checklists === undefined || validateChecklist(payload.checklists);
-
-  return hasProgress && hasBookmarks && hasQuizzes && hasChecklist;
-}
-
-async function readImportedFileText(file) {
-  if (!file) {
-    return "";
-  }
-
-  if (typeof file.text === "function") {
-    return file.text();
-  }
-
-  if (typeof FileReader === "function") {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : "");
-      reader.onerror = () => reject(reader.error || new Error("Unable to read file"));
-      reader.readAsText(file);
-    });
-  }
-
-  return typeof file === "string" ? file : "";
-}
-
-async function importProgressFromFile(file) {
-  try {
-    const text = await readImportedFileText(file);
-    const payload = JSON.parse(text);
-
-    if (!isValidImportedPayload(payload)) {
-      _storage_safeShowToast(safeTranslate("toast.invalidProgressFile"));
-      return null;
-    }
-
-    return {
-      progress: normalizeProgressState(payload.progress),
-      bookmarks: normalizeBookmarksState(payload.bookmarks),
-      quizzesPassed: normalizeQuizzesState(payload.quizzesPassed),
-      checklistState: payload.checklists,
-    };
-  } catch (error) {
-    console.error(error);
-    _storage_safeShowToast(safeTranslate("toast.importProgressFail"));
-    return null;
-  }
-}
-
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     normalizeProgressState,
@@ -317,9 +218,6 @@ if (typeof module !== "undefined" && module.exports) {
     loadProgress,
     saveProgress,
     saveLastLesson,
-    exportProgressToFile,
-    isValidImportedPayload,
-    importProgressFromFile,
     safeGetStoredItem,
     safeSetStoredItem,
     safeRemoveStoredItem,
@@ -338,9 +236,7 @@ if (typeof window !== "undefined") {
     window.NVAppStorage.loadProgress = loadProgress;
     window.NVAppStorage.saveProgress = saveProgress;
     window.NVAppStorage.saveLastLesson = saveLastLesson;
-    window.NVAppStorage.exportProgressToFile = exportProgressToFile;
-    window.NVAppStorage.importProgressFromFile = importProgressFromFile;
-    window.NVAppStorage.isValidImportedPayload = isValidImportedPayload;
+    window.NVAppStorage.safeLoadJson = safeLoadJson;
     window.NVAppStorage.safeGetStoredItem = safeGetStoredItem;
     window.NVAppStorage.safeSetStoredItem = safeSetStoredItem;
     window.NVAppStorage.safeRemoveStoredItem = safeRemoveStoredItem;

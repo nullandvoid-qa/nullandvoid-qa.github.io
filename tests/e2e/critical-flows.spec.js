@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 
 test.describe('E2E Critical User Flows', () => {
   test('searches content, opens a lesson, bookmarks it, and verifies dashboard state', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
 
@@ -10,16 +11,12 @@ test.describe('E2E Critical User Flows', () => {
     await expect(searchInput).toBeVisible();
 
     await searchInput.fill('qa');
-    await page.evaluate(() => {
-      if (typeof window.handleSearch === 'function') {
-        window.handleSearch('qa');
-      }
-    });
 
     const firstResult = page.locator('#search-results .search-result-item').first();
     await expect(firstResult).toBeVisible();
     await firstResult.click();
 
+    await expect(page.locator('#view-lesson')).toHaveClass(/active/);
     await expect(page.locator('#lesson-detail')).toBeVisible();
     await expect(page.locator('#lesson-detail')).toContainText(/QA|qa|Testes Básicos|Basic Testing/i);
 
@@ -41,11 +38,11 @@ test.describe('E2E Critical User Flows', () => {
     }, null, { timeout: 10000 });
     await expect(completeButton).toContainText(/Marcar como não concluída|Mark as incomplete/i);
 
-    await page.locator('[data-nav="dashboard"]').click();
+    await page.locator('footer .footer-links a[data-nav="dashboard"]').click();
     await expect(page.locator('#view-dashboard')).toHaveClass(/active/);
 
     await expect(page.locator('#dashboard-bookmarks')).toBeVisible();
-    await expect(page.locator('#dashboard-bookmarks')).toContainText(/Testes Básicos|Basic Testing|qa/i);
+    await expect(page.locator('#dashboard-bookmarks')).toContainText(/Iniciação da Guilda|Basic Testing|qa/i);
     await expect(page.locator('#dashboard-certificates')).toBeVisible();
     await expect(page.locator('#dashboard-certificates')).toHaveAttribute('id', 'dashboard-certificates');
   });

@@ -4,8 +4,6 @@ describe('app.js track loading fallback', () => {
       <div id="view-home"></div>
       <div id="view-lesson"></div>
       <button id="btn-reset-progress"></button>
-      <button id="btn-export-progress"></button>
-      <input id="progress-import-input" />
     `;
 
     global.getElementById = (id) => document.getElementById(id);

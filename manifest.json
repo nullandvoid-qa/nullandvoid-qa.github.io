@@ -1,7 +1,7 @@
 {
   "name": "Null and Void QA Course",
   "short_name": "Null and Void",
-  "description": "Free QA training from zero to senior in EN + PT-BR. Tracks, lessons, labs, quizzes, and certificates.",
+  "description": "Free, practical QA course in EN + PT-BR. Learning paths, lessons, labs, quizzes, and certificates.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -105,13 +105,21 @@
     }
 
     const escapeHtml = window.escapeHtml || safeEscapeHtml;
+    const isEnglish = state.lang === 'en';
+    const itemName = (item, index) => (isEnglish && item.nameEn) || item.name || item.id || `Example ${index + 1}`;
     menu.innerHTML = examples
-      .map((item, index) => `<button type="button" class="sandbox-item" data-index="${index}">${escapeHtml(item.name || item.id || `Example ${index + 1}`)}</button>`)
+      .map((item, index) => `<button type="button" class="sandbox-item" data-index="${index}" aria-pressed="false">${escapeHtml(itemName(item, index))}</button>`)
       .join('');
 
     const renderExample = (index) => {
-      const item = examples[index] || examples[0];
-      example.innerHTML = `<pre class="sandbox-example-code">${escapeHtml(item.code || '')}</pre>`;
+      const safeIndex = examples[index] ? index : 0;
+      const item = examples[safeIndex];
+      example.innerHTML = `<pre class="sandbox-example-code" tabindex="0">${escapeHtml(item.code || '')}</pre>`;
+      menu.querySelectorAll('.sandbox-item').forEach((btn) => {
+        const active = Number(btn.dataset.index) === safeIndex;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
     };
 
     menu.querySelectorAll('.sandbox-item').forEach((btn) => {
@@ -127,22 +135,7 @@
     if (typeof window !== 'undefined' && window.NVAppStorage?.safeSaveJson) {
       return window.NVAppStorage.safeSaveJson('testers-guild-quizzes', quizzesPassed);
     }
-    if (typeof window !== 'undefined' && typeof window.saveJson === 'function') {
-      try { window.saveJson('testers-guild-quizzes', quizzesPassed); return; } catch (e) { /* ignore */ }
-    }
-    if (typeof saveJson === 'function') {
-      try { saveJson('testers-guild-quizzes', quizzesPassed); return; } catch (e) { /* ignore */ }
-    }
-    if (typeof window !== 'undefined' && typeof window.setStoredItem === 'function') {
-      try { window.setStoredItem('testers-guild-quizzes', JSON.stringify(quizzesPassed)); return; } catch (e) { /* ignore */ }
-    }
-    try {
-      if (typeof localStorage !== 'undefined') {
-        localStorage.setItem('testers-guild-quizzes', JSON.stringify(quizzesPassed));
-      }
-    } catch (e) {
-      // ignore
-    }
+    return false;
   }
 
   function renderQuiz(trackId) {
@@ -157,6 +150,12 @@
     const langKey = getLangKey();
     const quizzes = helpers.quizzes || {};
     const quizData = quizzes[trackId]?.[langKey] || quizzes[trackId]?.pt;
+    const localizedForCrumb = typeof helpers.localizedTrack === 'function' ? helpers.localizedTrack(track) : track;
+    const crumb = document.getElementById('quiz-breadcrumb');
+    if (crumb) {
+      const crumbTitle = localizedForCrumb?.title || track.title || '';
+      crumb.textContent = typeof helpers.normalizeTextLabel === 'function' ? helpers.normalizeTextLabel(crumbTitle) : crumbTitle;
+    }
     if (!quizData) {
       container.innerHTML = window.NVViewHelpers.buildEmptyStateHtml(
         state.lang === 'en' ? 'No quiz available for this track yet.' : 'Nenhum quiz disponível para esta trilha ainda.',
@@ -169,11 +168,11 @@
     const lt = helpers.localizedTrack(track);
     const alreadyPassed = !!(state.quizzesPassed || {})[trackId];
 
-    const bc = document.getElementById('quiz-breadcrumb');
-    if (bc) bc.textContent = lt.title || '';
+    const quizIconName = typeof helpers.getTrackIcon === 'function' ? helpers.getTrackIcon(lt) : null;
+    const quizIconHtml = quizIconName && window.NVIcons?.get ? window.NVIcons.get(quizIconName, 'track-icon-svg', '28') : '';
 
     container.innerHTML = buildTrackQuizHtml(
-      { ...track, icon: track.icon },
+      { ...track, icon: track.icon, iconHtml: quizIconHtml },
       quizData,
       { alreadyPassed },
       state.lang,

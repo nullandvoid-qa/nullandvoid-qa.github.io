@@ -34,20 +34,6 @@
     if (typeof window !== 'undefined' && window.NVAppStorage?.safeLoadJson) {
       try { return window.NVAppStorage.safeLoadJson(key, fallback, validator); } catch (e) { return fallback; }
     }
-    if (typeof window !== 'undefined' && typeof window.loadJson === 'function') {
-      try { return window.loadJson(key, fallback, validator); } catch (e) { return fallback; }
-    }
-    try {
-      if (typeof localStorage !== 'undefined') {
-        const raw = localStorage.getItem(key);
-        if (raw === null) return fallback;
-        const data = JSON.parse(raw);
-        if (validator && !validator(data)) return fallback;
-        return data;
-      }
-    } catch (e) {
-      // ignore
-    }
     return fallback;
   }
 
@@ -63,7 +49,7 @@
     const unlocked = getStoredAchievements();
     if (typeof window.NVViewHelpers?.buildAchievementsHtml === 'function') {
       grid.innerHTML = window.NVViewHelpers.buildAchievementsHtml(
-        state.achievementsList || [],
+        state.achievementsList || window.TG_ACHIEVEMENTS || [],
         unlocked,
         state.lang,
         window.escapeHtml,
@@ -84,6 +70,11 @@
     const achievementsGrid = document.getElementById("achievements-grid");
     const bmSection = document.getElementById("dashboard-bookmarks");
     const certSection = document.getElementById("dashboard-certificates");
+    const syncNotice = document.getElementById("dashboard-sync-notice");
+
+    if (syncNotice) {
+      syncNotice.hidden = Boolean(window.NVAuth?.isAuthenticated);
+    }
 
     if (statsEl && window.NVViewHelpers?.buildDashboardSkeletonHtml) {
       statsEl.innerHTML = window.NVViewHelpers.buildDashboardSkeletonHtml();
@@ -138,11 +129,18 @@
     const global = typeof helpers.getGlobalProgress === 'function'
       ? helpers.getGlobalProgress()
       : { done: 0, total: 0, pct: 0 };
-    const passedCount = Object.keys(state.quizzesPassed || {}).length;
+    // Only count quizzes that belong to a path the course actually offers.
+    const quizTrackIds = (Array.isArray(state.tracks) ? state.tracks : [])
+      .filter((tr) => tr && helpers.quizzes && helpers.quizzes[tr.id])
+      .map((tr) => tr.id);
+    const passedCount = quizTrackIds.length
+      ? quizTrackIds.filter((id) => (state.quizzesPassed || {})[id]).length
+      : Object.keys(state.quizzesPassed || {}).length;
+    const quizTotal = quizTrackIds.length || undefined;
 
     if (statsEl && window.NVViewHelpers?.buildDashboardStatsHtml) {
       statsEl.innerHTML = window.NVViewHelpers.buildDashboardStatsHtml(
-        { ...global, passedCount },
+        { ...global, passedCount, quizTotal },
         t("price", "Price"),
         t,
         t,
@@ -181,8 +179,9 @@
           certificatesSection: certSection,
         },
         {
-          achievementsList: state.achievementsList,
+          achievementsList: state.achievementsList || window.TG_ACHIEVEMENTS || [],
           unlocked,
+          localizedTrack: helpers.localizedTrack,
           bookmarks: state.bookmarks,
           findLesson: helpers.findLesson,
           icons: window.NVIcons,

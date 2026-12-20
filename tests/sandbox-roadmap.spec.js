@@ -18,8 +18,13 @@ test.describe('Sandbox and Roadmap details', () => {
     const menuCount = await page.locator('#sandbox-menu .sandbox-item').count();
     expect(menuCount).toBeGreaterThan(0);
 
-    await page.evaluate(() => document.querySelector('#sandbox-menu .sandbox-item')?.click());
-    await page.waitForTimeout(200);
+    const items = page.locator('#sandbox-menu .sandbox-item');
+    await expect(items.first()).toHaveAttribute('aria-pressed', 'true');
+    if (menuCount > 1) {
+      await items.nth(1).click();
+      await expect(items.nth(0)).toHaveAttribute('aria-pressed', 'false');
+      await expect(items.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    }
     const exampleText = await page.locator('#sandbox-example').innerText();
     expect(exampleText.length).toBeGreaterThan(0);
   });

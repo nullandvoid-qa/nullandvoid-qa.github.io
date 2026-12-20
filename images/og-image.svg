@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" rx="36" fill="#111111"/>
-  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#1a1a1a" stroke="#00e5ff" stroke-width="3"/>
-  <text x="92" y="220" fill="#00e5ff" font-family="Segoe UI, Arial, sans-serif" font-size="40" font-weight="700">Null and Void</text>
-  <text x="92" y="292" fill="#f0f0f0" font-family="Segoe UI, Arial, sans-serif" font-size="78" font-weight="800">QA Course</text>
-  <text x="92" y="368" fill="#9a9a9a" font-family="Segoe UI, Arial, sans-serif" font-size="28">Formação gratuita do zero ao sênior com trilhas, labs e certificados.</text>
-  <rect x="92" y="420" width="260" height="56" rx="28" fill="#00e5ff"/>
-  <text x="222" y="458" fill="#111111" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle">Começar agora</text>
+  <rect width="1200" height="630" fill="#111a16"/>
+  <rect x="40" y="40" width="1120" height="550" rx="32" fill="#12261f" stroke="#2c4337" stroke-width="2"/>
+  <rect x="1010" y="78" width="96" height="96" rx="26" fill="none" stroke="#a7d42a" stroke-width="2" opacity=".6" transform="rotate(12 1058 126)"/>
+  <circle cx="98" cy="118" r="7" fill="#c7f36b"/>
+  <text x="120" y="126" fill="#c7f36b" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="22" letter-spacing="3">FREE FOREVER · ENGLISH + PORTUGUÊS</text>
+  <text x="88" y="268" fill="#f5f8f3" font-family="Manrope, Inter, 'Segoe UI', Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-4">Learn QA by</text>
+  <text x="88" y="380" fill="#a7d42a" font-family="Manrope, Inter, 'Segoe UI', Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-4">doing the work.</text>
+  <text x="90" y="452" fill="#b5c1b9" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="30">Learning paths, labs, quizzes and certificates — no paywall.</text>
+  <text x="90" y="540" fill="#f5f8f3" font-family="Manrope, Inter, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="800">Null and Void</text>
+  <text x="300" y="540" fill="#c7f36b" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="20" letter-spacing="3">QA COURSE</text>
 </svg>

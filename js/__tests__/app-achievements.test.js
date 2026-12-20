@@ -1,5 +1,8 @@
 describe('app-achievements storage and rendering', () => {
+  let accountData;
+
   beforeEach(() => {
+    accountData = {};
     document.body.innerHTML = '<div id="achievements-grid"></div>';
     window.NVApp = {
       state: {
@@ -21,8 +24,13 @@ describe('app-achievements storage and rendering', () => {
     window.NVViewHelpers = { buildAchievementsHtml: jest.fn((achievements, unlocked) => `html:${unlocked.join(',')}`) };
     window.showToast = jest.fn();
     window.t = (key, fallback) => fallback;
-    window.setStoredItem = jest.fn((key, value) => localStorage.setItem(key, value));
-    window.getStoredItem = jest.fn((key) => localStorage.getItem(key));
+    window.NVAppStorage = {
+      safeLoadJson: jest.fn((key, fallback) => accountData[key] ?? fallback),
+      safeSaveJson: jest.fn((key, data) => {
+        accountData[key] = data;
+        return true;
+      }),
+    };
 
     localStorage.clear();
     jest.resetModules();
@@ -35,18 +43,17 @@ describe('app-achievements storage and rendering', () => {
     delete window.NVViewHelpers;
     delete window.showToast;
     delete window.t;
-    delete window.setStoredItem;
-    delete window.getStoredItem;
     delete window.NVAppStorage;
+    delete window.TG_ROADMAPS;
     delete window.NVAppAchievements;
     delete window.checkAchievements;
     delete window.renderAchievements;
   });
 
-  test('checkAchievements saves unlocked achievement IDs using helper storage', () => {
+  test('checkAchievements saves unlocked achievement IDs to authenticated account storage', () => {
     const unlocked = window.checkAchievements();
 
-    expect(window.setStoredItem).toHaveBeenCalledWith('testers-guild-unlocked-achievements', JSON.stringify(unlocked));
+    expect(window.NVAppStorage.safeSaveJson).toHaveBeenCalledWith('testers-guild-unlocked-achievements', unlocked);
     expect(unlocked).toContain('first_lesson');
     expect(unlocked).toContain('bookworm');
     expect(window.showToast).toHaveBeenCalled();
@@ -61,13 +68,45 @@ describe('app-achievements storage and rendering', () => {
     const unlocked = window.checkAchievements();
 
     expect(window.NVAppStorage.safeSaveJson).toHaveBeenCalledWith('testers-guild-unlocked-achievements', unlocked);
-    expect(window.setStoredItem).not.toHaveBeenCalled();
+    expect(localStorage.getItem('testers-guild-unlocked-achievements')).toBeNull();
     expect(unlocked).toContain('first_lesson');
     expect(unlocked).toContain('bookworm');
   });
 
+  test('counts only current path quizzes when unlocking all quizzes', () => {
+    window.NVApp.helpers.quizzes = { starter: {}, web: {} };
+    window.NVApp.state.quizzesPassed = {
+      starter: { passedAt: '2026-01-01T00:00:00Z' },
+      archived: { passedAt: '2026-01-01T00:00:00Z' },
+    };
+    window.NVApp.helpers.getGlobalProgress.mockReturnValue({ done: 0, total: 10, pct: 0 });
+    window.NVApp.helpers.getTrackProgress.mockReturnValue({ pct: 0 });
+
+    expect(window.checkAchievements()).not.toContain('all_quizzes');
+
+    window.NVApp.state.quizzesPassed.web = { passedAt: '2026-01-02T00:00:00Z' };
+    expect(window.checkAchievements()).toContain('all_quizzes');
+  });
+
+  test('uses the available route steps and catalogue size for achievements', () => {
+    window.TG_ROADMAPS = {
+      beginner: { pt: { steps: [{ trackId: 'starter' }, { trackId: 'web' }] } },
+    };
+    window.NVApp.helpers.getGlobalProgress.mockReturnValue({ done: 10, total: 10, pct: 100 });
+    window.NVApp.helpers.getTrackProgress.mockImplementation((track) => ({
+      pct: track.id === 'starter' ? 100 : 0,
+    }));
+
+    const partial = window.checkAchievements();
+    expect(partial).toContain('fifty_lessons');
+    expect(partial).not.toContain('recruit_route');
+
+    window.NVApp.helpers.getTrackProgress.mockReturnValue({ pct: 100 });
+    expect(window.checkAchievements()).toContain('recruit_route');
+  });
+
   test('renderAchievements reads unlocked achievements from storage and renders fallback HTML', () => {
-    localStorage.setItem('testers-guild-unlocked-achievements', JSON.stringify(['first_lesson']));
+    accountData['testers-guild-unlocked-achievements'] = ['first_lesson'];
 
     window.NVAppAchievements.renderAchievements();
 

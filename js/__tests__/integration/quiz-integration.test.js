@@ -2,6 +2,17 @@ beforeEach(() => {
   // Clean environment
   jest.resetModules();
   localStorage.clear();
+  const accountData = {};
+  window.NVAuth = {
+    isAuthenticated: true,
+    user: { id: 'quiz-test-user' },
+    getData: (key, fallback) => accountData[key] ?? fallback,
+    setData: jest.fn((key, value) => {
+      accountData[key] = value;
+      return true;
+    }),
+  };
+  require('../../app-storage.js');
   document.body.innerHTML = '<div id="quiz-breadcrumb"></div><div id="quiz-content"></div>';
   if (typeof window === 'undefined') global.window = {};
   window.NVApp = window.NVApp || {};
@@ -45,7 +56,7 @@ beforeEach(() => {
   window.setStoredItem = jest.fn((key, value) => localStorage.setItem(key, value));
 });
 
-test('renderQuiz persists quiz pass to localStorage and state', () => {
+test('renderQuiz persists quiz pass to authenticated account data and state', () => {
   // load app-content which defines renderQuiz
   require('../../app-content.js');
 
@@ -57,12 +68,10 @@ test('renderQuiz persists quiz pass to localStorage and state', () => {
   expect(submit).not.toBeNull();
   submit.click();
 
-  // assert localStorage and state updated via helper storage path
-  const stored = JSON.parse(localStorage.getItem('testers-guild-quizzes') || '{}');
+  // assert account data and state updated via the account storage path
+  const stored = window.NVAuth.getData('testers-guild-quizzes', {});
   expect(stored['track-1']).toBeDefined();
   expect(window.NVApp.state.quizzesPassed['track-1']).toBeDefined();
-  expect(window.setStoredItem).toHaveBeenCalledWith(
-    'testers-guild-quizzes',
-    JSON.stringify(window.NVApp.state.quizzesPassed),
-  );
+  expect(window.NVAuth.setData).toHaveBeenCalledWith('testers-guild-quizzes', window.NVApp.state.quizzesPassed);
+  expect(localStorage.getItem('testers-guild-quizzes')).toBeNull();
 });

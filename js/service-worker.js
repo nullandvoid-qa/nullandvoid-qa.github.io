@@ -6,7 +6,7 @@
  * @global clients
  */
 
-const CACHE_VERSION = "v1.0.16";
+const CACHE_VERSION = "v1.0.18";
 const CACHE_NAME = `nullandvoid-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `nullandvoid-runtime-${CACHE_VERSION}`;
 
@@ -31,7 +31,8 @@ function shouldServeOfflinePage(request) {
 async function createOfflinePageResponse() {
   let texts = null;
   try {
-    const res = await fetch('/data/translations-pt.json');
+    // This runs while offline, so read the copy saved at install time first.
+    const res = (await caches.match('/data/translations-pt.json')) || (await fetch('/data/translations-pt.json'));
     if (res && res.ok) {
       const json = await res.json();
       // expected shape: { offline: { title, heading, message, cta, lang } }
@@ -95,43 +96,79 @@ function escapeHtml(s) {
     .replace(/'/g, '&#39;');
 }
 
-// Assets to cache on install
+// Assets to cache on install: everything index.html and verify.html load from
+// this site, so the course opens without a connection after the first visit.
 const CRITICAL_ASSETS = [
   "/",
   "/index.html",
   "/verify.html",
+  "/manifest.json",
   "/css/styles.css",
-  "/js/app.js",
-  "/js/icons.js",
+  "/css/redesign.css",
+  "/books/",
+  "/images/favicon.svg",
+  "/images/apple-touch-icon.svg",
+  "/images/icon-192x192.svg",
+  "/images/icon-96x96.svg",
+  "/images/icon-512x512.svg",
+  "/certificate/render.js",
   "/js/utils.js",
+  "/js/app-storage.js",
+  "/js/app-i18n.js",
+  "/js/app-navigation.js",
+  "/js/app-bootstrap.js",
+  "/js/view-helpers.js",
+  "/js/lesson-renderers.js",
+  "/js/lesson-content.js",
+  "/js/icons.js",
+  "/js/certificates.js",
   "/js/i18n.js",
   "/js/auth.js",
-  "/js/certificates.js",
+  "/js/app-ui.js",
+  "/js/app-settings.js",
+  "/js/app-achievements.js",
+  "/js/app-content.js",
+  "/js/app-search.js",
+  "/js/app-bookmarks.js",
+  "/js/app-home.js",
+  "/js/app-track.js",
+  "/js/app-tracks.js",
+  "/js/app.js",
+  "/js/app-init.js",
+  "/js/app-lesson.js",
+  "/js/app-dashboard.js",
   "/data/tracks.js",
-  "/data/quizzes.js",
-  "/data/checklists.js",
-  "/data/glossary.js",
-  "/data/achievements.js",
-  "/data/labs.js",
-  "/data/lesson-enrichment.js",
   "/data/translations-en.js",
+  "/data/translations-pt.json",
+  "/data/nav-items.js",
+  "/data/lesson-enrichment.js",
+  "/data/quizzes.js",
   "/data/lesson-quizzes.js",
+  "/data/checklists.js",
+  "/data/labs.js",
+  "/data/achievements.js",
+  "/data/glossary.js",
   "/data/performance-track.js",
+  "/data/daily-challenges.js",
   "/data/mentorship.js",
   "/data/mobile-labs.js",
-  "/data/daily-challenges.js",
+  "/data/cert-secret.js",
 ];
 
 
 // Install: cache critical assets
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(CRITICAL_ASSETS).catch((err) => {
-        console.warn("[SW] Some assets failed to cache (normal):", err);
-        // Don't fail install if some assets can't be cached
-      });
-    })
+    caches.open(CACHE_NAME).then((cache) =>
+      // One file at a time: a single missing file must not leave the cache empty.
+      Promise.all(
+        CRITICAL_ASSETS.map((asset) =>
+          cache.add(asset).catch((err) => {
+            console.warn("[SW] Could not cache", asset, err);
+          })
+        )
+      )
+    )
   );
 });
 
@@ -194,7 +231,7 @@ self.addEventListener("fetch", (event) => {
  */
 async function cacheFirst(request) {
   try {
-    const cached = await caches.match(request);
+    const cached = (await caches.match(request)) || (await caches.match(request, { ignoreSearch: true }));
     if (cached) {
       return cached;
     }
@@ -239,7 +276,7 @@ async function networkFirst(request) {
     return response;
   } catch (error) {
     console.warn("[SW] Network request failed:", error);
-    const cached = await caches.match(request);
+    const cached = (await caches.match(request)) || (await caches.match(request, { ignoreSearch: true }));
     if (cached) {
       return cached;
     }
@@ -267,8 +304,8 @@ self.addEventListener("push", (event) => {
   const title = "Null and Void";
   const options = {
     body: event.data ? event.data.text() : "Conteúdo novo disponível",
-    icon: "/data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect fill='%2310b981' width='192' height='192'/><text x='96' y='120' font-size='80' font-weight='bold' fill='white' text-anchor='middle'>🎓</text></svg>",
-    badge: "/data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'><rect fill='%2310b981' width='96' height='96'/><text x='48' y='65' font-size='40' text-anchor='middle'>🎓</text></svg>"
+    icon: "/images/icon-192x192.svg",
+    badge: "/images/icon-96x96.svg"
   };
 
   event.waitUntil(self.registration.showNotification(title, options));
@@ -282,7 +319,8 @@ self.addEventListener("notificationclick", (event) => {
     clients.matchAll({ type: "window" }).then((clientList) => {
       // Check if app is already open
       for (const client of clientList) {
-        if (client.url === "/" && "focus" in client) {
+        // client.url is absolute, so compare it with this site's address.
+        if (new URL(client.url).origin === self.location.origin && "focus" in client) {
           return client.focus();
         }
       }

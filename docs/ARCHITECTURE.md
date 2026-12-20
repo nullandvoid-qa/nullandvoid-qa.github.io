@@ -10,7 +10,7 @@ The Null and Void QA Course is a single-page application (SPA) built with vanill
 - **Build Tools:** None (direct browser execution)
 - **Testing:** Jest with jsdom environment
 - **Code Quality:** ESLint, Stylelint, HTMLHint
-- **Storage:** localStorage for user progress and preferences
+- **Storage:** Google-account-scoped user data and local display preferences
 - **Internationalization:** Custom i18n system supporting Portuguese (PT) and English (EN)
 
 ## Project Structure
@@ -52,7 +52,7 @@ The application follows a unidirectional data flow pattern:
 2. **State Management:** Application state is maintained in global variables
 3. **User Interaction:** User actions trigger state updates
 4. **Re-rendering:** State changes trigger view re-renders
-5. **Persistence:** State is persisted to localStorage
+5. **Persistence:** Course state is saved only for authenticated Google users; display preferences remain local
 
 ### Global State Variables
 
@@ -78,16 +78,14 @@ let homeFilter = "all";             // Home filter state
 
 ### Storage System
 
-The application uses localStorage with a migration system for legacy keys:
+Course state uses a per-Google-user browser store; guest progress is kept only in memory. This is not cross-device cloud sync. Language and theme preferences remain in localStorage.
 
-- **Storage Keys:** Defined as constants with `STORAGE_` prefix
-- **Migration:** Supports legacy key names for backward compatibility
+- **Account data:** Course-state keys are routed through `NVAuth` and are not read from legacy guest cache keys
+- **Preferences:** Language and theme are stored locally
 - **Functions:**
   - `getStorage(key, legacyKey)` - Retrieve with fallback
   - `loadJson(key, fallback)` - Parse JSON safely
-  - `saveJson(key, data)` - Save as JSON
-  - `loadProgress()` - Load user progress
-  - `saveProgress()` - Save user progress
+  - `loadProgress()` / `saveProgress()` - Load and save only for an authenticated Google user
 
 ## Internationalization (i18n)
 
@@ -416,7 +414,8 @@ All scripts use `defer` attribute for non-blocking loading:
 
 - **Global Variables:** Content loaded as window globals
 - **Lazy Loading:** Could be implemented for large data files
-- **Caching:** localStorage caches user progress
+- **Course state:** saved for the authenticated Google user only; no guest progress cache
+- **Static assets:** service worker caching is separate from course-state persistence
 
 ### Project documentation
 
@@ -449,17 +448,17 @@ All external links include `rel="noopener noreferrer"`:
 <a href="https://example.com" target="_blank" rel="noopener noreferrer">
 ```
 
-### localStorage Validation
+### Browser Storage Validation
 
-Data loaded from localStorage should be validated (currently basic try-catch).
+Account-scoped course data and local preferences should be validated when read.
 
 ### Certificate Verification
 
-The current MVP stores issued certificates in the browser's `localStorage`
-under `testers-guild-certificates`. The verification page reads this collection
-and accepts only certificates available in the same browser context. This is
-adequate for local demo and MVP verification, but not as a public credential
-registry.
+The current MVP stores issued certificates in the signed-in user's browser
+data under `testers-guild-certificates`. The verification page reads this
+collection and accepts only certificates available in the same browser context.
+This is adequate for local demo and MVP verification, but not as a public
+credential registry.
 
 Before adding cross-device verification, define a versioned certificate
 schema and a signed verification code. The production implementation should:
@@ -543,7 +542,6 @@ No environment variables needed - all configuration in JavaScript files.
 
 ### Features
 
-- **Export/Import:** Allow users to export/import progress
 - **Real-time Sync:** Consider backend for progress synchronization
 - **Collaboration:** Add features for collaborative learning
 
@@ -584,7 +582,6 @@ function t(key) {
 - [Contributing Guide](../CONTRIBUTING.md)
 - [Code of Conduct](../CODE_OF_CONDUCT.md)
 - [Security Policy](../SECURITY.md)
-- [Analysis Report](../analysis-report.md)
 
 ## Contact
 

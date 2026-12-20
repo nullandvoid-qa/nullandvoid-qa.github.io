@@ -224,7 +224,7 @@ describe('view helpers', () => {
   test('renderContinueBanner renders a richer resume card with a primary action', () => {
     const { renderContinueBanner } = require('../view-helpers.js');
 
-    localStorage.setItem('resume-test', 'lesson-1');
+    window.NVAppStorage = { safeGetStoredItem: jest.fn(() => 'lesson-1') };
     const banner = { classList: { add: jest.fn(), remove: jest.fn() }, innerHTML: '' };
     const navigate = jest.fn();
     const findLesson = jest.fn(() => ({
@@ -253,7 +253,7 @@ describe('view helpers', () => {
   test('renderContinueBanner announces progress updates to assistive technologies', () => {
     const { renderContinueBanner } = require('../view-helpers.js');
 
-    localStorage.setItem('resume-test', 'lesson-1');
+    window.NVAppStorage = { safeGetStoredItem: jest.fn(() => 'lesson-1') };
     const banner = {
       classList: { add: jest.fn(), remove: jest.fn() },
       innerHTML: '',
@@ -521,7 +521,7 @@ describe('view helpers', () => {
 
     expect(html).toContain('cert-preview');
     expect(html).toContain('Exemplo');
-    expect(html).toContain('CERTIFICADO DE CONCLUSAO');
+    expect(html).toContain('CERTIFICADO DE CONCLUSÃO');
   });
 
   test('buildDashboardCertificatesSectionHtml renders empty state when no completed tracks exist', () => {

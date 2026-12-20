@@ -2,10 +2,12 @@ const { test, expect } = require('@playwright/test');
 
 test.describe('Regression: Bookmark flow', () => {
   test('favorite a lesson from books and see it in dashboard', async ({ page }) => {
-    // Simulate a bookmarked lesson by setting localStorage before page load,
-    // then navigate to the dashboard and assert the bookmarks container exists.
+    // Restore a Google session and its account-scoped bookmark data before load.
     await page.addInitScript(() => {
-      try { localStorage.setItem('testers-guild-bookmarks', JSON.stringify(['l1'])); } catch (e) {}
+      localStorage.setItem('nv_auth_user', JSON.stringify({ id: 'bookmark-user', name: 'Learner' }));
+      localStorage.setItem('nv_bookmark-user_data', JSON.stringify({
+        'testers-guild-bookmarks': ['l1'],
+      }));
     });
 
     await page.goto('/');

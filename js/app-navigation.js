@@ -23,9 +23,81 @@ function setStateProp(key, value) {
 const safeT = typeof window !== 'undefined' && typeof window.t === 'function' ? window.t : (k, f) => f || k;
 const _nav_safeShowToast = (typeof window !== 'undefined' && window.safeShowToast) ? window.safeShowToast : (typeof window !== 'undefined' && typeof window.showToast === 'function' ? window.showToast : () => {});
 
-async function navigate(view, params = {}) {
+// ── Address bar / history support ────────────────────────────────────────────
+// Every view gets its own address (#/tracks, #/lesson/l1, ...) so the browser's
+// back and forward buttons work and a page can be bookmarked or shared.
+const ROUTE_VIEWS = ['home', 'tracks', 'roadmap', 'glossary', 'labs', 'sandbox', 'dashboard', 'track', 'lesson', 'quiz'];
+let historyInitialised = false;
+
+function buildRouteHash(view, params) {
+  const safe = params && typeof params === 'object' ? params : {};
+  if (view === 'lesson') return safe.lessonId ? '#/lesson/' + encodeURIComponent(safe.lessonId) : '';
+  if (view === 'track') return safe.trackId ? '#/track/' + encodeURIComponent(safe.trackId) : '';
+  if (view === 'quiz') return safe.trackId ? '#/quiz/' + encodeURIComponent(safe.trackId) : '';
+  if (!view || view === 'home' || !ROUTE_VIEWS.includes(view)) return '';
+  return '#/' + view;
+}
+
+function parseRouteHash(hash) {
+  const match = String(hash || '').match(/^#\/([a-z]+)(?:\/([^/]+))?\/?$/);
+  if (!match || !ROUTE_VIEWS.includes(match[1])) return null;
+  const view = match[1];
+  let id = '';
+  try {
+    id = match[2] ? decodeURIComponent(match[2]) : '';
+  } catch (e) {
+    return null;
+  }
+  if (view === 'lesson') return id ? { view, params: { lessonId: id } } : null;
+  if (view === 'track' || view === 'quiz') return id ? { view, params: { trackId: id } } : null;
+  return id ? null : { view, params: {} };
+}
+
+function syncHistory(view, params) {
+  try {
+    if (typeof window === 'undefined' || !window.history || typeof window.history.pushState !== 'function') return;
+    const loc = window.location;
+    if (!loc || !/^https?:$/.test(loc.protocol || '')) return;
+    const target = buildRouteHash(view, params);
+    const current = loc.hash === '#' ? '' : (loc.hash || '');
+    if (current === target) {
+      historyInitialised = true;
+      return;
+    }
+    const url = loc.pathname + loc.search + target;
+    if (historyInitialised) {
+      window.history.pushState({ nv: true }, '', url);
+    } else {
+      window.history.replaceState({ nv: true }, '', url);
+    }
+    historyInitialised = true;
+  } catch (e) {
+    // History is a convenience; never let it break navigation.
+  }
+}
+
+function handleHistoryChange() {
+  try {
+    const hash = window.location.hash || '';
+    const route = parseRouteHash(hash);
+    if (route) {
+      navigate(route.view, route.params, { fromHistory: true });
+    } else if (hash === '' || hash === '#') {
+      navigate('home', {}, { fromHistory: true });
+    }
+    // Any other hash is an in-page anchor (e.g. #certificate-showcase): leave it alone.
+  } catch (e) {
+    // noop
+  }
+}
+
+async function navigate(view, params = {}, options = {}) {
   const safeView = typeof view === 'string' && view ? view : 'home';
   const safeParams = params && typeof params === 'object' ? params : {};
+  const state = getState();
+  const sameAsCurrent = state.currentView === safeView
+    && JSON.stringify(state.viewParams || {}) === JSON.stringify(safeParams);
+  if (!(options && options.fromHistory)) syncHistory(safeView, safeParams);
 
   // ensure global NVApp structure exists without overwriting existing descriptors
   // Do not create or overwrite `window.NVApp` here; rely on bootstrap to expose it.
@@ -191,7 +263,9 @@ async function navigate(view, params = {}) {
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
       const scrollToFn = window.scrollTo;
       const fnSource = String(scrollToFn);
-      if (!/notImplemented/i.test(fnSource) && !/Not implemented/i.test(fnSource)) {
+      // Re-rendering the page the visitor is already on (language switch,
+      // marking a lesson complete) must not throw them back to the top.
+      if (!sameAsCurrent && !/notImplemented/i.test(fnSource) && !/Not implemented/i.test(fnSource)) {
         scrollToFn({ top: 0, behavior: 'auto' });
       }
     }
@@ -210,3 +284,7 @@ function refreshCurrentView() {
 
 window.navigate = navigate;
 window.refreshCurrentView = refreshCurrentView;
+window.NVRouter = { buildRouteHash, parseRouteHash };
+if (typeof window.addEventListener === 'function') {
+  window.addEventListener('popstate', handleHistoryChange);
+}

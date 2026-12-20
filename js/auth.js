@@ -19,7 +19,7 @@
   const STORAGE_KEY_USER = 'nv_auth_user';
   const STORAGE_KEY_TOKEN = 'nv_auth_token';
   const STORAGE_KEY_PROGRESS_SUFFIX = '_progress'; // user_id + suffix
-  // guest login removed; anonymous progress will use a shared anonymous key
+  const STORAGE_KEY_DATA_SUFFIX = '_data';
 
   function readStoredJson(key, fallback = {}) {
     try {
@@ -92,6 +92,9 @@
   if (typeof window.NVAuth.getUserName !== 'function') window.NVAuth.getUserName = getUserName;
   if (typeof window.NVAuth.getProgress !== 'function') window.NVAuth.getProgress = getProgress;
   if (typeof window.NVAuth.setProgress !== 'function') window.NVAuth.setProgress = setProgress;
+  if (typeof window.NVAuth.getData !== 'function') window.NVAuth.getData = getData;
+  if (typeof window.NVAuth.setData !== 'function') window.NVAuth.setData = setData;
+  if (typeof window.NVAuth.removeData !== 'function') window.NVAuth.removeData = removeData;
   if (typeof window.NVAuth.logout !== 'function') window.NVAuth.logout = logout;
   if (typeof window.NVAuth.getStorageKey !== 'function') window.NVAuth.getStorageKey = getStorageKey;
   if (typeof window.NVAuth.getReadBooks !== 'function') window.NVAuth.getReadBooks = getReadBooks;
@@ -124,6 +127,7 @@
         window.NVAuth.user = JSON.parse(savedUser);
         window.NVAuth.isAuthenticated = true;
         renderAuthUI();
+        document.dispatchEvent(new CustomEvent('nvauth:login', { detail: window.NVAuth.user }));
         return;
       } catch (e) {
         console.error('Failed to restore user session:', e);
@@ -335,27 +339,58 @@
   }
 
   /**
-   * Get user's progress from localStorage
+   * Get authenticated user's progress from this browser's account-scoped store.
    */
   function getProgress() {
     const key = getStorageKey();
-    return readStoredJson(key, {});
+    return key ? readStoredJson(key, {}) : {};
   }
 
   /**
-   * Save user's progress to localStorage
+   * Save authenticated user's progress to this browser's account-scoped store.
    */
   function setProgress(progressData) {
     const key = getStorageKey();
-    return saveStoredJson(key, progressData);
+    return key ? saveStoredJson(key, progressData) : false;
   }
 
   /**
-   * Get localStorage key for user progress
+   * Get localStorage key for authenticated user progress
    */
   function getStorageKey() {
-    if (!window.NVAuth.user) return `nv_anonymous${STORAGE_KEY_PROGRESS_SUFFIX}`;
+    if (!window.NVAuth.isAuthenticated || !window.NVAuth.user?.id) return null;
     return `nv_${window.NVAuth.user.id}${STORAGE_KEY_PROGRESS_SUFFIX}`;
+  }
+
+  function getAccountDataKey() {
+    if (!window.NVAuth.isAuthenticated || !window.NVAuth.user?.id) return null;
+    return `nv_${window.NVAuth.user.id}${STORAGE_KEY_DATA_SUFFIX}`;
+  }
+
+  function getData(key, fallback = null) {
+    const storageKey = getAccountDataKey();
+    if (!storageKey || typeof key !== 'string') return fallback;
+    const stored = readStoredJson(storageKey, {});
+    const accountData = stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
+    return Object.prototype.hasOwnProperty.call(accountData, key) ? accountData[key] : fallback;
+  }
+
+  function setData(key, value) {
+    const storageKey = getAccountDataKey();
+    if (!storageKey || typeof key !== 'string') return false;
+    const stored = readStoredJson(storageKey, {});
+    const accountData = stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
+    accountData[key] = value;
+    return saveStoredJson(storageKey, accountData);
+  }
+
+  function removeData(key) {
+    const storageKey = getAccountDataKey();
+    if (!storageKey || typeof key !== 'string') return false;
+    const stored = readStoredJson(storageKey, {});
+    const accountData = stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
+    delete accountData[key];
+    return saveStoredJson(storageKey, accountData);
   }
 
   /**
@@ -451,8 +486,7 @@
    * @returns {Object} Map of book IDs to read status
    */
   function getReadBooks() {
-    const key = window.NVAuth.user ? `nv_${window.NVAuth.user.id}_read_books` : `nv_anonymous_read_books`;
-    return readStoredJson(key, {});
+    return getData('readBooks', {});
   }
 
   /**
@@ -462,13 +496,13 @@
    */
   function markAsRead(bookId) {
     try {
+      if (!window.NVAuth.isAuthenticated || !window.NVAuth.user) return false;
       const readBooks = getReadBooks();
       readBooks[bookId] = {
         readAt: new Date().toISOString(),
         completed: true,
       };
-      const key = window.NVAuth.user ? `nv_${window.NVAuth.user.id}_read_books` : `nv_anonymous_read_books`;
-      saveStoredJson(key, readBooks);
+      if (!setData('readBooks', readBooks)) return false;
       document.dispatchEvent(new CustomEvent('nvauth:bookmarked', { detail: { bookId, marked: true } }));
       return true;
     } catch (e) {
@@ -484,10 +518,10 @@
    */
   function unmarkAsRead(bookId) {
     try {
+      if (!window.NVAuth.isAuthenticated || !window.NVAuth.user) return false;
       const readBooks = getReadBooks();
       delete readBooks[bookId];
-      const key = window.NVAuth.user ? `nv_${window.NVAuth.user.id}_read_books` : `nv_anonymous_read_books`;
-      saveStoredJson(key, readBooks);
+      if (!setData('readBooks', readBooks)) return false;
       document.dispatchEvent(new CustomEvent('nvauth:bookmarked', { detail: { bookId, marked: false } }));
       return true;
     } catch (e) {

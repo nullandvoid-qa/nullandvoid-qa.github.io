@@ -83,9 +83,9 @@
   const runtimeNormalizeTextLabel = getGlobalHelper('normalizeTextLabel');
   const runtimeEscapeHtml = getGlobalHelper('escapeHtml');
 
-  function navigate(view, params = {}) {
+  function navigate(view, params = {}, options) {
     if (typeof runtimeNavigate === 'function') {
-      return runtimeNavigate(view, params);
+      return runtimeNavigate(view, params, options);
     }
     return undefined;
   }
@@ -187,14 +187,14 @@
   const appStorage = typeof module !== 'undefined' && module.exports ? require('./app-storage.js') : null;
 
   const {
-    safeGetStoredItem,
     safeLoadJson,
+    safeGetStoredItem,
     safeSetStoredItem,
   } = appStorage || NVAppStorage || {};
 
   let lang = (typeof runtimeGetStorage === 'function' ? runtimeGetStorage(STORAGE_LANG, "tg-qaway-lang") : null) || "pt";
   // Default to no persona so home track filter uses "all"
-  let persona = typeof runtimeGetStorage === 'function' ? runtimeGetStorage(STORAGE_PERSONA) : null;
+  let persona = typeof safeGetStoredItem === 'function' ? safeGetStoredItem(STORAGE_PERSONA) : null;
   let progress = typeof runtimeLoadProgress === 'function' ? runtimeLoadProgress() : {};
   let bookmarks = safeLoadJson(STORAGE_BOOKMARKS, [], runtimeValidateBookmarksData);
   let quizzesPassed = safeLoadJson(
@@ -203,7 +203,8 @@
     runtimeValidateQuizzesPassedData,
   );
   let checklistState = safeLoadJson(STORAGE_CHECKLISTS, {}, runtimeValidateChecklistState);
-  let theme = "dark";
+  const storedTheme = typeof runtimeGetStorage === 'function' ? runtimeGetStorage("testers-guild-theme") : null;
+  let theme = storedTheme === "light" ? "light" : "dark";
   let seniorMode = false;
   let currentView = "home";
   let viewParams = {};
@@ -267,7 +268,7 @@
     web: "intermediate",
     api: "intermediate",
     mobile: "intermediate",
-    performance: "senior",
+    performance: "intermediate",
     security: "intermediate",
     devops: "intermediate",
     accessibility: "intermediate",
@@ -336,17 +337,23 @@
         prerequisites: o.prerequisites || lesson.prerequisites,
       };
     }
+    if (currentLang === 'en' && lesson.contentEn) {
+      return { ...lesson, content: lesson.contentEn };
+    }
     return lesson;
   }
 
   function getEnrichment(lessonId) {
-    return (
-      enrichment[lessonId] || {
-        tier: "intermediate",
-        primer: null,
-        seniorNote: null,
-      }
-    );
+    if (enrichment[lessonId]) return enrichment[lessonId];
+    // No lesson-specific notes: take the level from the path the lesson belongs to.
+    const owner = tracks.find((track) => track && Array.isArray(track.courses)
+      && track.courses.some((course) => course && Array.isArray(course.lessons)
+        && course.lessons.some((lesson) => lesson && lesson.id === lessonId)));
+    return {
+      tier: (owner && TRACK_AUDIENCE[owner.id]) || "intermediate",
+      primer: null,
+      seniorNote: null,
+    };
   }
 
   function tierLabel(tier) {
@@ -738,23 +745,33 @@
     updateLangToggle();
     checkAchievements();
     const initialNavigation = () => {
-      const lastLessonId = safeGetStoredItem(STORAGE_LAST_LESSON);
+      // A shared or reloaded link (#/lesson/l1, #/track/starter, ...) opens that
+      // page. Without one the visitor lands on the home page, where the
+      // "continue where you left off" banner offers the last lesson.
+      let initialRoute = null;
+      try {
+        initialRoute = window.NVRouter?.parseRouteHash?.(window.location.hash) || null;
+      } catch (error) {
+        initialRoute = null;
+      }
+      if (!initialRoute || initialRoute.view === 'home') {
+        const hash = window.location.hash || '';
+        const isInPageAnchor = hash && hash !== '#' && !hash.startsWith('#/');
+        navigate('home', {}, isInPageAnchor ? { fromHistory: true } : undefined);
+        return;
+      }
+
       let attempts = 0;
       const intervalMs = 50;
-      const maxWaitMs = 2000; // wait up to 2s for renderers to attach
+      const maxWaitMs = 2000; // wait up to 2s for the deferred renderers to attach
 
       const tryNavigate = () => {
         attempts += 1;
-        if (lastLessonId && findLesson(lastLessonId) && typeof renderLesson === 'function') {
-          navigate('lesson', { lessonId: lastLessonId });
+        const renderersReady = typeof renderLesson === 'function' && typeof renderDashboard === 'function';
+        if (renderersReady || attempts * intervalMs >= maxWaitMs) {
+          navigate(initialRoute.view, initialRoute.params);
           return;
         }
-
-        if (attempts * intervalMs >= maxWaitMs) {
-          navigate('home');
-          return;
-        }
-
         setTimeout(tryNavigate, intervalMs);
       };
 

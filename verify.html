@@ -6,6 +6,7 @@
   <meta name="description" content="Verify the authenticity of a Null and Void QA Course certificate." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://nullandvoid-qa.github.io/verify.html" />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Certificate Verification - Null and Void QA Course" />
   <meta property="og:description" content="Verify a certificate locally in this browser. Note: verification only works for certificates generated on this device." />
@@ -277,6 +278,9 @@
         type="text"
         id="verifyCode"
         data-i18n-placeholder="verify.inputPlaceholder"
+        aria-label="Certificate code"
+        autocomplete="off"
+        spellcheck="false"
         maxlength="8"
       />
       <button id="verifyButton" onclick="verifyCertificate()" data-i18n="verify.verifyButton">Verify</button>
@@ -302,13 +306,18 @@
       return window.NVAuth && window.NVAuth.isAuthenticated;
     }
 
-    // When page loads, load certificates from localStorage
+    // Certificates are stored with the signed-in user's account data.
     function initCertificates() {
       try {
-        const certs = JSON.parse(localStorage.getItem('testers-guild-certificates') || '[]');
+        const savedUser = JSON.parse(localStorage.getItem('nv_auth_user') || 'null');
+        if (!savedUser || !savedUser.id) return;
+        const accountData = JSON.parse(localStorage.getItem(`nv_${savedUser.id}_data`) || '{}');
+        const certs = Array.isArray(accountData['testers-guild-certificates'])
+          ? accountData['testers-guild-certificates']
+          : [];
         certs.forEach(cert => {
-          if (cert.verifyCode) {
-            CERTIFICATES[cert.verifyCode] = cert;
+          if (cert && cert.verifyCode) {
+            CERTIFICATES[String(cert.verifyCode).trim().toUpperCase().padStart(8, '0')] = cert;
           }
         });
       } catch (e) {
@@ -316,16 +325,56 @@
       }
     }
 
+    // Translation lookup for this page (js/i18n.js only ships the dictionaries).
+    const VERIFY_FALLBACKS = {
+      'verify.errorInvalidCode': ['Digite o código de 8 caracteres impresso no certificado.', 'Enter the 8-character code printed on the certificate.'],
+      'verify.invalidCertificateTitle': ['Certificado inválido', 'Invalid certificate'],
+      'verify.invalidCertificateMessage': ['Os dados deste certificado não conferem com o código.', 'The details of this certificate do not match its code.'],
+      'verify.certificateVerifiedTitle': ['Certificado verificado', 'Certificate verified'],
+      'verify.certificateVerifiedSuccess': ['Certificado emitido em {date}.', 'Certificate issued on {date}.'],
+      'verify.certificateNotFoundTitle': ['Certificado não encontrado', 'Certificate not found'],
+      'verify.certificateNotFoundMessage': ['Nenhum certificado com este código foi gerado neste navegador. A verificação só funciona no navegador que emitiu o certificado.', 'No certificate with this code was generated in this browser. Verification only works in the browser that issued the certificate.'],
+      'verify.labels.name': ['Nome', 'Name'],
+      'verify.labels.path': ['Trilha', 'Path'],
+      'verify.labels.date': ['Data', 'Date'],
+      'verify.labels.code': ['Código', 'Code'],
+    };
+    function t(key) {
+      const lang = window.lang === 'en' ? 'en' : 'pt';
+      const lookup = (dict) => String(key).split('.').reduce((node, part) => (node && typeof node === 'object' ? node[part] : undefined), dict);
+      const all = window.TG_I18N || {};
+      const value = lookup(all[lang]);
+      if (typeof value === 'string') return value;
+      const fallback = VERIFY_FALLBACKS[key];
+      if (fallback) return fallback[lang === 'en' ? 1 : 0];
+      const english = lookup(all.en);
+      return typeof english === 'string' ? english : key;
+    }
+
+    // Codes are up to 8 hexadecimal characters; older certificates may have
+    // been issued with fewer, so compare them left-padded with zeros.
+    function normalizeCode(value) {
+      return String(value || '').trim().toUpperCase().padStart(8, '0');
+    }
+
+    function showInvalidCode(resultDiv) {
+      resultDiv.classList.remove('valid');
+      resultDiv.classList.add('invalid');
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `<p class="error-message">${t('verify.errorInvalidCode')}</p>`;
+    }
+
     function verifyCertificate() {
 
-      const code = document.getElementById('verifyCode').value.trim().toUpperCase();
+      const typed = document.getElementById('verifyCode').value.trim().toUpperCase();
       const resultDiv = document.getElementById('result');
 
-      if (!code || code.length !== 8) {
-        resultDiv.innerHTML = `<p class="error-message">${t('verify.errorInvalidCode')}</p>`;
+      if (!/^[0-9A-F]{1,8}$/.test(typed)) {
+        showInvalidCode(resultDiv);
         return;
       }
 
+      const code = normalizeCode(typed);
       const cert = CERTIFICATES[code];
 
       if (cert) {
@@ -349,7 +398,7 @@
             hash = ((hash << 5) - hash) + char;
             hash = hash & hash;
           }
-          return Math.abs(hash).toString(16).substring(0,8).toUpperCase();
+          return Math.abs(hash).toString(16).substring(0,8).toUpperCase().padStart(8, '0');
         }
 
         const secretPresent = (typeof window.TG_CERT_SECRET !== 'undefined') ? String(window.TG_CERT_SECRET) : null;
@@ -383,7 +432,7 @@
             </div>
             <div class="detail-row">
               <span class="detail-label">${t('verify.labels.path')}</span>
-              <span class="detail-value">${trackData ? trackData.icon + ' ' + trackData.title : cert.trackId}</span>
+              <span class="detail-value">${escapeHtml(trackLabel(trackData, cert.trackId))}</span>
             </div>
             <div class="detail-row">
               <span class="detail-label">${t('verify.labels.date')}</span>
@@ -411,6 +460,13 @@
       showLeaderboard();
     }
 
+    // Path name in the visitor's language, without the decorative emoji.
+    function trackLabel(trackData, trackId) {
+      const english = window.lang === 'en' && window.TG_QAWAY_EN && window.TG_QAWAY_EN.tracks && window.TG_QAWAY_EN.tracks[trackId];
+      const title = (english && english.title) || (trackData && (trackData.title || trackData.name)) || trackId;
+      return String(title).replace(/^[^\wÀ-ž]+\s*/, '').trim() || String(trackId);
+    }
+
     function findTrackData(trackId) {
       // Search in main tracks array
       if (Array.isArray(window.TG_QAWAY_TRACKS)) {
@@ -428,10 +484,9 @@
         return window.TG_MENTORSHIP;
       }
 
-      // Search mobile labs array
-      if (Array.isArray(window.TG_MOBILE_LABS)) {
-        const mobileTrack = window.TG_MOBILE_LABS.find(t => t.id === trackId);
-        if (mobileTrack) return mobileTrack;
+      // The mobile path is assembled from the labs at runtime in the main app
+      if (trackId === 'mobile' && Array.isArray(window.TG_MOBILE_LABS)) {
+        return { id: 'mobile', title: 'Trilha de Testes Mobile' };
       }
 
       return null;
@@ -459,7 +514,7 @@
             <div class="leaderboard-rank">#${index + 1}</div>
             <div>
               <div class="leaderboard-name">${escapeHtml(cert.userName)}</div>
-              <div class="leaderboard-track">${trackData ? trackData.icon + ' ' + trackData.title : cert.trackId} • ${date}</div>
+              <div class="leaderboard-track">${escapeHtml(trackLabel(trackData, cert.trackId))} • ${date}</div>
             </div>
           </div>
         `;
@@ -514,7 +569,8 @@
 
       if (prefillCode) {
         const input = document.getElementById('verifyCode');
-        if (input) input.value = prefillCode;
+        // Fill the field without the 8-character limit so a mistyped link is reported, not silently cut.
+        if (input) { input.removeAttribute('maxlength'); input.value = prefillCode; }
         verifyCertificate();
       }
     });

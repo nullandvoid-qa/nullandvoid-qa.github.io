@@ -117,7 +117,7 @@ test.describe('Regression coverage for core UX flows', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
 
-    await page.locator('[data-nav="dashboard"]').click();
+    await page.locator('header .nav-links a[data-nav="dashboard"]').click();
     await expect(page.locator('#view-dashboard')).toHaveClass(/active/);
     await expect(page.locator('#dashboard-certificates')).toBeVisible();
     await expect(page.locator('#dashboard-certificates')).toHaveAttribute('id', 'dashboard-certificates');
@@ -127,7 +127,7 @@ test.describe('Regression coverage for core UX flows', () => {
     await page.addInitScript(() => {
       window.NVAuth = {
         isAuthenticated: true,
-        user: { name: 'Test User' },
+        user: { id: 'certificate-user', name: 'Test User' },
         getUserName: () => 'Test User',
       };
       window.TG_CERTIFICATES = {
@@ -150,13 +150,13 @@ test.describe('Regression coverage for core UX flows', () => {
           }
         });
       });
-      localStorage.setItem('testers-guild-progress', JSON.stringify(progress));
+      localStorage.setItem('nv_certificate-user_progress', JSON.stringify(progress));
     });
 
     await page.reload();
     await page.waitForLoadState('networkidle');
 
-    await page.locator('[data-nav="dashboard"]').click();
+    await page.locator('header .nav-links a[data-nav="dashboard"]').click();
     await expect(page.locator('#view-dashboard')).toHaveClass(/active/);
     await expect(page.locator('#dashboard-certificates')).toBeVisible();
     await expect(page.locator('#btn-cert-preview')).toBeVisible();
@@ -217,7 +217,11 @@ test.describe('Regression coverage for core UX flows', () => {
   });
 
   test('persists bookmark and completion state after a full reload', async ({ page }) => {
-    // (guest sign-in removed) continue without local guest auth
+    await page.addInitScript(() => {
+      localStorage.setItem('nv_auth_user', JSON.stringify({ id: 'reload-user', name: 'Learner' }));
+    });
+    await page.reload();
+    await page.waitForLoadState('networkidle');
 
     await page.evaluate(() => window.navigate('track', { trackId: 'starter' }));
     await page.waitForSelector('#view-track.active', { timeout: 10000 });

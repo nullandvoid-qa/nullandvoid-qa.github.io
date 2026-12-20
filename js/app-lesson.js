@@ -27,21 +27,9 @@
 
   function safeSaveJson(key, data) {
     if (typeof window !== 'undefined' && window.NVAppStorage?.safeSaveJson) {
-      try { window.NVAppStorage.safeSaveJson(key, data); return; } catch (e) { /* ignore */ }
+      try { return window.NVAppStorage.safeSaveJson(key, data); } catch (e) { return false; }
     }
-    if (typeof window !== 'undefined' && typeof window.saveJson === 'function') {
-      try { window.saveJson(key, data); return; } catch (e) { /* ignore */ }
-    }
-    if (typeof saveJson === 'function') {
-      try { saveJson(key, data); return; } catch (e) { /* ignore */ }
-    }
-    try {
-      if (typeof localStorage !== 'undefined') {
-        localStorage.setItem(key, JSON.stringify(data));
-      }
-    } catch (e) {
-      // ignore
-    }
+    return false;
   }
 
   function buildLessonSkeleton() {
@@ -65,13 +53,19 @@
 
   function renderLessonErrorState(lessonDetail, message, onRetry) {
     if (!lessonDetail) return;
-    const retryBtn = onRetry
-      ? `<button class="btn btn-primary" style="margin-top:1rem;" onclick="${onRetry}">Tentar novamente</button>`
-      : "";
+    const isEnglish = getLangKey() === 'en';
     lessonDetail.innerHTML = buildEmptyState(
-      (message || 'Não foi possível carregar a lição no momento.') + retryBtn,
+      message || (isEnglish ? 'This lesson could not be loaded right now.' : 'Não foi possível carregar a lição no momento.'),
       'lesson-error-state',
     );
+    if (typeof onRetry !== 'function') return;
+    const retryBtn = document.createElement('button');
+    retryBtn.type = 'button';
+    retryBtn.className = 'btn btn-primary';
+    retryBtn.style.marginTop = '1rem';
+    retryBtn.textContent = isEnglish ? 'Try again' : 'Tentar novamente';
+    retryBtn.addEventListener('click', () => onRetry());
+    (lessonDetail.querySelector('.empty-state') || lessonDetail).appendChild(retryBtn);
   }
 
   function renderChecklist(trackId, container) {
@@ -154,10 +148,16 @@
     if (!found) {
       if (lessonDetail) {
         lessonDetail.innerHTML = buildEmptyState(
-          helpers.t?.("lesson.notFound", "Esta lição não está disponível no momento.") || "Esta lição não está disponível no momento.",
+          helpers.t?.("lesson.notFound", state.lang === "en" ? "This lesson is not available right now." : "Esta lição não está disponível no momento.")
+            || "Esta lição não está disponível no momento.",
           "lesson-empty-state",
         );
       }
+      // Do not leave the previous lesson's name in the breadcrumb.
+      const staleCrumb = document.getElementById("lesson-breadcrumb");
+      if (staleCrumb) staleCrumb.textContent = "—";
+      const staleTrackLink = document.getElementById("lesson-track-link");
+      if (staleTrackLink) staleTrackLink.textContent = "";
       return;
     }
 
@@ -167,11 +167,13 @@
     const loadErrorTitle = helpers.t?.("lesson.loadErrorTitle", "Lição indisponível") || "Lição indisponível";
     const loadErrorMessage = helpers.t?.("lesson.loadError", "Conteúdo indisponível no momento. Tente novamente mais tarde.") || "Conteúdo indisponível no momento. Tente novamente mais tarde.";
 
-    let lessonContent = rawLesson?.content
+    // `lesson` is the copy in the visitor's language; fall back to the original text.
+    const localizedContent = lesson?.content || rawLesson?.content;
+    let lessonContent = localizedContent
       ? {
-          content: rawLesson.content,
-          title: rawLesson.title || lesson.title,
-          duration: rawLesson.duration || lesson.duration,
+          content: localizedContent,
+          title: lesson?.title || rawLesson.title,
+          duration: lesson?.duration || rawLesson.duration,
         }
       : null;
 
@@ -185,14 +187,14 @@
           console.error('Failed to load lesson content:', error);
         }
         const errorMessage = getLessonLoadErrorMessage(helpers);
-        renderLessonErrorState(lessonDetail, errorMessage, "window.renderLesson(\"' + rawLesson.id + '\")");
+        renderLessonErrorState(lessonDetail, errorMessage, () => renderLesson(rawLesson.id));
         return;
       }
     }
 
     if (!lessonContent?.content && !rawLesson?.content) {
       const errorMessage = getLessonLoadErrorMessage(helpers);
-      renderLessonErrorState(lessonDetail, errorMessage);
+      renderLessonErrorState(lessonDetail, errorMessage, () => renderLesson(rawLesson.id));
       return;
     }
 
@@ -342,11 +344,11 @@
   }
 
   // Inject JSON-LD structured data for lesson pages
-  function injectLessonStructuredData({ rawLesson, rawCourse, track, course, contentLesson, lang }) {
+  function injectLessonStructuredData({ rawLesson, track, course, contentLesson, lang }) {
     const isEn = lang === "en";
     const baseUrl = "https://nullandvoid-qa.github.io";
-    const lessonUrl = baseUrl + "#lesson/" + rawLesson.id;
-    const courseUrl = baseUrl + "#track/" + track.id + "/course/" + rawCourse.id;
+    const lessonUrl = baseUrl + "/#/lesson/" + rawLesson.id;
+    const courseUrl = baseUrl + "/#/track/" + track.id;
     const schema = {
       "@context": "https://schema.org",
       "@type": "LearningResource",

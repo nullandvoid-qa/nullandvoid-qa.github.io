@@ -3,10 +3,20 @@
  */
 
 describe('TG_CERTIFICATES Module', () => {
+  let accountData;
+
   beforeEach(() => {
+    accountData = {};
     localStorage.clear();
     document.body.innerHTML = '';
     delete window.NVAuth;
+    window.NVAppStorage = {
+      safeLoadJson: jest.fn((key, fallback) => accountData[key] ?? fallback),
+      safeSaveJson: jest.fn((key, value) => {
+        accountData[key] = value;
+        return true;
+      }),
+    };
 
     // Re-import certificates.js to ensure fresh global state
     delete require.cache[require.resolve('../certificates.js')];
@@ -116,7 +126,7 @@ describe('TG_CERTIFICATES Module', () => {
 
     await window.TG_CERTIFICATES.downloadShareableCertificate('web', 'Google User', new Date('2026-07-19T11:00:00Z'));
 
-    const stored = JSON.parse(localStorage.getItem('testers-guild-certificates') || '[]');
+    const stored = accountData['testers-guild-certificates'] || [];
     expect(stored).toHaveLength(1);
     expect(stored[0]).toEqual(expect.objectContaining({ trackId: 'web', userName: 'Google User' }));
 
@@ -129,7 +139,7 @@ describe('TG_CERTIFICATES Module', () => {
     const first = window.TG_CERTIFICATES.saveCertificate('web', 'Google User', new Date('2026-07-19T11:00:00Z'));
     const second = window.TG_CERTIFICATES.saveCertificate('web', '', new Date('2026-07-19T11:00:00Z'));
 
-    const stored = JSON.parse(localStorage.getItem('testers-guild-certificates'));
+    const stored = accountData['testers-guild-certificates'];
     expect(stored).toHaveLength(2);
     expect(stored[0].userName).toBe('Google User');
     expect(stored[1].userName).toBe('');

@@ -3,112 +3,69 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Certificate Template</title>
+  <title>Null and Void Certificate</title>
   <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1200px;height:850px;overflow:hidden;background:#07111f;font-family:Inter,"Segoe UI",Arial,sans-serif}
-.certificate{position:relative;width:1200px;height:850px;background:linear-gradient(145deg,#0d1829,#07111f);overflow:hidden}
-/* gradient corners */
-.glow-tl{position:absolute;top:-80px;left:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(0,229,255,.18) 0%,transparent 70%);pointer-events:none}
-.glow-br{position:absolute;bottom:-80px;right:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(255,45,120,.14) 0%,transparent 70%);pointer-events:none}
-/* border */
-.border-frame{position:absolute;inset:20px;border:1.5px solid rgba(0,229,255,.35);border-radius:16px;pointer-events:none}
-.border-frame::after{content:"";position:absolute;inset:5px;border:1px solid rgba(0,229,255,.12);border-radius:12px}
-/* top accent line */
-.top-line{position:absolute;top:20px;left:20px;right:20px;height:3px;background:linear-gradient(90deg,#00e5ff 0%,#ff2d78 50%,#00e5ff 100%);border-radius:2px 2px 0 0}
-/* corners decoration */
-.corner{position:absolute;width:24px;height:24px;border-color:rgba(0,229,255,.7);border-style:solid}
-.c-tl{top:26px;left:26px;border-width:2px 0 0 2px}
-.c-tr{top:26px;right:26px;border-width:2px 2px 0 0}
-.c-bl{bottom:26px;left:26px;border-width:0 0 2px 2px}
-.c-br{bottom:26px;right:26px;border-width:0 2px 2px 0}
-/* layout */
-.layout{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:52px 72px 44px}
-/* brand */
-.brand{font-size:13px;font-weight:700;letter-spacing:5px;color:rgba(0,229,255,.75);text-transform:uppercase;margin-bottom:8px}
-/* title */
-.cert-title{font-size:34px;font-weight:900;letter-spacing:3px;color:#f8fafc;text-transform:uppercase;margin-bottom:4px}
-.cert-title span{color:#00e5ff}
-.cert-subtitle{font-size:14px;color:#94a3b8;letter-spacing:1px;margin-bottom:22px}
-/* divider */
-.divider{width:220px;height:1px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.5),transparent);margin-bottom:14px}
-/* name */
-.presented-to{font-size:13px;color:#94a3b8;letter-spacing:2px;margin-bottom:8px}
-.student-name{font-size:52px;font-weight:900;color:#f8fafc;letter-spacing:2px;text-align:center;text-shadow:0 0 40px rgba(0,229,255,.3);line-height:1.1;margin-bottom:6px}
-/* course */
-.course-title{font-size:20px;font-weight:800;color:#00e5ff;letter-spacing:1px;text-align:center;margin-bottom:8px;max-width:800px}
-.course-description{font-size:13px;color:#94a3b8;text-align:center;max-width:700px;line-height:1.6;margin-bottom:18px}
-/* skills */
-.skills-row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:18px}
-.skill-chip{background:rgba(0,229,255,.08);border:1px solid rgba(0,229,255,.3);color:#e2e8f0;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:.5px;text-transform:uppercase}
-/* meta row */
-.meta-row{display:flex;gap:36px;align-items:center;justify-content:center;margin-bottom:16px}
-.meta-item{display:flex;flex-direction:column;align-items:center;gap:2px}
-.meta-label{font-size:10px;color:#64748b;letter-spacing:1.5px;text-transform:uppercase}
-.meta-value{font-size:14px;font-weight:700;color:#e2e8f0}
-.meta-sep{width:1px;height:28px;background:rgba(255,255,255,.12)}
-/* footer */
-.footer-row{display:flex;justify-content:space-between;align-items:flex-end;width:100%;margin-top:auto;padding-top:12px}
-.footer-sig{display:flex;flex-direction:column;gap:4px;align-items:center}
-.sig-line{width:120px;height:1px;background:rgba(255,255,255,.25);margin-bottom:3px}
-.sig-label{font-size:10px;color:#64748b;letter-spacing:1px}
-.footer-verify{text-align:right}
-.verify-label{font-size:9px;color:#64748b;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:2px}
-.verify-code{font-size:11px;font-weight:700;color:#00e5ff;letter-spacing:2px;font-family:monospace}
-.verify-hint{font-size:9px;color:#475569;margin-top:1px}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1200px; height: 850px; overflow: hidden; background: #f7f7f2; font-family: Inter, "Segoe UI", Arial, sans-serif; }
+    .certificate { position: relative; width: 1200px; height: 850px; overflow: hidden; background: #f7f7f2; color: #14251f; }
+    .frame { position: absolute; inset: 24px; border: 1px solid #cbd2c6; }
+    .top-rule { position: absolute; left: 0; top: 0; right: 0; height: 18px; background: #14251f; }
+    .accent-rule { position: absolute; left: 0; top: 18px; width: 330px; height: 6px; background: #c7f36b; }
+    .brand { position: absolute; left: 74px; top: 66px; display: flex; align-items: center; gap: 14px; }
+    .brand-mark { display: grid; place-items: center; width: 52px; height: 52px; background: #14251f; color: #c7f36b; font-size: 15px; font-weight: 800; letter-spacing: -1px; }
+    .brand-mark span { color: #fff; }
+    .brand-name { font-family: monospace; font-size: 15px; font-weight: 700; letter-spacing: 3px; line-height: 1.2; }
+    .brand-name small { display: block; margin-top: 5px; color: #69736c; font-size: 10px; letter-spacing: 4px; }
+    .credential-label { position: absolute; right: 76px; top: 79px; padding: 8px 12px; border: 1px solid #cbd2c6; color: #526158; font-family: monospace; font-size: 11px; letter-spacing: 2px; }
+    .main { position: absolute; left: 104px; top: 184px; width: 840px; }
+    .overline { color: #356859; font-family: monospace; font-size: 17px; font-weight: 700; letter-spacing: 4px; }
+    .presented { margin-top: 56px; color: #69736c; font-size: 16px; }
+    .student-name { max-width: 900px; margin-top: 12px; font-size: 58px; font-weight: 800; letter-spacing: -2px; line-height: 1.05; }
+    .completion { margin-top: 24px; color: #69736c; font-size: 16px; }
+    .course-title { margin-top: 8px; color: #356859; font-size: 30px; font-weight: 800; letter-spacing: -1px; }
+    .course-description { max-width: 800px; margin-top: 16px; color: #69736c; font-size: 14px; line-height: 1.55; }
+    .skills-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .skill-chip { padding: 6px 10px; background: #e9ede4; color: #425249; font-family: monospace; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+    .seal { position: absolute; right: 86px; top: 208px; display: grid; place-items: center; width: 118px; height: 118px; border: 2px solid #8b9b90; border-radius: 50%; color: #356859; text-align: center; }
+    .seal::before { content: ""; position: absolute; inset: 7px; border: 1px solid #b8c1b7; border-radius: 50%; }
+    .seal strong { display: block; font-size: 30px; letter-spacing: -2px; }
+    .seal span { display: block; margin-top: 3px; font-family: monospace; font-size: 8px; letter-spacing: 1px; }
+    .meta-row { position: absolute; left: 104px; bottom: 112px; display: flex; gap: 56px; }
+    .meta-item { display: flex; flex-direction: column; gap: 6px; }
+    .meta-label { color: #7b857e; font-family: monospace; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; }
+    .meta-value { color: #25372e; font-family: monospace; font-size: 13px; font-weight: 700; }
+    .footer { position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; justify-content: space-between; align-items: center; padding: 20px 50px; background: #14251f; color: #dce4dd; }
+    .footer-brand { font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+    .footer-note { margin-top: 4px; color: #9eaea3; font-size: 9px; }
+    .footer-verify { text-align: right; }
+    .verify-code { color: #c7f36b; font-family: monospace; font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+    .verify-hint { margin-top: 5px; color: #9eaea3; font-family: monospace; font-size: 8px; }
   </style>
 </head>
 <body>
-<div class="certificate" id="certificate-root">
-  <div class="glow-tl"></div>
-  <div class="glow-br"></div>
-  <div class="top-line"></div>
-  <div class="border-frame"></div>
-  <div class="corner c-tl"></div>
-  <div class="corner c-tr"></div>
-  <div class="corner c-bl"></div>
-  <div class="corner c-br"></div>
-
-  <div class="layout">
-    <div class="brand">Null and Void</div>
-    <div class="cert-title">Certificate of <span>Completion</span></div>
-    <div class="cert-subtitle">QA Professional Training</div>
-    <div class="divider"></div>
-    <div class="presented-to">THIS CERTIFIES THAT</div>
-    <div class="student-name" id="student-name">RECIPIENT NAME</div>
-    <div class="course-title" id="course-title">"Course Title"</div>
-    <div class="course-description" id="course-description">has successfully completed the professional training, demonstrating practical knowledge in software quality assurance and modern testing practices.</div>
-    <div class="skills-row" id="skills-row">
-      <!-- skill chips injected by render.js -->
-    </div>
+  <div class="certificate" id="certificate-root">
+    <div class="top-rule"></div><div class="accent-rule"></div><div class="frame"></div>
+    <div class="brand"><span class="brand-mark">N<span>&</span>V</span><span class="brand-name">NULL AND VOID<small>QA COURSE</small></span></div>
+    <div class="credential-label">PROFESSIONAL LEARNING</div>
+    <div class="seal"><div><strong>QA</strong><span>COURSE<br>COMPLETED</span></div></div>
+    <main class="main">
+      <div class="overline">CERTIFICATE OF COMPLETION</div>
+      <p class="presented">Proudly presented to</p>
+      <div class="student-name" id="student-name">RECIPIENT NAME</div>
+      <p class="completion">for successfully completing</p>
+      <div class="course-title" id="course-title">Course Title</div>
+      <p class="course-description" id="course-description">All required lessons and practical learning activities in software quality assurance.</p>
+      <div class="skills-row" id="skills-row"></div>
+    </main>
     <div class="meta-row">
-      <div class="meta-item">
-        <span class="meta-label">Duration</span>
-        <span class="meta-value" id="duration">40 Hours</span>
-      </div>
-      <div class="meta-sep"></div>
-      <div class="meta-item">
-        <span class="meta-label">Issued</span>
-        <span class="meta-value" id="issued">—</span>
-      </div>
-      <div class="meta-sep"></div>
-      <div class="meta-item">
-        <span class="meta-label">Status</span>
-        <span class="meta-value" style="color:#10b981">Verified</span>
-      </div>
+      <div class="meta-item"><span class="meta-label">Guided effort</span><span class="meta-value" id="duration">40 Hours</span></div>
+      <div class="meta-item"><span class="meta-label">Date issued</span><span class="meta-value" id="issued">—</span></div>
+      <div class="meta-item"><span class="meta-label">Achievement</span><span class="meta-value">PATH COMPLETED</span></div>
     </div>
-    <div class="footer-row">
-      <div class="footer-sig">
-        <div class="sig-line"></div>
-        <div class="sig-label">Null and Void QA Course</div>
-      </div>
-      <div class="footer-verify">
-        <div class="verify-label">Verification ID</div>
-        <div class="verify-code" id="verify-code">NVA-XXXXXXXX</div>
-        <div class="verify-hint" id="verify-hint">nullandvoid-qa.github.io/verify.html</div>
-      </div>
-    </div>
+    <footer class="footer">
+      <div><div class="footer-brand">Learn it. Test it. Prove it.</div><div class="footer-note">Free, practical QA education · nullandvoid-qa.github.io</div></div>
+      <div class="footer-verify"><div class="verify-code" id="verify-code">NVA-XXXXXXXX</div><div class="verify-hint" id="verify-hint">nullandvoid-qa.github.io/verify.html</div></div>
+    </footer>
   </div>
-</div>
 </body>
 </html>

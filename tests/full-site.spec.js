@@ -8,6 +8,7 @@ const navButton = async (page, dataNav) => {
 
 test.describe('Null and Void QA full site coverage', () => {
   test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
   });
@@ -46,8 +47,9 @@ test.describe('Null and Void QA full site coverage', () => {
     // (guest sign-in removed)
 
     await page.evaluate(() => window.navigate('track', { trackId: 'starter' }));
-    await page.waitForTimeout(1000);
-    await expect(page.locator('#track-breadcrumb')).toContainText('Testes Básicos');
+    await expect(page.locator('#view-track')).toHaveClass(/active/);
+    const starterTitle = await page.evaluate(() => window.NVApp?.state?.tracks?.find((track) => track.id === 'starter')?.title);
+    await expect(page.locator('#track-breadcrumb')).toContainText(starterTitle);
 
     await page.locator('#btn-take-quiz').click();
     await expect(page.locator('.quiz-card')).toBeVisible();
@@ -67,7 +69,7 @@ test.describe('Null and Void QA full site coverage', () => {
 
     await page.evaluate(() => window.navigate('dashboard'));
     await page.waitForTimeout(1000);
-    await expect(page.locator('#dashboard-stats')).toContainText(/1\/9/);
+    await expect(page.locator('#dashboard-stats')).toContainText(/1\/4/);
   });
 
   test('bookmark a lesson and verify it appears in dashboard bookmarks', async ({ page }) => {
@@ -75,15 +77,18 @@ test.describe('Null and Void QA full site coverage', () => {
     // (guest sign-in removed)
 
     await page.evaluate(() => window.navigate('track', { trackId: 'starter' }));
-    await page.waitForTimeout(1000);
-    await page.locator('.lesson-item').first().click();
-    await page.waitForSelector('#lesson-detail', { timeout: 10000 });
+    await expect(page.locator('#view-track')).toHaveClass(/active/);
+    const firstLesson = page.locator('#track-detail .lesson-item').first();
+    await expect(firstLesson).toBeVisible();
+    await firstLesson.click();
+    await expect(page.locator('#view-lesson')).toHaveClass(/active/);
+    await expect(page.locator('#lesson-detail')).toBeVisible();
     await expect(page.locator('#btn-bookmark')).toBeVisible();
     await page.locator('#btn-bookmark').waitFor({ state: "visible", timeout: 5000 });
     await page.locator('#btn-bookmark').click();
 
     await page.evaluate(() => window.navigate('dashboard'));
     await page.waitForTimeout(1000);
-    await expect(page.locator('#dashboard-bookmarks')).toContainText(/Testes Básicos|Basic Testing/);
+    await expect(page.locator('#dashboard-bookmarks')).toContainText(/Iniciação da Guilda|Basic Testing/);
   });
 });

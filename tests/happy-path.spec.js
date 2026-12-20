@@ -3,6 +3,7 @@ const { test, expect } = require('@playwright/test');
 
 test.describe('Null and Void QA happy path', () => {
   test.beforeEach(async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
   });
@@ -40,7 +41,7 @@ test.describe('Null and Void QA happy path', () => {
     await expect(page.locator('#toast')).toContainText(/Aula concluída|Lesson completed|Conquista desbloqueada!|Achievement unlocked!/);
 
     // Navigate to dashboard and verify progress stats updated
-    await page.locator('[data-nav="dashboard"]').click();
+    await page.locator('header .nav-links a[data-nav="dashboard"]').click();
     await expect(page.locator('#dashboard-stats')).toBeVisible();
     await expect(page.locator('#dashboard-stats')).toContainText(/1\/|1\//);
   });
@@ -49,48 +50,23 @@ test.describe('Null and Void QA happy path', () => {
     // (guest sign-in removed) continue without local guest auth
 
     await page.evaluate(() => window.navigate('track', { trackId: 'starter' }));
-    await page.waitForTimeout(1000);
+    await expect(page.locator('#view-track')).toHaveClass(/active/);
 
     await expect(page.locator('#track-breadcrumb')).toBeVisible();
     const quizButton = page.locator('#btn-take-quiz');
     await expect(quizButton).toBeVisible();
     await quizButton.click();
 
+    await expect(page.locator('#view-quiz')).toHaveClass(/active/);
     await expect(page.locator('.quiz-card')).toBeVisible();
-    await expect(page.locator('.quiz-card h2')).toContainText(/Quiz — Testes Básicos|Quiz — Basic Testing/);
+    await expect(page.locator('.quiz-card h2')).toContainText(/Quiz.*(?:Testes Básicos|Basic Testing)/);
 
-    // Click correct answers for all 3 questions using nth-child selectors
-    // Question 0: click 2nd option (index 1)
-    await page.locator('.quiz-question').nth(0).locator('.quiz-option').nth(1).click();
-    await page.waitForTimeout(100);
-    // Question 1: click 3rd option (index 2)
-    await page.locator('.quiz-question').nth(1).locator('.quiz-option').nth(2).click();
-    await page.waitForTimeout(100);
-    // Question 2: click 2nd option (index 1) - use JavaScript click
-    const q2Option = page.locator('.quiz-question').nth(2).locator('.quiz-option').nth(1);
-    
-    // Debug: check if element exists and its properties
-    const q2Exists = await page.locator('.quiz-question').nth(2).count();
-    console.log(`Question 2 exists: ${q2Exists > 0}`);
-    if (q2Exists > 0) {
-      const q2Html = await page.locator('.quiz-question').nth(2).innerHTML();
-      console.log(`Question 2 HTML: ${q2Html.substring(0, 500)}`);
-      const optionsCount = await page.locator('.quiz-question').nth(2).locator('.quiz-option').count();
-      console.log(`Question 2 options count: ${optionsCount}`);
-    }
-    
-    // Use JavaScript to click since the element might not be "visible" to Playwright but exists
-    await q2Option.evaluate(el => el.click());
-    await page.waitForTimeout(100);
-    // Use JavaScript to click submit button
-    await page.locator('#quiz-form button[type="submit"]').evaluate(el => el.click());
-
-    // Debug: wait a bit and check quiz result state
-    await page.waitForTimeout(1000);
-    const resultHtml = await page.locator('#quiz-result').innerHTML();
-    console.log(`Quiz result HTML after submit: ${resultHtml.substring(0, 500)}`);
-    const resultClass = await page.locator('#quiz-result').getAttribute('class');
-    console.log(`Quiz result class: ${resultClass}`);
+    const questions = page.locator('#quiz-content .quiz-question');
+    await expect(questions).toHaveCount(3);
+    await questions.nth(0).locator('.quiz-option').nth(1).click();
+    await questions.nth(1).locator('.quiz-option').nth(2).click();
+    await questions.nth(2).locator('.quiz-option').nth(1).click();
+    await page.locator('#quiz-form button[type="submit"]').click();
 
     // Verify quiz submission worked by checking result content
     const resultEl = page.locator('#quiz-result');
@@ -98,7 +74,7 @@ test.describe('Null and Void QA happy path', () => {
     await expect(resultEl).toContainText('Aprovado!');
     await expect(page.locator('#quiz-result')).toContainText(/Aprovado!|Passed!/);
 
-    await page.locator('[data-nav="dashboard"]').click();
+    await page.locator('header .nav-links a[data-nav="dashboard"]').click();
     // Wait for dashboard bookmarks section to render
     await page.waitForSelector('#dashboard-bookmarks:not(.hidden)', { timeout: 5000 });
     await expect(page.locator('#dashboard-bookmarks')).toBeVisible();
@@ -113,15 +89,17 @@ test.describe('Null and Void QA happy path', () => {
     await page.locator('#btn-bookmark').click();
     await page.evaluate(() => window.navigate('dashboard'));
     await page.waitForTimeout(1000);
-    await expect(page.locator('#dashboard-bookmarks')).toContainText(/Testes Básicos|Basic Testing/);
+    await expect(page.locator('#dashboard-bookmarks')).toContainText(/Iniciação da Guilda|Basic Testing/);
   });
 
   test('should expose the main homepage CTAs and community quick card', async ({ page, context }) => {
-    await expect(page.locator('.hero-title')).toContainText(/Bem-vindo/i);
-    await expect(page.locator('.quick-card')).toHaveCount(2);
+    const heroTitle = await page.locator('.hero-title').innerText();
+    expect(heroTitle.replace(/\s+/g, ' ')).toMatch(/Aprenda QA na prática|Learn QA by doing the work/i);
+    await expect(page.locator('.learning-method')).toBeVisible();
+    await expect(page.locator('.hero-actions [data-nav="tracks"]')).toBeVisible();
 
     // Click community card action link (Discord) - link has href to discord.gg and opens in new tab
-    const communityLink = page.locator('a[href*="discord.gg"]').first();
+    const communityLink = page.locator('footer a[href*="discord.gg"]').first();
     await expect(communityLink).toBeVisible();
 
     // Handle new tab navigation

@@ -18,17 +18,7 @@
     if (typeof window !== 'undefined' && window.NVAppStorage?.safeSaveJson) {
       return window.NVAppStorage.safeSaveJson('testers-guild-bookmarks', bookmarks);
     }
-    if (typeof window !== 'undefined' && typeof window.setStoredItem === 'function') {
-      try { window.setStoredItem('testers-guild-bookmarks', JSON.stringify(bookmarks)); return; } catch (e) { /* ignore */ }
-    }
-
-    try {
-      if (typeof localStorage !== 'undefined') {
-        localStorage.setItem('testers-guild-bookmarks', JSON.stringify(bookmarks));
-      }
-    } catch (e) {
-      // ignore
-    }
+    return false;
   }
 
   function toggleBookmark(lessonId) {

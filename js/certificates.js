@@ -617,7 +617,7 @@
         hash = ((hash << 5) - hash) + char;
         hash = hash & hash;
       }
-      return Math.abs(hash).toString(16).substring(0, 8).toUpperCase();
+      return Math.abs(hash).toString(16).substring(0, 8).toUpperCase().padStart(8, '0');
     },
 
     parseDurationToMinutes: function(durationString) {
@@ -710,14 +710,7 @@
       if (typeof window !== 'undefined' && window.NVAppStorage?.safeLoadJson) {
         return window.NVAppStorage.safeLoadJson('testers-guild-certificates', []);
       }
-      if (typeof window !== 'undefined' && typeof window.loadJson === 'function') {
-        try { return window.loadJson('testers-guild-certificates', []); } catch (e) { /* ignore */ }
-      }
-      try {
-        return JSON.parse(localStorage.getItem('testers-guild-certificates') || '[]');
-      } catch (e) {
-        return [];
-      }
+      return [];
     },
 
     /**
@@ -727,14 +720,7 @@
       if (typeof window !== 'undefined' && window.NVAppStorage?.safeSaveJson) {
         return window.NVAppStorage.safeSaveJson('testers-guild-certificates', certificates);
       }
-      if (typeof window !== 'undefined' && typeof window.saveJson === 'function') {
-        try { window.saveJson('testers-guild-certificates', certificates); return; } catch (e) { /* ignore */ }
-      }
-      try {
-        localStorage.setItem('testers-guild-certificates', JSON.stringify(certificates));
-      } catch (e) {
-        // ignore
-      }
+      return false;
     },
 
     /**

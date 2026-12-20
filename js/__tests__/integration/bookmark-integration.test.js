@@ -1,13 +1,23 @@
 const bookmarkPage = require('../../../page-objects/bookmark.page');
 
 beforeEach(() => {
-  // ensure a clean state
   bookmarkPage.clear();
   jest.resetModules();
-  window.setStoredItem = jest.fn((key, value) => localStorage.setItem(key, value));
+  localStorage.clear();
+  const accountData = {};
+  window.NVAuth = {
+    isAuthenticated: true,
+    user: { id: 'bookmark-test-user' },
+    getData: (key, fallback) => accountData[key] ?? fallback,
+    setData: jest.fn((key, value) => {
+      accountData[key] = value;
+      return true;
+    }),
+  };
+  require('../../app-storage.js');
 });
 
-test('favorite toggles bookmark state and persists to localStorage', () => {
+test('favorite toggles bookmark state and persists to authenticated account data', () => {
   // arrange
   bookmarkPage.init();
   // ensure app-bookmarks is loaded to provide toggleBookmark implementation
@@ -20,14 +30,12 @@ test('favorite toggles bookmark state and persists to localStorage', () => {
 
   // assert
   expect(bookmarkPage.isFavorited(lessonId)).toBe(true);
-  expect(window.setStoredItem).toHaveBeenCalledWith('testers-guild-bookmarks', JSON.stringify([lessonId]));
-  const stored = JSON.parse(localStorage.getItem('testers-guild-bookmarks') || '[]');
-  expect(stored).toContain(lessonId);
+  expect(window.NVAuth.setData).toHaveBeenCalledWith('testers-guild-bookmarks', [lessonId]);
+  expect(localStorage.getItem('testers-guild-bookmarks')).toBeNull();
 
   // act - unfavorite
   bookmarkPage.favorite(lessonId);
   expect(bookmarkPage.isFavorited(lessonId)).toBe(false);
-  expect(window.setStoredItem).toHaveBeenCalledWith('testers-guild-bookmarks', JSON.stringify([]));
-  const stored2 = JSON.parse(localStorage.getItem('testers-guild-bookmarks') || '[]');
-  expect(stored2).not.toContain(lessonId);
+  expect(window.NVAuth.setData).toHaveBeenLastCalledWith('testers-guild-bookmarks', []);
+  expect(localStorage.getItem('testers-guild-bookmarks')).toBeNull();
 });

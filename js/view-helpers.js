@@ -135,7 +135,9 @@
   function renderContinueBanner(banner, lastLesson, findLesson, getTrackIcon, escapeHtml, t, navigate, icons, storageKey) {
     if (!banner) return;
 
-    const lastId = localStorage.getItem(storageKey) || null;
+    const lastId = typeof window !== 'undefined' && window.NVAppStorage?.safeGetStoredItem
+      ? window.NVAppStorage.safeGetStoredItem(storageKey)
+      : null;
     if (!lastId) {
       banner.classList.add("hidden");
       return;
@@ -302,7 +304,9 @@
   function buildCertificateCard(track, existingCert, icons, lang, escapeHtml) {
     const title = escapeHtml(track.title || track.id);
     const label = existingCert
-      ? `Gerado em ${new Date(existingCert.generatedAt).toLocaleDateString("pt-BR")}`
+      ? (lang === "en"
+        ? `Generated on ${new Date(existingCert.generatedAt).toLocaleDateString("en-US")}`
+        : `Gerado em ${new Date(existingCert.generatedAt).toLocaleDateString("pt-BR")}`)
       : (lang === "en" ? "Certificate available" : "Certificado disponível");
     const iconHtml = icons
       ? icons.get(track.icon || 'certificate', 'track-icon-svg', '18')
@@ -824,6 +828,13 @@
 
     const contentTitle = escapeHtml(title || track.title || track.id);
     const description = escapeHtml(track.description || "");
+    const lessonsLabel = prog.total === 1
+      ? translate("track.lessonSingular", "lesson")
+      : translate("track.lessonsProgress", "lessons");
+    const hours = typeof options.hours === "number" && options.hours > 0 ? options.hours : prog.total;
+    const statusLabel = prog.done > 0
+      ? translate("track.inProgress", "In progress")
+      : translate("track.notStarted", "Not started");
     const topics = Array.isArray(track.topics) ? track.topics : [];
     const topicTags = topics.slice(0, 3).map((topic) => `<span class="tag">${escapeHtml(topic)}</span>`).join("");
 
@@ -839,15 +850,15 @@
         <h3>${contentTitle}</h3>
         <p>${description}</p>
         <div class="track-meta">
-          <span>${icons ? icons.get('package','','14') : ''} ${prog.total} ${t("track.modules")}</span>
-          <span>${icons ? icons.get('clock','','14') : ''} ~${prog.total} ${t("track.hours")}</span>
+          <span>${icons ? icons.get('package','','14') : ''} ${prog.total} ${lessonsLabel}</span>
+          <span>${icons ? icons.get('clock','','14') : ''} ~${hours} ${t("track.hours")}</span>
         </div>
         <div class="track-tags">${topicTags}</div>
         <div class="track-progress">
           <div class="progress-bar"><div class="progress-fill" style="width:${prog.pct}%"></div></div>
           <div class="progress-text">
             <span class="progress-pill">${prog.done}/${prog.total} ${t("track.lessonsProgress")}</span>
-            ${isComplete ? `<span class="progress-pill progress-pill-complete">${icons ? icons.get('checkCircle','','14') : '✓'} ${t("track.completed")}</span>` : `<span class="progress-pill progress-pill-active">${t("track.inProgress")}</span>`}
+            ${isComplete ? `<span class="progress-pill progress-pill-complete">${icons ? icons.get('checkCircle','','14') : '✓'} ${t("track.completed")}</span>` : `<span class="progress-pill${prog.done > 0 ? " progress-pill-active" : ""}">${statusLabel}</span>`}
           </div>
         </div>
       </article>`;
@@ -864,7 +875,7 @@
         <h1>${trackIconHtml} ${trackTitle}</h1>
         <p class="track-hero-desc">${trackDescription}</p>
         <div class="track-meta">
-          <span>${icons ? icons.get('package','','14') : ''} ${meta.modules} ${t("track.modules")}</span>
+          <span>${icons ? icons.get('package','','14') : ''} ${prog.total} ${prog.total === 1 ? t("track.lessonSingular", "lesson") : t("track.lessonsProgress", "lessons")}</span>
           <span>${icons ? icons.get('clock','','14') : ''} ~${meta.hours} ${t("track.hoursLong")}</span>
           <span class="tier-badge tier-${meta.audience}">${tierLabel(meta.audience)}</span>
         </div>
@@ -944,7 +955,7 @@
         <div class="value">${global.pct}%</div>
         <div class="progress-bar dash-progress-bar"><div class="progress-fill" style="width:${global.pct}%"></div></div>
       </div>
-      <div class="dash-card"><h3>${statsLabel("dashboard.quizzesPassed")}</h3><div class="value">${global.passedCount}/9</div></div>
+      <div class="dash-card"><h3>${statsLabel("dashboard.quizzesPassed")}</h3><div class="value">${global.passedCount}/${typeof global.quizTotal === "number" ? global.quizTotal : 9}</div></div>
       <div class="dash-card"><h3>${statsLabel("dashboard.totalCost")}</h3><div class="value">${priceLabel}</div></div>`;
   }
 
@@ -999,9 +1010,12 @@
     const isAuthenticated = window.NVAuth && window.NVAuth.isAuthenticated;
     const userName = isAuthenticated
       ? ((typeof window.NVAuth.getUserName === 'function') ? (window.NVAuth.getUserName() || 'Ana Silva') : (window.NVAuth.user && window.NVAuth.user.name) || 'Ana Silva')
-      : 'Please sign in to generate your certificate';
-    const trackTitle = firstTrack ? (localizedTrack ? localizedTrack(firstTrack).title : firstTrack.title) : 'Web Testing Track • Intermediate Level';
-    const issueDate = new Date().toLocaleDateString('en-US');
+      : translate('dashboard.certificateSignInName', lang === 'en' ? 'Sign in to add your name' : 'Faça login para incluir seu nome');
+    const cleanTitle = (value) => String(value || '').replace(/^[^\wÀ-ž]+\s*/, '').trim();
+    const trackTitle = firstTrack
+      ? cleanTitle(localizedTrack ? localizedTrack(firstTrack).title : firstTrack.title)
+      : translate('dashboard.certificateSampleTrack', lang === 'en' ? 'The path you complete appears here' : 'A trilha que você concluir aparece aqui');
+    const issueDate = new Date().toLocaleDateString(lang === 'en' ? 'en-US' : 'pt-BR');
 
     const previewActions = firstTrack && isAuthenticated
       ? `<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
@@ -1022,7 +1036,7 @@
     const previewHtml = `
       <div class="cert-preview" role="img" aria-label="${translate('dashboard.certificatePreviewAria', lang === 'en' ? 'Certificate preview' : 'Pré-visualização do certificado')}">
         <div class="cert-preview__badge">${previewBadge}</div>
-        <div class="cert-preview__title">${translate('dashboard.certificatePreviewTitle', lang === 'en' ? 'CERTIFICATE OF COMPLETION' : 'CERTIFICADO DE CONCLUSAO')}</div>
+        <div class="cert-preview__title">${translate('dashboard.certificatePreviewTitle', lang === 'en' ? 'CERTIFICATE OF COMPLETION' : 'CERTIFICADO DE CONCLUSÃO')}</div>
         <div class="cert-preview__name">${escapeHtml(userName)}</div>
         <div class="cert-preview__track">${escapeHtml(trackTitle)}</div>
         <div class="cert-preview__footer">${translate('dashboard.issuedOn', lang === 'en' ? 'Issued on' : 'Emitido em')} ${issueDate}
@@ -1039,7 +1053,7 @@
         const existingCert = Array.isArray(userCerts) ? userCerts.find((c) => c.trackId === track.id) : null;
         const localized = localizedTrack ? localizedTrack(track) : track;
         return buildCertificateCard(
-          { ...track, title: localized.title, icon: track.icon },
+          { ...track, title: cleanTitle(localized.title), icon: 'certificate' },
           existingCert,
           icons,
           lang,
@@ -1058,7 +1072,7 @@
         const data = (ach[lang] || ach.pt) || {};
         const lockedIcon = icons ? icons.get('lock', 'nv-icon-muted', '28') : '';
         return `<div class="achievement-card ${isUnlocked ? "unlocked" : "locked"}" title="${isUnlocked ? escapeHtml(data.desc || '') : "?"}">
-          <div class="ach-icon">${isUnlocked ? ach.icon : lockedIcon}</div>
+          <div class="ach-icon">${isUnlocked ? (ach.icon || (icons ? icons.get('trophy', '', '28') : '🏆')) : lockedIcon}</div>
           <div class="ach-title">${isUnlocked ? escapeHtml(data.title || '') : "???"}</div>
           <div class="ach-desc">${isUnlocked ? escapeHtml(data.desc || '') : (lang === "en" ? "Keep learning to unlock" : "Continue estudando para desbloquear")}</div>
         </div>`;
@@ -1328,7 +1342,7 @@
       certificatesSection.innerHTML = buildDashboardCertificatesSectionHtml(
         completedTracks,
         userCerts,
-        (track) => track,
+        typeof opts.localizedTrack === "function" ? opts.localizedTrack : (track) => track,
         icons,
         lang,
         escapeHtml,
@@ -1482,7 +1496,7 @@
     return `
       <div class="quiz-card">
         <div class="quiz-track-header" style="--quiz-border-color:${track.color}">
-          <span class="track-icon">${track.icon}</span>
+          <span class="track-icon">${track.iconHtml || escapeHtml(track.icon || "")}</span>
           <div>
             <h2>${escapeHtml(quizData.title)}</h2>
             <p class="quiz-meta">${quizData.questions.length} ${lang === "en" ? "questions" : "perguntas"} · ${lang === "en" ? "Pass" : "Aprovação"}: ${quizData.passScore}/${quizData.questions.length}</p>
@@ -1532,13 +1546,12 @@
         const lessonsHtml = rawCourse.lessons
           .map((rawLesson) => {
             const lesson = localizedLesson(rawLesson);
-            const enr = getEnrichment(rawLesson.id);
             const done = !!progressMap[rawLesson.id];
             return `<li class="lesson-item ${done ? "completed" : ""}" data-lesson="${rawLesson.id}" tabindex="0" role="button" aria-label="${escapeHtml(lesson.title)}">
               <div class="lesson-check">${done ? (icons ? icons.get('check','','16') : '✓') : ''}</div>
               <div class="lesson-info">
                 <div class="lesson-title">${escapeHtml(lesson.title)}</div>
-                <div class="lesson-duration">${icons ? icons.get('clock','','12') + ' ' : ''}${escapeHtml(lesson.duration)} · <span class="tier-badge tier-${enr.tier}">${t("track.free")}</span></div>
+                <div class="lesson-duration">${icons ? icons.get('clock','','12') + ' ' : ''}${escapeHtml(lesson.duration)}</div>
               </div>
               <span class="lesson-unlock">${t("track.free")}</span>
             </li>`;
@@ -1642,7 +1655,7 @@
   function injectTrackStructuredData(track, courses, lang) {
     const isEn = lang === "en";
     const baseUrl = "https://nullandvoid-qa.github.io";
-    const trackUrl = baseUrl + "#track/" + track.id;
+    const trackUrl = baseUrl + "/#/track/" + track.id;
 
     const schema = {
       "@context": "https://schema.org",

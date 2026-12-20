@@ -3,6 +3,7 @@ describe('navigation -> storage integration', () => {
     jest.resetModules();
     // reset globals and mocks
     delete window.NVApp;
+    delete window.NVAuth;
     window.NVApp = { state: {} };
     // jsdom doesn't implement scrollTo
     window.scrollTo = jest.fn();
@@ -30,8 +31,10 @@ describe('navigation -> storage integration', () => {
 
     expect(window.NVApp.state.currentView).toBe('lesson');
     expect(window.NVApp.state.viewParams.lessonId).toBe('lX');
-    expect(window.setStoredItem).toHaveBeenCalledWith('testers-guild-last-lesson', 'lX');
-    expect(window.persistProgress).toHaveBeenCalled();
+    expect(window.setStoredItem).not.toHaveBeenCalled();
+    expect(window.persistProgress).not.toHaveBeenCalled();
+    expect(localStorage.getItem('testers-guild-last-lesson')).toBeNull();
+    expect(localStorage.getItem('testers-guild-progress')).toBeNull();
   });
 
   test('when NVAuth is present and authenticated, navigate triggers NVAuth.setProgress', async () => {
@@ -45,9 +48,15 @@ describe('navigation -> storage integration', () => {
     window.setStoredItem = jest.fn((k, v) => localStorage.setItem(k, v));
     window.getStoredItem = jest.fn((k) => localStorage.getItem(k));
 
+    const accountData = {};
     window.NVAuth = {
-      isAuthenticated: () => true,
-      setProgress: jest.fn(),
+      isAuthenticated: true,
+      user: { id: 'navigation-user' },
+      setProgress: jest.fn(() => true),
+      setData: jest.fn((key, value) => {
+        accountData[key] = value;
+        return true;
+      }),
     };
 
     require('../app-storage.js');
@@ -63,7 +72,8 @@ describe('navigation -> storage integration', () => {
 
     expect(window.NVApp.state.currentView).toBe('lesson');
     expect(window.NVApp.state.viewParams.lessonId).toBe('lY');
-    expect(window.setStoredItem).toHaveBeenCalledWith('testers-guild-last-lesson', 'lY');
+    expect(window.NVAuth.setData).toHaveBeenCalledWith('testers-guild-last-lesson', 'lY');
+    expect(localStorage.getItem('testers-guild-last-lesson')).toBeNull();
     expect(window.NVAuth.setProgress).toHaveBeenCalled();
   });
 });

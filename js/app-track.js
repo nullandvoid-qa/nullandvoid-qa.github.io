@@ -107,6 +107,7 @@
       },
       audience,
       isComplete,
+      hours: typeof helpers.getTrackHours === 'function' ? helpers.getTrackHours(track) : undefined,
       title,
       iconHtml,
       lang: helpers.lang,

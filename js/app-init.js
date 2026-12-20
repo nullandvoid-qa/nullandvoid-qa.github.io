@@ -27,23 +27,7 @@
     if (window.NVAppStorage?.safeRemoveStoredItem) {
       return window.NVAppStorage.safeRemoveStoredItem(key);
     }
-    if (typeof localStorage !== 'undefined') {
-      return localStorage.removeItem(key);
-    }
-    return undefined;
-  });
-
-  const safeSaveJson = (key, data) => safeRun(() => {
-    if (window.NVAppStorage?.safeSaveJson) {
-      return window.NVAppStorage.safeSaveJson(key, data);
-    }
-    if (typeof window !== 'undefined' && typeof window.saveJson === 'function') {
-      return window.saveJson(key, data);
-    }
-    if (typeof localStorage !== 'undefined') {
-      return localStorage.setItem(key, JSON.stringify(data));
-    }
-    return undefined;
+    return false;
   });
 
   const safeSaveProgress = (...args) => safeRun(() => typeof helpers.saveProgress === 'function' && helpers.saveProgress(...args));
@@ -290,7 +274,7 @@
     // ignore when DOM is not available
   }
 
-  // Additional init responsibilities: reset/export/import, keyboard nav, auth sync
+  // Additional init responsibilities: reset, keyboard navigation, and account sync
   try {
     const STORAGE_LAST_LESSON = helpers.STORAGE_LAST_LESSON || 'testers-guild-last-lesson';
 
@@ -306,77 +290,6 @@
           _safeShowToast('toast.progressReset', 'Progress reset');
           safeRefreshCurrentView();
           safeRenderContinueBanner();
-        }
-      });
-    }
-
-    const btnExport = document.getElementById('btn-export-progress');
-    if (btnExport) {
-      btnExport.addEventListener('click', () => {
-        const state = window.NVApp?.state || {};
-        if (window.NVAppStorage?.exportProgressToFile) {
-          try {
-            window.NVAppStorage.exportProgressToFile(state.progress || {}, state.bookmarks || [], state.quizzesPassed || {}, state.checklistState || {});
-            return;
-          } catch (error) {
-            // fall back to browser download below
-          }
-        }
-        // fallback: build blob
-        try {
-          const payload = {
-            version: 1,
-            exportedAt: new Date().toISOString(),
-            progress: state.progress || {},
-            bookmarks: state.bookmarks || [],
-            quizzesPassed: state.quizzesPassed || {},
-            checklists: state.checklistState || {},
-          };
-          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-          const url = URL.createObjectURL(blob);
-          const anchor = document.createElement('a');
-          anchor.href = url;
-          anchor.download = 'nullandvoid-qa-progress.json';
-          document.body.appendChild(anchor);
-          anchor.click();
-          document.body.removeChild(anchor);
-          URL.revokeObjectURL(url);
-          _safeShowToast('toast.exportProgressSuccess', 'Export completed');
-        } catch (error) {
-          // ignore export failures
-        }
-      });
-    }
-
-    const importInput = document.getElementById('progress-import-input');
-    if (importInput) {
-      importInput.addEventListener('change', async (event) => {
-        const file = event.target.files?.[0];
-        if (!file) {
-          return;
-        }
-        try {
-          if (window.NVAppStorage?.importProgressFromFile) {
-            const imported = await window.NVAppStorage.importProgressFromFile(file);
-            event.target.value = '';
-            if (!imported) {
-              return;
-            }
-            const state = window.NVApp?.state || {};
-            safeAssignState(state, 'progress', imported.progress || {});
-            safeAssignState(state, 'bookmarks', imported.bookmarks || []);
-            safeAssignState(state, 'quizzesPassed', imported.quizzesPassed || {});
-            safeAssignState(state, 'checklistState', imported.checklistState || {});
-            safeSaveProgress(state.progress);
-            safeSaveJson('testers-guild-bookmarks', state.bookmarks || []);
-            safeSaveJson('testers-guild-quizzes', state.quizzesPassed || {});
-            safeSaveJson('testers-guild-checklists', state.checklistState || {});
-            _safeShowToast('toast.importProgressSuccess', 'Import completed');
-            safeRefreshCurrentView();
-            safeRenderContinueBanner();
-          }
-        } catch (error) {
-          // ignore import failures
         }
       });
     }
@@ -407,14 +320,36 @@
     // Auth sync handlers
     document.addEventListener('nvauth:login', (event) => {
       try {
-        const userProgress = window.NVAuth?.getProgress?.() || {};
+        const auth = window.NVAuth;
+        const state = window.NVApp?.state || {};
+        const userProgress = auth?.getProgress?.() || {};
         if (Object.keys(userProgress).length > 0) {
-          const state = window.NVApp?.state || {};
           safeAssignState(state, 'progress', userProgress);
           safeInvoke(showToast, `Progresso restaurado para ${event?.detail?.name || ''}`);
         } else {
-          safeInvoke(window.NVAuth?.setProgress, window.NVApp?.state?.progress || {});
+          safeInvoke(auth?.setProgress, state.progress || {});
         }
+
+        const accountFields = [
+          ['persona', 'testers-guild-persona', null, (data) => ['beginner', 'experienced', 'senior'].includes(data)],
+          ['bookmarks', 'testers-guild-bookmarks', [], Array.isArray],
+          ['quizzesPassed', 'testers-guild-quizzes', {}, (data) => data && typeof data === 'object' && !Array.isArray(data)],
+          ['checklistState', 'testers-guild-checklists', {}, (data) => data && typeof data === 'object' && !Array.isArray(data)],
+        ];
+        accountFields.forEach(([field, key, fallback, validator]) => {
+          const accountValue = window.NVAppStorage?.safeLoadJson(key, null, validator) ?? null;
+          if (accountValue !== null) {
+            safeAssignState(state, field, accountValue);
+          } else {
+            safeInvoke(auth?.setData, key, state[field] ?? fallback);
+          }
+        });
+
+        ['testers-guild-unlocked-achievements', 'testers-guild-certificates'].forEach((key) => {
+          if (window.NVAppStorage?.safeLoadJson(key, null, Array.isArray) === null) {
+            safeInvoke(auth?.setData, key, []);
+          }
+        });
         safeRefreshCurrentView();
       } catch (error) {
         // ignore auth login failures
@@ -422,8 +357,14 @@
     });
 
     document.addEventListener('nvauth:logout', () => {
-      safeSaveProgress(window.NVApp?.state?.progress || {});
-      _safeShowToast('toast.progressSavedLocal', 'Progress saved locally');
+      const state = window.NVApp?.state || {};
+      safeAssignState(state, 'persona', null);
+      safeAssignState(state, 'progress', {});
+      safeAssignState(state, 'bookmarks', []);
+      safeAssignState(state, 'quizzesPassed', {});
+      safeAssignState(state, 'checklistState', {});
+      safeRefreshCurrentView();
+      safeRenderContinueBanner();
     });
   } catch (error) {
     // ignore overall init failures

@@ -41,48 +41,47 @@ window.TG_GLOSSARY = {
   ],
 };
 
+// Every step must point at a path that exists in the course (see data/tracks.js,
+// data/performance-track.js and data/mobile-labs.js). Steps whose path is
+// missing are hidden by the Routes page instead of leading to a dead end.
 window.TG_ROADMAPS = {
   beginner: {
     pt: {
       title: "Rota do Recruta",
       desc: "Zero experiência? Siga esta ordem. Cada passo constrói a base para o próximo.",
       steps: [
-        { trackId: "starter", label: "1. Testes Básicos", why: "Fundamentos, tipos de teste, bugs, Agile" },
-        { trackId: "starter", lessonId: "s10-l3", label: "2. Primeiro teste automatizado", why: "Playwright Hello World — seu primeiro script verde" },
-        { trackId: "web", label: "3. Forja Frontend", why: "Cypress ou Playwright com profundidade" },
-        { trackId: "api", label: "4. Oficina de Integração", why: "APIs são requisito em quase toda vaga" },
+        { trackId: "starter", label: "1. Iniciação da Guilda", why: "O papel de QA, o ciclo de vida e os tipos de teste" },
+        { trackId: "intermediate", label: "2. Técnicas de Teste", why: "Partições, valores-limite e teste exploratório" },
+        { trackId: "senior", label: "3. Práticas Ágeis para QA", why: "Eventos do Scrum e refinamento com os Três Amigos" },
+        { trackId: "web", label: "4. Automação Web", why: "Seu primeiro teste Playwright isolado" },
       ],
     },
     en: {
       title: "Recruit Route",
       desc: "Zero experience? Follow this order. Each step builds on the last.",
       steps: [
-        { trackId: "starter", label: "1. Basic Testing", why: "Fundamentals, test types, bugs, Agile" },
-        { trackId: "starter", lessonId: "s10-l3", label: "2. First automated test", why: "Playwright Hello World — your first green script" },
-        { trackId: "web", label: "3. Frontend Forge", why: "Cypress or Playwright in depth" },
-        { trackId: "api", label: "4. Integration Workshop", why: "APIs are required in almost every job posting" },
+        { trackId: "starter", label: "1. Basic Testing", why: "QA's role, the software lifecycle, and testing types" },
+        { trackId: "intermediate", label: "2. Test Design Techniques", why: "Partitions, boundary values, and exploratory testing" },
+        { trackId: "senior", label: "3. Agile Practices for QA", why: "Scrum events and Three Amigos refinement" },
+        { trackId: "web", label: "4. Web Automation Basics", why: "Your first isolated Playwright test" },
       ],
     },
   },
   senior: {
     pt: {
-      title: "Rota do Mestre",
-      desc: "Para QAs plenos/sênior que querem arquitetura, escala e liderança técnica.",
+      title: "Rota de Especialização",
+      desc: "Já domina a base? Escolha uma especialização prática e registre evidências reproduzíveis.",
       steps: [
-        { trackId: "leadership", label: "1. Maestria da Guilda", why: "Estratégia, métricas, cultura de qualidade" },
-        { trackId: "performance", label: "2. Arena de Carga", why: "SLAs, gargalos, performance em CI" },
-        { trackId: "security", label: "3. Sentinela de Segurança", why: "Shift-left security e OWASP na prática" },
-        { trackId: "devops", label: "4. Artesanato de Pipeline", why: "Quality gates, Docker, Allure em escala" },
+        { trackId: "performance", label: "1. Arena de Carga", why: "Cenários, limites e métricas com k6 e JMeter" },
+        { trackId: "mobile", label: "2. Trilha de Testes Mobile", why: "Sessões Appium guiadas em emuladores e devices reais" },
       ],
     },
     en: {
-      title: "Master Route",
-      desc: "For mid/senior QAs seeking architecture, scale, and technical leadership.",
+      title: "Specialist Route",
+      desc: "Comfortable with the basics? Pick a practical specialization and record reproducible evidence.",
       steps: [
-        { trackId: "leadership", label: "1. Guild Mastery", why: "Strategy, metrics, quality culture" },
-        { trackId: "performance", label: "2. Load Arena", why: "SLAs, bottlenecks, performance in CI" },
-        { trackId: "security", label: "3. Security Sentinel", why: "Shift-left security and OWASP in practice" },
-        { trackId: "devops", label: "4. Pipeline Craft", why: "Quality gates, Docker, Allure at scale" },
+        { trackId: "performance", label: "1. Performance Testing", why: "Workloads, thresholds, and metrics with k6 and JMeter" },
+        { trackId: "mobile", label: "2. Mobile Testing Track", why: "Guided Appium sessions on emulators and real devices" },
       ],
     },
   },

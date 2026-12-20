@@ -535,6 +535,7 @@ window.TG_MOBILE_AUTOMATION_EXAMPLES = [
   {
     id: "mobile-tap",
     name: "Tap/Click em Elemento",
+    nameEn: "Tap/click an element",
     code: `// Tap em botão mobile
 const button = await $('~my_button_id'); // iOS
 // ou
@@ -546,6 +547,7 @@ await browser.pause(1000);`
   {
     id: "mobile-scroll",
     name: "Scroll Vertical",
+    nameEn: "Vertical scroll",
     code: `// Scroll até elemento aparecer
 const element = await $('text=Continue');
 await element.scrollIntoView();
@@ -559,6 +561,7 @@ await browser.execute('mobile: scroll', {
   {
     id: "mobile-gesture",
     name: "Gestos (Swipe, Long Press)",
+    nameEn: "Gestures (swipe, long press)",
     code: `// Swipe left
 await browser.touchAction({
   type: 'swipe',
@@ -577,6 +580,7 @@ await browser.touchAction({
   {
     id: "mobile-input",
     name: "Input de Texto (Teclado)",
+    nameEn: "Text input (keyboard)",
     code: `// Digitar texto
 const input = await $('id=email_input');
 await input.click();
@@ -588,6 +592,7 @@ await browser.hideKeyboard();`
   {
     id: "mobile-orientation",
     name: "Trocar Orientação",
+    nameEn: "Change orientation",
     code: `// Muda para landscape
 await browser.setOrientation('LANDSCAPE');
 await browser.pause(1000);
@@ -602,6 +607,7 @@ expect(orientation).toBe('LANDSCAPE');`
   {
     id: "mobile-performance",
     name: "Medir Performance Mobile",
+    nameEn: "Measure mobile performance",
     code: `// Captura logs de performance
 const logs = await browser.getLogs('performance');
 

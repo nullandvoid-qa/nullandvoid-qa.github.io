@@ -28,6 +28,37 @@
     return `<div class="${classes.join(' ')}" role="status" aria-live="polite"><p>${safeEscapeHtml(text)}</p></div>`;
   }
 
+  // Level filters are only offered when at least one path matches them.
+  function getAvailableFilters() {
+    const state = getState();
+    const audience = getHelpers().TRACK_AUDIENCE || {};
+    const tracks = Array.isArray(state.tracks) ? state.tracks : [];
+    const levels = ["beginner", "intermediate", "senior"].filter((level) => tracks.some((tr) => tr && audience[tr.id] === level));
+    return ["all", ...(levels.length ? levels : ["beginner", "intermediate", "senior"])];
+  }
+
+  // Route steps that point at a path or lesson the course does not have are dropped.
+  function getAvailableRoadmaps() {
+    const source = window.TG_ROADMAPS || {};
+    const helpers = getHelpers();
+    const hasTrack = (id) => (typeof helpers.findTrack === 'function' ? !!helpers.findTrack(id) : true);
+    const hasLesson = (id) => !id || (typeof helpers.findLesson === 'function' ? !!helpers.findLesson(id) : true);
+    const result = {};
+    Object.keys(source).forEach((key) => {
+      const route = source[key];
+      if (!route || typeof route !== 'object') return;
+      const available = {};
+      Object.keys(route).forEach((locale) => {
+        const data = route[locale];
+        if (!data || !Array.isArray(data.steps)) return;
+        const steps = data.steps.filter((step) => step && hasTrack(step.trackId) && hasLesson(step.lessonId));
+        if (steps.length) available[locale] = { ...data, steps };
+      });
+      if (Object.keys(available).length) result[key] = available;
+    });
+    return result;
+  }
+
   function renderHomeLessons() {
     // Recommendations are disabled, render nothing.
   }
@@ -62,7 +93,7 @@
     const bar = document.getElementById("home-filter-bar");
     if (!bar) return;
     if (typeof window.NVViewHelpers?.wireFilterBar !== 'function') return;
-    const filters = ["all", "beginner", "intermediate", "senior"];
+    const filters = getAvailableFilters();
     window.NVViewHelpers.wireFilterBar(
       bar,
       filters,
@@ -138,7 +169,7 @@
     const helpers = getHelpers();
     const bar = document.getElementById("track-filter-bar");
     if (!bar || typeof window.NVViewHelpers?.wireFilterBar !== 'function') return;
-    const filters = ["all", "beginner", "intermediate", "senior"];
+    const filters = getAvailableFilters();
     window.NVViewHelpers.wireFilterBar(
       bar,
       filters,
@@ -197,7 +228,7 @@
     const helpers = getHelpers();
     const container = document.getElementById("roadmap-content");
     if (!container) return;
-    const roadmaps = window.TG_ROADMAPS || {};
+    const roadmaps = getAvailableRoadmaps();
     if (typeof window.NVViewHelpers?.renderRoadmap === 'function') {
       window.NVViewHelpers.renderRoadmap(container, roadmaps, state.lang, helpers.t, window.escapeHtml, helpers.navigate);
       return;

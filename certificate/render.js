@@ -59,8 +59,11 @@
     }
 
     if (recipientName) setText('student-name', recipientName.toUpperCase());
-    if (courseTitle)   setText('course-title', '"' + courseTitle + '"');
-    if (courseDesc)    setText('course-description', 'has successfully completed the professional training in ' + courseTitle + ', demonstrating practical knowledge in ' + courseDesc);
+    if (courseTitle)   setText('course-title', courseTitle);
+    if (courseDesc)    setText('course-description', 'Completed all required lessons and demonstrated practical knowledge in ' + courseDesc);
+    var nameElement = root.querySelector('#student-name');
+    if (nameElement && recipientName.length > 34) nameElement.style.fontSize = '42px';
+    if (nameElement && recipientName.length > 52) nameElement.style.fontSize = '34px';
     setText('duration', duration);
     setText('issued', issued);
     if (credentialId)  setText('verify-code', credentialId);
@@ -124,9 +127,9 @@
         var canvas = await window.html2canvas(root, {
           width: 1200,
           height: 850,
-          scale: 1,
+          scale: 2,
           useCORS: true,
-          backgroundColor: '#07111f',
+          backgroundColor: '#f7f7f2',
           logging: false,
         });
         dataUrl = canvas.toDataURL('image/png');
@@ -139,13 +142,13 @@
       var fb = document.createElement('canvas');
       fb.width = 1200; fb.height = 850;
       var ctx = fb.getContext('2d');
-      ctx.fillStyle = '#07111f'; ctx.fillRect(0, 0, 1200, 850);
-      ctx.fillStyle = '#00e5ff'; ctx.font = 'bold 32px Arial'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#f7f7f2'; ctx.fillRect(0, 0, 1200, 850);
+      ctx.fillStyle = '#356859'; ctx.font = 'bold 32px Arial'; ctx.textAlign = 'center';
       ctx.fillText('CERTIFICATE OF COMPLETION', 600, 160);
-      ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 60px Arial';
+      ctx.fillStyle = '#14251f'; ctx.font = 'bold 60px Arial';
       var name = (data && data.recipient && data.recipient.name) || '';
       ctx.fillText(name.toUpperCase(), 600, 300);
-      ctx.fillStyle = '#94a3b8'; ctx.font = '22px Arial';
+      ctx.fillStyle = '#69736c'; ctx.font = '22px Arial';
       var cname = (data && data.course && data.course.name) || '';
       ctx.fillText(cname, 600, 360);
       dataUrl = fb.toDataURL('image/png');
