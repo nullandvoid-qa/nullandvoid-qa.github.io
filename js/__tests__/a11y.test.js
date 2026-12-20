@@ -13,4 +13,10 @@ describe('Accessibility basics', () => {
     expect(indexHtml).toContain('data-i18n-title="onboarding.close"');
     expect(indexHtml).toContain('class="sr-only"');
   });
+
+  it('uses accessible names and regions for PWA prompts', () => {
+    expect(indexHtml).toMatch(/id="install-banner"[^>]+aria-labelledby="install-banner-title"/);
+    expect(indexHtml).toMatch(/id="sw-update-banner"[^>]+role="region"[^>]+aria-labelledby="sw-update-message"/);
+    expect(indexHtml).toMatch(/id="onboarding-modal"[^>]+aria-describedby="onboarding-description"/);
+  });
 });

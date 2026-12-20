@@ -1215,36 +1215,74 @@
     root.setAttribute('role', 'dialog');
     root.setAttribute('aria-modal', 'true');
     root.setAttribute('aria-label', 'Certificate preview');
+    root.setAttribute('aria-describedby', 'cert-modal-hint');
+    root.tabIndex = -1;
     root.innerHTML = `
       <div class="cert-modal__overlay" id="cert-modal-overlay"></div>
       <div class="cert-modal__content">
-        <button class="cert-modal__close" id="cert-modal-close" aria-label="Close certificate preview">×</button>
+        <button type="button" class="cert-modal__close" id="cert-modal-close" aria-label="Close certificate preview">×</button>
         <div class="cert-modal__frame-wrap">
           <iframe class="cert-modal__iframe" src="${url}" title="Certificate preview"></iframe>
         </div>
         <div class="cert-modal__actions">
-          <button class="btn btn-secondary" id="cert-modal-download">⬇ Download PDF</button>
-          <button class="btn btn-secondary" id="cert-modal-download-shareable">🖼 Download PNG</button>
+          <button type="button" class="btn btn-secondary" id="cert-modal-download">⬇ Download PDF</button>
+          <button type="button" class="btn btn-secondary" id="cert-modal-download-shareable">🖼 Download PNG</button>
           <a class="btn btn-linkedin" id="cert-modal-linkedin" href="${linkedInUrl}" target="_blank" rel="noopener noreferrer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align:middle;margin-right:0.3em"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
             Add to LinkedIn
           </a>
-          <button class="btn btn-muted" id="cert-modal-close-2">Close</button>
+          <button type="button" class="btn btn-muted" id="cert-modal-close-2">Close</button>
         </div>
-        <p class="cert-modal__hint">Share your achievement on LinkedIn to let employers find you.</p>
+        <p id="cert-modal-hint" class="cert-modal__hint">Share your achievement on LinkedIn to let employers find you.</p>
       </div>
     `;
 
     document.body.appendChild(root);
 
-    function close() {
-      root.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 200);
+    const previouslyFocused = document.activeElement;
+    const focusableSelector = 'button:not([disabled]), [href], iframe, [tabindex]:not([tabindex="-1"])';
+
+    function handleKeydown(event) {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        close();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusable = Array.from(root.querySelectorAll(focusableSelector))
+        .filter((element) => !element.hidden && element.offsetParent !== null);
+      if (!focusable.length) {
+        event.preventDefault();
+        root.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
 
+    function close() {
+      document.removeEventListener('keydown', handleKeydown);
+      root.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 200);
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
+    }
+
+    document.addEventListener('keydown', handleKeydown);
     document.getElementById('cert-modal-overlay').addEventListener('click', close);
     document.getElementById('cert-modal-close').addEventListener('click', close);
     document.getElementById('cert-modal-close-2').addEventListener('click', close);
+    document.getElementById('cert-modal-close').focus();
     document.getElementById('cert-modal-download').addEventListener('click', () => {
       // prefer using TG_CERTIFICATES.downloadCertificate if available to maintain naming
       if (window.TG_CERTIFICATES && typeof window.TG_CERTIFICATES.downloadCertificate === 'function') {

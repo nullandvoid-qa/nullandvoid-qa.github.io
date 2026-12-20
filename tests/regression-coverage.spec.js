@@ -164,6 +164,16 @@ test.describe('Regression coverage for core UX flows', () => {
     await page.locator('#btn-cert-preview').click();
     await expect(page.locator('#cert-modal-root')).toBeVisible();
     await expect(page.locator('#cert-modal-close')).toBeVisible();
+    await expect(page.locator('#cert-modal-close')).toBeFocused();
+
+    await page.keyboard.press('Shift+Tab');
+    await expect(page.locator('#cert-modal-close-2')).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#cert-modal-close')).toBeFocused();
+
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#cert-modal-root')).toHaveCount(0);
+    await expect(page.locator('#btn-cert-preview')).toBeFocused();
   });
 
   test('shows a friendly lesson fallback message when content loading fails offline', async ({ page }) => {

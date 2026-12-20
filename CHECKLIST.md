@@ -27,7 +27,7 @@ Goal: make Null and Void a trustworthy, high-quality free QA course (EN + PT-BR)
 
 ### Accessibility
 - [ ] Complete a manual keyboard and screen reader pass across dialogs, menus, quizzes, search, certificates, and lesson navigation.
-- [ ] Resolve accessibility inconsistencies across the home, lessons, certificates, menu, and PWA banner.
+- [x] Resolve the automated accessibility inconsistencies across the home, lessons, certificates, menu, and PWA banner. The remaining manual screen-reader pass is tracked separately.
 
 ### Engineering quality
 - [x] Run the Playwright E2E smoke suite before launch.

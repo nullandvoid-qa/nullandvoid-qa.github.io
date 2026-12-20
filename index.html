@@ -132,11 +132,11 @@
 
     <main id="main-content" class="main">
       <!-- PWA Install Banner (mobile only, bottom position) -->
-      <div id="install-banner" class="install-banner" role="region" aria-label="PWA install prompt" aria-live="polite">
+      <div id="install-banner" class="install-banner" role="region" aria-labelledby="install-banner-title" aria-live="polite">
         <div class="install-banner-body">
           <span class="install-banner-icon">📲</span>
           <div class="install-banner-copy">
-            <strong data-i18n="installBanner.title">Instale nosso app</strong>
+            <strong id="install-banner-title" data-i18n="installBanner.title">Instale nosso app</strong>
             <p data-i18n="installBanner.subtitle">Acesse offline + notificações</p>
           </div>
         </div>
@@ -145,7 +145,7 @@
           <button id="install-app-btn" class="btn btn-primary install-banner-btn" data-i18n="installBanner.install">Instalar</button>
         </div>
       </div>
-      <div id="sw-update-banner" class="sw-update-banner" role="status" aria-live="polite" hidden>
+      <div id="sw-update-banner" class="sw-update-banner" role="region" aria-labelledby="sw-update-message" aria-live="polite" hidden>
         <p id="sw-update-message">Uma nova versão está pronta.</p>
         <button id="sw-update-reload" type="button" class="btn btn-primary install-banner-btn">Atualizar agora</button>
       </div>
@@ -465,14 +465,14 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <!-- Onboarding Modal -->
-    <div id="onboarding-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
-      <div class="modal-overlay"></div>
+    <div id="onboarding-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="onboarding-title" aria-describedby="onboarding-description">
+      <div class="modal-overlay" aria-hidden="true"></div>
       <div class="modal-content" style="max-width: 500px;">
         <button class="modal-close" id="onboarding-close" data-i18n-title="onboarding.close" type="button" aria-label="Fechar painel de boas-vindas">×</button>
         <div style="text-align: center; padding: 2rem;">
           <div style="margin-bottom: 1rem; color: var(--accent);" data-icon="starter" data-icon-size="48"></div>
           <h2 id="onboarding-title" style="margin-bottom: 1rem; font-size: 1.5rem;" data-i18n="onboarding.title">Bem-vindo(a)!</h2>
-          <p style="color: var(--text-muted); margin-bottom: 2rem; line-height: 1.6;" data-i18n="onboarding.description">
+          <p id="onboarding-description" style="color: var(--text-muted); margin-bottom: 2rem; line-height: 1.6;" data-i18n="onboarding.description">
             Esta é uma plataforma <strong>gratuita</strong> para estudar fundamentos de qualidade e praticar testes de software. Sem cadastro, sem paywall.</p>
           
           <div style="background: var(--surface-2); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; text-align: left;">
