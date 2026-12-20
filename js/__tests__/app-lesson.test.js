@@ -103,6 +103,41 @@ describe('app-lesson fallback renderers', () => {
     consoleErrorSpy.mockRestore();
   });
 
+  test('renderLesson retry replaces the error state with recovered content', async () => {
+    const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+
+    window.NVApp.helpers.findLesson = () => ({
+      track: { title: 'Track 1', icon: 'web' },
+      course: { title: 'Course 1', id: 'course-1' },
+      lesson: { title: 'Lesson 1', duration: '10 min' },
+      rawTrack: { id: 'track-1', courses: [{ lessons: [{ id: 'lesson-1' }] }] },
+      rawCourse: { id: 'course-1', title: 'Course 1' },
+      rawLesson: { id: 'lesson-1', title: 'Lesson 1', duration: '10 min' },
+    });
+    window.NVLessonContent = {
+      loadLessonContent: jest.fn()
+        .mockRejectedValueOnce(new Error('Network failure'))
+        .mockResolvedValueOnce({
+          content: '<p>Recovered lesson content</p>',
+          title: 'Lesson 1',
+          duration: '10 min',
+        }),
+    };
+    window.NVApp.helpers.attachCopyButtons = jest.fn();
+
+    await window.NVAppLesson.renderLesson('lesson-1');
+    const retryButton = document.querySelector('.lesson-error-state button');
+    expect(retryButton).not.toBeNull();
+
+    retryButton.click();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+
+    expect(window.NVLessonContent.loadLessonContent).toHaveBeenCalledTimes(2);
+    expect(document.getElementById('lesson-detail').innerHTML).toContain('Recovered lesson content');
+
+    consoleErrorSpy.mockRestore();
+  });
+
   test('renderChecklist does not throw when checklist helpers are missing', () => {
     expect(() => window.NVAppLesson.renderChecklist('track-1', document.getElementById('lesson-checklist-zone'))).not.toThrow();
     expect(document.getElementById('lesson-checklist-zone').innerHTML).toBe('');
