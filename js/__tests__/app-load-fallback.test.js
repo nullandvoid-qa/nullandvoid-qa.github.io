@@ -26,8 +26,8 @@ describe('app.js track loading fallback', () => {
       return Object.values(data).every((item) => Array.isArray(item) && item.every((idx) => typeof idx === 'number'));
     };
 
-    window.initAppRegistry = jest.fn(({ state, helpers }) => {
-      window.NVApp = { state, helpers };
+    window.initAppRegistry = jest.fn(({ stateAccessors, helpers }) => {
+      window.NVApp = { state: stateAccessors, helpers };
     });
 
     window.NVAppSettings = {};
@@ -46,6 +46,7 @@ describe('app.js track loading fallback', () => {
 
   afterEach(() => {
     delete window.initAppRegistry;
+    delete window.NVAppBootstrap;
     delete window.NVApp;
     delete window.NVAppTracks;
     delete window.TG_QAWAY_TRACKS;
@@ -82,5 +83,21 @@ describe('app.js track loading fallback', () => {
 
     expect(window.NVApp.state.tracks).toEqual([]);
     expect(window.findLesson('missing')).toBeNull();
+  });
+
+  test('prefers the central app bootstrap registry', () => {
+    window.NVAppBootstrap = {
+      registerAppBindings: jest.fn(({ state, helpers }) => {
+        window.NVApp = { state, helpers };
+      }),
+    };
+    window.initAppRegistry = jest.fn();
+
+    jest.isolateModules(() => {
+      require('../app.js');
+    });
+
+    expect(window.NVAppBootstrap.registerAppBindings).toHaveBeenCalled();
+    expect(window.initAppRegistry).not.toHaveBeenCalled();
   });
 });

@@ -677,26 +677,10 @@
     getHomeTrackSummary,
   };
 
-  function ensureGlobalNVApp() {
-    if (typeof window !== 'undefined' && window.NVAppBootstrap && typeof window.NVAppBootstrap.ensureGlobalNVApp === 'function') {
-      try {
-        return window.NVAppBootstrap.ensureGlobalNVApp(appState, appHelpers);
-      } catch (e) {
-        // fall back to local attach
-      }
-    }
-
-    if (typeof window !== 'undefined') {
-      window.NVApp = window.NVApp || {};
-      window.NVApp.state = window.NVApp.state || appState;
-      window.NVApp.helpers = window.NVApp.helpers || appHelpers;
-    }
-  }
-
-  if (window.initAppRegistry) {
-    window.initAppRegistry({ stateAccessors: appState, helpers: appHelpers });
-  } else if (window.NVAppBootstrap?.registerAppBindings) {
+  if (window.NVAppBootstrap?.registerAppBindings) {
     window.NVAppBootstrap.registerAppBindings({ state: appState, helpers: appHelpers });
+  } else if (window.initAppRegistry) {
+    window.initAppRegistry({ stateAccessors: appState, helpers: appHelpers });
   } else {
     // Prefer the app-bootstrap to register the global NVApp.
     // Creating globals from non-bootstrap modules increases coupling
@@ -912,5 +896,4 @@
 
   init();
 
-  ensureGlobalNVApp();
 })();

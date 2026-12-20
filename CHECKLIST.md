@@ -40,5 +40,5 @@ Goal: make Null and Void a trustworthy, high-quality free QA course (EN + PT-BR)
 
 ## Maintenance
 
-- [ ] Reduce bootstrap coupling and standardize global application state.
+- [x] Reduce bootstrap coupling and standardize global application state. The main app now uses the central `NVAppBootstrap.registerAppBindings` registry, with a legacy test fallback only.
 - [x] Improve loading, empty, error, retry, and offline states across dynamic lesson and content routes. Automated tests now cover lesson skeleton/empty/error/offline/retry behavior.
