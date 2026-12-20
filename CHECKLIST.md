@@ -6,18 +6,18 @@ Goal: make Null and Void a trustworthy, high-quality free QA course (EN + PT-BR)
 
 - 20 active lessons: 9 foundation/agile/web, 7 performance, and 4 mobile.
 - All 20 currently have a 9/10 editorial-readiness score using the course rubric. Scores are not learner-tested; validate them with learners and revise any lesson that falls below 9.
-- Performance resources and mobile vendor/sample-app references have been reviewed. The full technical/source audit across the active curriculum remains open.
+- Performance resources and mobile vendor/sample-app references have been reviewed. Automated checks now cover all 20 active lessons, English content, resource URL format, and PT-BR/EN translation keys.
 
 ## Remaining course-quality work
 
 - [ ] Run learner feedback/usability sessions across the active tracks; record scores and revise lessons that do not reach 9/10.
-- [ ] Complete the technical accuracy, tools/commands, links, and PT-BR/EN equivalence audit for all active lessons before publishing.
-- [ ] Audit unlinked legacy lesson files (`content/lessons/l9.md`–`l35.md` and duplicate performance markdown); decide whether to update, publish, or remove them. Do not treat them as active lessons until linked into the course.
+- [ ] Complete the remaining manual technical/source audit for commands and vendor-specific behavior across all active lessons.
+- [x] Audit unlinked legacy lesson files (`content/lessons/l9.md`–`l35.md` and duplicate performance markdown). They are retained as archived references and are explicitly documented as not part of the active course.
 
 ## Before public launch
 
 ### Deployment and PWA
-- [ ] Set GitHub Pages source to "GitHub Actions" and monitor the first production deploy.
+- [ ] Set GitHub Pages source to "GitHub Actions" and monitor the first production deploy. The repository token currently lacks Pages administration permission, so this requires a repository administrator.
 - [ ] Run a manual production smoke test after deploy.
 - [ ] Validate the service worker update flow after deploy: stale cache, refresh prompt, and activated state.
 - [ ] Complete manual PWA install and offline QA on a real mobile device.
@@ -30,9 +30,9 @@ Goal: make Null and Void a trustworthy, high-quality free QA course (EN + PT-BR)
 - [ ] Resolve accessibility inconsistencies across the home, lessons, certificates, menu, and PWA banner.
 
 ### Engineering quality
-- [ ] Run the Playwright E2E smoke suite before launch.
-- [ ] Expand E2E coverage for navigation, search, certificates, and offline fallback.
-- [ ] Fix remaining lint warnings and active console warning/error output in the test suite.
+- [x] Run the Playwright E2E smoke suite before launch.
+- [x] Expand E2E coverage for navigation, search, certificates, offline fallback, and all 20 active lesson routes.
+- [x] Fix remaining lint warnings and active console warning/error output in the test suite.
 
 ## Other course and certificate work
 
